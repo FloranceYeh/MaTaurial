@@ -5,12 +5,10 @@ import { M3eDivider } from '@m3e/react/divider';
 import { M3eIcon } from '@m3e/react/icon';
 import { M3eIconButton } from '@m3e/react/icon-button';
 import { M3eLinearProgressIndicator } from '@m3e/react/progress-indicator';
+import { useI18n } from '@i18n/I18nProvider';
 import { browserAppInfo, getAppInfo, isTauri, type AppInfo } from '@services/TauriAPI';
 import { useTauriApi } from '@services/useTauriApi';
 import './RuntimeCard.css';
-
-const describeRuntime = (desktop: boolean): string =>
-  desktop ? 'Tauri 桌面端（Rust 运行时可用）' : '浏览器预览（Tauri 命令不可用）';
 
 /**
  * 运行环境卡片。
@@ -19,6 +17,7 @@ const describeRuntime = (desktop: boolean): string =>
  * 成功时以列表形式展示 Rust 端返回的应用与平台信息。
  */
 const RuntimeCard = (): JSX.Element => {
+  const { language, t } = useI18n();
   const desktop = isTauri();
 
   const loadAppInfo = useCallback(
@@ -26,39 +25,42 @@ const RuntimeCard = (): JSX.Element => {
     [desktop],
   );
 
-  const { data, error, loading, reload } = useTauriApi(loadAppInfo, [desktop]);
+  // 浏览器占位信息里包含语言相关的文案，切换语言时重新取一次。
+  const { data, error, loading, reload } = useTauriApi(loadAppInfo, [desktop, language]);
 
   const rows: ReadonlyArray<{ label: string; value: string; icon: string }> = [
-    { label: '运行环境', value: describeRuntime(desktop), icon: 'computer' },
-    { label: '应用名称', value: data?.name ?? '—', icon: 'layers' },
-    { label: '应用版本', value: data?.version ?? '—', icon: 'verified' },
-    { label: 'Tauri 版本', value: data?.tauriVersion ?? '—', icon: 'bolt' },
-    { label: '操作系统', value: data?.os ?? '—', icon: 'public' },
-    { label: 'CPU 架构', value: data?.arch ?? '—', icon: 'memory' },
+    {
+      label: t('runtime.row.runtime'),
+      value: t(desktop ? 'runtime.desktop' : 'runtime.browser'),
+      icon: 'computer',
+    },
+    { label: t('runtime.row.app'), value: data?.name ?? '—', icon: 'layers' },
+    { label: t('runtime.row.version'), value: data?.version ?? '—', icon: 'verified' },
+    { label: t('runtime.row.tauri'), value: data?.tauriVersion ?? '—', icon: 'bolt' },
+    { label: t('runtime.row.system'), value: data?.os ?? '—', icon: 'public' },
+    { label: t('runtime.row.architecture'), value: data?.arch ?? '—', icon: 'memory' },
   ];
 
   return (
     <div className='runtime-card'>
       <div className='runtime-card__head'>
         <div>
-          <p className='runtime-card__title'>运行时信息</p>
-          <p className='runtime-card__hint muted'>
-            数据来自 Rust 命令 <code>app_info</code>，失败时可重试。
-          </p>
+          <p className='runtime-card__title'>{t('runtime.title')}</p>
+          <p className='runtime-card__hint muted'>{t('runtime.hint')}</p>
         </div>
-        <M3eIconButton aria-label='刷新运行时信息' onClick={reload} disabled={loading}>
+        <M3eIconButton aria-label={t('runtime.refresh')} onClick={reload} disabled={loading}>
           <M3eIcon name='refresh' aria-hidden='true' />
         </M3eIconButton>
       </div>
 
       {loading ? (
-        <M3eLinearProgressIndicator mode='indeterminate' aria-label='正在读取运行时信息' />
+        <M3eLinearProgressIndicator mode='indeterminate' aria-label={t('runtime.loading')} />
       ) : null}
 
       {error ? (
         <M3eCallout variant='error' shape='rounded'>
           <M3eIcon slot='icon' name='warning' aria-hidden='true' />
-          <span slot='label'>读取失败：{error}</span>
+          <span slot='label'>{t('runtime.error', { error })}</span>
         </M3eCallout>
       ) : null}
 
@@ -79,16 +81,14 @@ const RuntimeCard = (): JSX.Element => {
           <M3eDivider />
           <M3eCallout variant='surface' shape='rounded'>
             <M3eIcon slot='icon' name='science' aria-hidden='true' />
-            <span slot='label'>
-              当前是浏览器预览。运行 <code>pnpm tauri:dev</code> 才会启动 Rust 宿主。
-            </span>
+            <span slot='label'>{t('runtime.browserNote')}</span>
           </M3eCallout>
         </>
       )}
 
       <div className='runtime-card__actions'>
         <M3eButton variant='text' type='button' onClick={reload} disabled={loading}>
-          重新读取
+          {t('runtime.reload')}
         </M3eButton>
       </div>
     </div>

@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 import { useLocation } from 'react-router-dom';
 import { M3eIcon } from '@m3e/react/icon';
 import { M3eNavMenu, M3eNavMenuItem } from '@m3e/react/nav-menu';
+import { useI18n } from '@i18n/I18nProvider';
 import { destinations } from '@utils/destinations';
 import './Navigation.css';
 
@@ -21,9 +22,10 @@ type NavigationProps = {
  */
 const Navigation = ({ drawerId, onNavigate }: NavigationProps): JSX.Element => {
   const { pathname } = useLocation();
+  const { t } = useI18n();
 
   return (
-    <nav slot='start' id={drawerId} className='navigation' aria-label='主导航'>
+    <nav slot='start' id={drawerId} className='navigation' aria-label={t('nav.aria')}>
       <M3eNavMenu className='navigation__menu'>
         {destinations.map((destination) => (
           <M3eNavMenuItem
@@ -33,7 +35,7 @@ const Navigation = ({ drawerId, onNavigate }: NavigationProps): JSX.Element => {
             onClick={onNavigate}
           >
             <M3eIcon slot='icon' name={destination.icon} aria-hidden='true' />
-            <span slot='label'>{destination.label}</span>
+            <span slot='label'>{t(destination.labelKey)}</span>
           </M3eNavMenuItem>
         ))}
       </M3eNavMenu>

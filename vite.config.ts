@@ -33,6 +33,7 @@ export default defineConfig({
       '@theme': src('theme'),
       '@utils': src('utils'),
       '@assets': src('assets'),
+      '@i18n': src('i18n'),
     },
   },
 

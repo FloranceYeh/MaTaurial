@@ -71,6 +71,8 @@ import { M3eToolbar } from '@m3e/react/toolbar';
 import { M3eRichTooltip, M3eTooltip } from '@m3e/react/tooltip';
 import { M3eTree, M3eTreeItem } from '@m3e/react/tree';
 import { notify } from '@services/snackbar';
+import { translate } from '@i18n';
+import type { MessageKey } from '@i18n';
 import { useAppTheme } from '@theme/ThemeProvider';
 import '@components/showcase/galleryIcons';
 
@@ -87,8 +89,8 @@ export type GalleryItem = {
 /** 一个可折叠的组件分类。 */
 export type GalleryCategory = {
   id: string;
-  title: string;
-  description: string;
+  titleKey: MessageKey;
+  descriptionKey: MessageKey;
   items: readonly GalleryItem[];
 };
 
@@ -188,7 +190,7 @@ const ThemePreview = (): JSX.Element => {
   );
 };
 
-const showSnackbar = (): void => notify('来自 M3E 的消息');
+const showSnackbar = (): void => notify(translate('showcase.snackbarMessage'));
 
 /**
  * 组件画廊的数据源。
@@ -199,8 +201,8 @@ const showSnackbar = (): void => notify('来自 M3E 的消息');
 export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   {
     id: 'actions',
-    title: '操作',
-    description: '按钮、菜单与更多',
+    titleKey: 'showcase.category.actions.title',
+    descriptionKey: 'showcase.category.actions.text',
     items: [
       {
         name: 'Button',
@@ -338,8 +340,8 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   },
   {
     id: 'inputs',
-    title: '输入与选择',
-    description: '表单、选择与控件',
+    titleKey: 'showcase.category.inputs.title',
+    descriptionKey: 'showcase.category.inputs.text',
     items: [
       {
         name: 'Autocomplete',
@@ -539,8 +541,8 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   },
   {
     id: 'navigation',
-    title: '导航',
-    description: '在页面之间找到路',
+    titleKey: 'showcase.category.navigation.title',
+    descriptionKey: 'showcase.category.navigation.text',
     items: [
       {
         name: 'App Bar',
@@ -726,8 +728,8 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   },
   {
     id: 'content',
-    title: '内容与布局',
-    description: '为内容搭结构',
+    titleKey: 'showcase.category.content.title',
+    descriptionKey: 'showcase.category.content.text',
     items: [
       {
         name: 'Avatar',
@@ -916,8 +918,8 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   },
   {
     id: 'feedback',
-    title: '反馈与沟通',
-    description: '把状态告诉用户',
+    titleKey: 'showcase.category.feedback.title',
+    descriptionKey: 'showcase.category.feedback.text',
     items: [
       {
         name: 'Badge',
@@ -1042,8 +1044,8 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   },
   {
     id: 'interaction',
-    title: '交互',
-    description: '手势与触摸',
+    titleKey: 'showcase.category.interaction.title',
+    descriptionKey: 'showcase.category.interaction.text',
     items: [
       {
         name: 'Gestures',

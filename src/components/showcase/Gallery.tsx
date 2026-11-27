@@ -5,6 +5,7 @@ import {
   GalleryBottomSheet,
   matchesGalleryItem,
 } from '@components/showcase/galleryData';
+import { useI18n } from '@i18n/I18nProvider';
 import '@components/showcase/gallery.css';
 
 type GalleryProps = {
@@ -20,6 +21,7 @@ type GalleryProps = {
  * 没有命中的卡片隐藏、整类没有命中的分类隐藏，命中分类自动展开。
  */
 const Gallery = ({ query }: GalleryProps): JSX.Element => {
+  const { t } = useI18n();
   const keyword = query.trim().toLowerCase();
   const [openIds, setOpenIds] = useState<readonly string[]>(['actions']);
 
@@ -34,7 +36,7 @@ const Gallery = ({ query }: GalleryProps): JSX.Element => {
 
   return (
     <>
-      <section className='component-gallery' aria-label='组件画廊'>
+      <section className='component-gallery' aria-label={t('showcase.galleryAria')}>
         {GALLERY_CATEGORIES.map((category) => {
           const matchedCount = keyword
             ? category.items.filter((item) => matchesGalleryItem(item, keyword)).length
@@ -51,8 +53,8 @@ const Gallery = ({ query }: GalleryProps): JSX.Element => {
               onClosed={(): void => setCategoryOpen(category.id, false)}
             >
               <span slot='header' className='gallery-category-header'>
-                <span>{category.title}</span>
-                <span>{category.description}</span>
+                <span>{t(category.titleKey)}</span>
+                <span>{t(category.descriptionKey)}</span>
               </span>
               <div className='gallery-grid'>
                 {category.items.map((item) => (

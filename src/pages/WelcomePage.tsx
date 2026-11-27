@@ -8,53 +8,61 @@ import { M3eIconButton } from '@m3e/react/icon-button';
 import { M3eList, M3eListItem } from '@m3e/react/list';
 import { M3eShape } from '@m3e/react/shape';
 import RuntimeCard from '@components/runtime/RuntimeCard';
+import { useI18n } from '@i18n/I18nProvider';
+import type { MessageKey } from '@i18n';
 import { notify } from '@services/snackbar';
 import { APP_DISPLAY_NAME } from '@utils/constants';
 import { RouteName } from '@utils/RouteName';
 import './WelcomePage.css';
 
-const ENTRIES = [
+const ENTRIES: ReadonlyArray<{
+  to: string;
+  icon: string;
+  titleKey: MessageKey;
+  textKey: MessageKey;
+}> = [
   {
     to: RouteName.SHOWCASE,
     icon: 'widgets',
-    title: '组件展示',
-    text: '按类别浏览模板里可用的 M3E 组件',
+    titleKey: 'home.entry.showcase.title',
+    textKey: 'home.entry.showcase.text',
   },
   {
     to: RouteName.INTEGRATIONS,
     icon: 'extension',
-    title: 'Tauri 集成',
-    text: '调用 Rust 命令，查看本机与能力清单',
+    titleKey: 'home.entry.integrations.title',
+    textKey: 'home.entry.integrations.text',
   },
   {
     to: RouteName.ABOUT,
     icon: 'info',
-    title: '关于模板',
-    text: '技术栈、设计取舍与版本信息',
+    titleKey: 'home.entry.about.title',
+    textKey: 'home.entry.about.text',
   },
-] as const;
+];
 
-const COMMANDS = [
-  { label: '安装依赖', command: 'pnpm install' },
-  { label: '浏览器预览', command: 'pnpm dev' },
-  { label: '桌面端调试', command: 'pnpm tauri:dev' },
-] as const;
+const COMMANDS: ReadonlyArray<{ labelKey: MessageKey; command: string }> = [
+  { labelKey: 'home.command.install', command: 'pnpm install' },
+  { labelKey: 'home.command.dev', command: 'pnpm dev' },
+  { labelKey: 'home.command.desktop', command: 'pnpm tauri:dev' },
+];
 
 /**
- * 欢迎页。
+ * 首页。
  *
- * 首屏是一张 `m3e-card`：标题、说明、入口按钮与装饰形状都放进它的插槽，
- * 下面的快捷入口同样是可点击的 `m3e-card`，命令列表用 `m3e-list`。
+ * 首屏只回答一个问题：这个项目适合拿来做什么。
+ * 往下是三个入口、三条命令和一块运行环境信息。
  */
 const WelcomePage = (): JSX.Element => {
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   const copyCommand = async (command: string): Promise<void> => {
     try {
       await navigator.clipboard.writeText(command);
-      notify(`已复制：${command}`);
+      notify(t('home.command.copied', { command }));
     } catch {
-      notify('当前环境无法访问剪贴板，请手动复制');
+      notify(t('home.command.clipboardError'));
     }
   };
 
@@ -62,17 +70,14 @@ const WelcomePage = (): JSX.Element => {
     <div className='page'>
       <M3eCard className='home-hero' variant='filled'>
         <div slot='header' className='home-hero__head'>
-          <p className='home-hero__eyebrow'>Material 3 Expressive · Tauri 2</p>
+          <p className='home-hero__eyebrow'>{t('home.eyebrow')}</p>
           <M3eHeading variant='display' size='small' level={1}>
             {APP_DISPLAY_NAME}
           </M3eHeading>
         </div>
 
         <div slot='content' className='home-hero__content'>
-          <p className='home-hero__lead'>
-            React + Material 3 Expressive + Tauri 的桌面端模板。主题、抽屉导航、路由与 Rust
-            命令都接好了，克隆之后可以直接写业务。
-          </p>
+          <p className='home-hero__lead'>{t('home.lead')}</p>
           <M3eShape className='home-hero__blob' name='flower' aria-hidden='true'>
             <span className='home-hero__blob-content'>
               <M3eIcon name='auto_awesome_motion' />
@@ -89,7 +94,7 @@ const WelcomePage = (): JSX.Element => {
             }}
           >
             <M3eIcon slot='icon' name='widgets' aria-hidden='true' />
-            浏览组件
+            {t('home.cta.showcase')}
           </M3eButton>
           <M3eButton
             variant='text'
@@ -98,7 +103,7 @@ const WelcomePage = (): JSX.Element => {
               void navigate(RouteName.INTEGRATIONS);
             }}
           >
-            查看 Tauri 集成
+            {t('home.cta.integrations')}
             <M3eIcon slot='trailing-icon' name='chevron_right' aria-hidden='true' />
           </M3eButton>
         </div>
@@ -107,9 +112,9 @@ const WelcomePage = (): JSX.Element => {
       <section className='page__section'>
         <div className='home-section-head'>
           <M3eHeading variant='title' size='medium' level={2}>
-            快捷入口
+            {t('home.pages.title')}
           </M3eHeading>
-          <span className='hint'>三个页面覆盖模板的全部能力</span>
+          <span className='hint'>{t('home.pages.hint')}</span>
         </div>
 
         <div className='home-entries'>
@@ -127,8 +132,8 @@ const WelcomePage = (): JSX.Element => {
                   />
                 </div>
                 <div slot='content' className='home-entry__body'>
-                  <p className='home-entry__title'>{entry.title}</p>
-                  <p className='home-entry__text'>{entry.text}</p>
+                  <p className='home-entry__title'>{t(entry.titleKey)}</p>
+                  <p className='home-entry__text'>{t(entry.textKey)}</p>
                 </div>
               </M3eCard>
             </Link>
@@ -139,9 +144,9 @@ const WelcomePage = (): JSX.Element => {
       <section className='page__section'>
         <div className='home-section-head'>
           <M3eHeading variant='title' size='medium' level={2}>
-            快速开始
+            {t('home.run.title')}
           </M3eHeading>
-          <span className='hint'>三条命令跑起来</span>
+          <span className='hint'>{t('home.run.hint')}</span>
         </div>
 
         <M3eList>
@@ -150,13 +155,13 @@ const WelcomePage = (): JSX.Element => {
               <span slot='leading' className='home-step'>
                 {index + 1}
               </span>
-              {item.label}
+              {t(item.labelKey)}
               <span slot='supporting-text' className='code'>
                 {item.command}
               </span>
               <M3eIconButton
                 slot='trailing'
-                aria-label={`复制命令：${item.command}`}
+                aria-label={t('home.command.copy', { command: item.command })}
                 onClick={(): void => {
                   void copyCommand(item.command);
                 }}
@@ -171,9 +176,9 @@ const WelcomePage = (): JSX.Element => {
       <section className='page__section'>
         <div className='home-section-head'>
           <M3eHeading variant='title' size='medium' level={2}>
-            运行环境
+            {t('home.environment.title')}
           </M3eHeading>
-          <span className='hint'>由 app_info 命令返回，浏览器预览时显示占位值</span>
+          <span className='hint'>{t('home.environment.hint')}</span>
         </div>
         <RuntimeCard />
       </section>

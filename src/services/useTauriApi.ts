@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type DependencyList } from 'react';
+import { translate } from '@i18n';
 
 /** 一次异步调用的状态。 */
 export type AsyncState<T> = {
@@ -10,7 +11,7 @@ export type AsyncState<T> = {
 const toMessage = (cause: unknown): string => {
   if (cause instanceof Error) return cause.message;
   if (typeof cause === 'string') return cause;
-  return '未知错误';
+  return translate('common.unknownError');
 };
 
 /**

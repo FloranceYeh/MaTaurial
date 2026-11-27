@@ -14,10 +14,13 @@ struct AppInfo {
     arch: String,
 }
 
-/// 接收一个名字并返回问候语，用于演示参数传递与返回值。
+/// 接收一个名字与界面语言并返回问候语，用于演示参数传递与返回值。
 #[tauri::command]
-fn greet(name: &str) -> String {
-    format!("你好，{name}！这条消息来自 Rust 端。")
+fn greet(name: &str, language: Option<String>) -> String {
+    match language.as_deref() {
+        Some("zh") => format!("你好，{name}！这条消息来自 Rust 端。"),
+        _ => format!("Hello, {name}! This message came from Rust."),
+    }
 }
 
 /// 返回应用名、版本以及宿主运行时信息。

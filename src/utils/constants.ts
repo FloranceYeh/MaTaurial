@@ -9,3 +9,6 @@ export const NAV_DRAWER_ID = 'nav-drawer';
 
 /** localStorage 中保存主题偏好的键名。 */
 export const THEME_STORAGE_KEY = 'mataurial.theme';
+
+/** localStorage 中保存界面语言的键名。 */
+export const LANGUAGE_STORAGE_KEY = 'mataurial.language';

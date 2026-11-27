@@ -16,6 +16,7 @@ import {
   type MotionScheme,
 } from '@m3e/react/theme';
 import { useMediaQuery } from '@hooks/useMediaQuery';
+import type { MessageKey } from '@i18n';
 import { THEME_STORAGE_KEY } from '@utils/constants';
 
 /** 应用级外观设置，全部直接映射到 `m3e-theme` 的属性。 */
@@ -38,12 +39,12 @@ export const DEFAULT_THEME_SETTINGS: ThemeSettings = {
 };
 
 /** 品牌色候选，用于设置面板中的色卡。 */
-export const THEME_SEEDS = [
-  { name: '紫罗兰', color: '#6750a4' },
-  { name: '湖水青', color: '#006a6a' },
-  { name: '暖陶土', color: '#8b5000' },
-  { name: '松林绿', color: '#2e6b4f' },
-] as const;
+export const THEME_SEEDS: ReadonlyArray<{ id: string; labelKey: MessageKey; color: string }> = [
+  { id: 'violet', labelKey: 'theme.seed.violet', color: '#6750a4' },
+  { id: 'lagoon', labelKey: 'theme.seed.lagoon', color: '#006a6a' },
+  { id: 'clay', labelKey: 'theme.seed.clay', color: '#8b5000' },
+  { id: 'pine', labelKey: 'theme.seed.pine', color: '#2e6b4f' },
+];
 
 const STORAGE_KEY = THEME_STORAGE_KEY;
 const SCHEMES: readonly ColorScheme[] = ['auto', 'light', 'dark'];

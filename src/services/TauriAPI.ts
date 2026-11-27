@@ -1,5 +1,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { openUrl } from '@tauri-apps/plugin-opener';
+import { translate } from '@i18n';
+import type { Language } from '@i18n';
 
 /** Rust 端 `app_info` 命令返回的数据结构（字段与 serde 的 camelCase 输出一致）。 */
 export type AppInfo = {
@@ -22,12 +24,13 @@ export const browserAppInfo = (): AppInfo => ({
   name: __APP_NAME__,
   version: __APP_VERSION__,
   tauriVersion: '—',
-  os: '浏览器预览',
+  os: translate('runtime.browser'),
   arch: '—',
 });
 
-/** 调用 Rust 端的 `greet` 命令。 */
-export const greet = (name: string): Promise<string> => invoke<string>('greet', { name });
+/** 调用 Rust 端的 `greet` 命令；语言决定 Rust 返回哪种问候。 */
+export const greet = (name: string, language: Language): Promise<string> =>
+  invoke<string>('greet', { name, language });
 
 /**
  * 打开外部链接。

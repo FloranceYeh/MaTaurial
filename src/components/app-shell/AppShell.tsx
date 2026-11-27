@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { M3eDrawerContainer, type M3eDrawerContainerElement } from '@m3e/react/drawer-container';
 import AppBar from '@components/app-bar/AppBar';
 import Navigation from '@components/navigation/Navigation';
+import { useI18n } from '@i18n/I18nProvider';
 import AboutPage from '@pages/AboutPage';
 import IntegrationsPage from '@pages/IntegrationsPage';
 import ShowcasePage from '@pages/ShowcasePage';
@@ -33,6 +34,7 @@ const prefersPersistentDrawer = (): boolean =>
  */
 const AppShell = (): JSX.Element => {
   const { pathname } = useLocation();
+  const { t } = useI18n();
   const destination = findDestination(pathname);
   const drawerRef = useRef<M3eDrawerContainerElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(prefersPersistentDrawer);
@@ -68,7 +70,7 @@ const AppShell = (): JSX.Element => {
           document.getElementById(CONTENT_ID)?.focus();
         }}
       >
-        跳到主要内容
+        {t('app.skip')}
       </a>
 
       <header className='app-shell__bar'>

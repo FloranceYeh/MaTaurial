@@ -6,21 +6,23 @@ import { M3eRadio, M3eRadioGroup, type M3eRadioElement } from '@m3e/react/radio-
 import { M3eSlider, M3eSliderThumb, type M3eSliderThumbElement } from '@m3e/react/slider';
 import { M3eSwitch, type M3eSwitchElement } from '@m3e/react/switch';
 import { M3eThemeIcon, type ColorScheme } from '@m3e/react/theme';
+import { useI18n } from '@i18n/I18nProvider';
+import type { MessageKey } from '@i18n';
 import { clampDensity, THEME_SEEDS, useAppTheme } from '@theme/ThemeProvider';
 import './ThemeSettingsDialog.css';
 
-const SCHEME_OPTIONS: ReadonlyArray<{ value: ColorScheme; label: string }> = [
-  { value: 'auto', label: '跟随系统' },
-  { value: 'light', label: '浅色' },
-  { value: 'dark', label: '深色' },
+const SCHEME_OPTIONS: ReadonlyArray<{ value: ColorScheme; labelKey: MessageKey }> = [
+  { value: 'auto', labelKey: 'theme.scheme.auto' },
+  { value: 'light', labelKey: 'theme.scheme.light' },
+  { value: 'dark', labelKey: 'theme.scheme.dark' },
 ];
 
-const DENSITY_LABEL: Record<number, string> = {
-  [-3]: '最紧凑',
-  [-2]: '紧凑',
-  [-1]: '较紧凑',
-  0: '标准',
-  1: '宽松',
+const DENSITY_LABEL_KEYS: Readonly<Record<number, MessageKey>> = {
+  [-3]: 'theme.density.mostCompact',
+  [-2]: 'theme.density.compact',
+  [-1]: 'theme.density.cosy',
+  0: 'theme.density.default',
+  1: 'theme.density.roomy',
 };
 
 type ThemeSettingsDialogProps = {
@@ -31,11 +33,13 @@ type ThemeSettingsDialogProps = {
 /**
  * 外观设置面板。
  *
- * 演示了 M3E 的对话框、单选组、滑块与开关如何与 React 状态配合：
- * 所有选择最终都落到 `m3e-theme` 的属性上，由主题统一生成配色与动效。
+ * 所有选择最终都落到 `m3e-theme` 的属性上，由主题统一生成配色与动效；
+ * 文案走 i18n，切换语言时对话框无需重新挂载。
  */
 const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.Element => {
   const { settings, updateSettings, resetSettings } = useAppTheme();
+  const { t } = useI18n();
+  const densityLabelKey = DENSITY_LABEL_KEYS[settings.density] ?? 'theme.density.custom';
 
   return (
     <M3eDialog
@@ -47,7 +51,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
       onClosed={onClose}
     >
       <M3eHeading slot='header' variant='title' size='medium'>
-        外观设置
+        {t('theme.title')}
       </M3eHeading>
 
       <div className='theme-settings'>
@@ -59,7 +63,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
             level={3}
             id='theme-scheme-label'
           >
-            配色方案
+            {t('theme.scheme')}
           </M3eHeading>
           <M3eRadioGroup
             className='theme-settings__options'
@@ -73,7 +77,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
             {SCHEME_OPTIONS.map((option) => (
               <label key={option.value} className='theme-settings__option'>
                 <M3eRadio value={option.value} checked={settings.scheme === option.value} />
-                {option.label}
+                {t(option.labelKey)}
               </label>
             ))}
           </M3eRadioGroup>
@@ -87,7 +91,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
             level={3}
             id='theme-seed-label'
           >
-            品牌种子色
+            {t('theme.seed')}
           </M3eHeading>
           <M3eRadioGroup
             className='theme-settings__seeds'
@@ -100,7 +104,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
               <label key={seed.color} className='theme-settings__seed'>
                 <M3eRadio value={seed.color} checked={settings.color === seed.color} />
                 <M3eThemeIcon color={seed.color} scheme={settings.scheme} aria-hidden='true' />
-                {seed.name}
+                {t(seed.labelKey)}
               </label>
             ))}
           </M3eRadioGroup>
@@ -115,9 +119,9 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
               level={3}
               id='theme-density-label'
             >
-              界面密度
+              {t('theme.density')}
             </M3eHeading>
-            <span className='muted'>{DENSITY_LABEL[settings.density] ?? '自定义'}</span>
+            <span className='muted'>{t(densityLabelKey)}</span>
           </div>
           <M3eSlider
             aria-labelledby='theme-density-label'
@@ -147,9 +151,9 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
               level={3}
               id='theme-motion-label'
             >
-              Expressive 动效
+              {t('theme.motion')}
             </M3eHeading>
-            <p className='muted'>关闭后改用更克制的标准弹簧曲线。</p>
+            <p className='muted'>{t('theme.motion.hint')}</p>
           </div>
           <M3eSwitch
             aria-labelledby='theme-motion-label'
@@ -165,10 +169,10 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
 
       <div slot='actions' className='theme-settings__actions'>
         <M3eButton variant='text' type='button' onClick={resetSettings}>
-          恢复默认
+          {t('theme.reset')}
         </M3eButton>
         <M3eButton variant='filled' type='button' onClick={onClose}>
-          完成
+          {t('theme.done')}
         </M3eButton>
       </div>
     </M3eDialog>

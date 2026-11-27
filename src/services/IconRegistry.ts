@@ -18,8 +18,7 @@ import '@m3e/icons/outlined/auto_awesome_motion';
 import '@m3e/icons/outlined/menu';
 import '@m3e/icons/outlined/menu_open';
 import '@m3e/icons/outlined/tune';
-import '@m3e/icons/outlined/light_mode';
-import '@m3e/icons/outlined/dark_mode';
+import '@m3e/icons/outlined/translate';
 
 // 欢迎页
 import '@m3e/icons/outlined/code';
