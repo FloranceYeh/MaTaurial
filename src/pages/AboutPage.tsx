@@ -58,7 +58,7 @@ const AboutPage = (): JSX.Element => {
         </M3eHeading>
         <div className='card-grid'>
           {STACK.map((item) => (
-            <M3eCard key={item.title} variant='outlined'>
+            <M3eCard key={item.title} variant='filled'>
               <div slot='header' className='about-card__header'>
                 <M3eIcon name={item.icon} aria-hidden='true' className='about-card__icon' />
                 <M3eHeading variant='title' size='small'>
@@ -77,7 +77,7 @@ const AboutPage = (): JSX.Element => {
         <M3eHeading variant='headline' size='small' level={2}>
           {t('about.principles.title')}
         </M3eHeading>
-        <M3eList>
+        <M3eList variant='segmented'>
           {PRINCIPLES.map((item) => (
             <M3eListItem key={item.titleKey}>
               <M3eIcon slot='leading' name={item.icon} aria-hidden='true' />
@@ -92,7 +92,7 @@ const AboutPage = (): JSX.Element => {
         <M3eHeading variant='headline' size='small' level={2}>
           {t('about.build.title')}
         </M3eHeading>
-        <M3eList>
+        <M3eList variant='segmented'>
           <M3eListItem>
             <M3eIcon slot='leading' name='layers' aria-hidden='true' />
             {t('about.build.app')}

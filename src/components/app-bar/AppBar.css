@@ -16,9 +16,25 @@
   pointer-events: none;
 }
 
-/* 语言与外观设置合成一组相连按钮，视觉上只占一个操作位 */
+/* 语言与外观设置合成一组相连按钮，共用一块填色，视觉上只占一个操作位 */
 .app-bar__group {
   margin-inline-start: 4px;
+  border-radius: 24px;
+  background: var(--md-sys-color-secondary-container);
+}
+
+/* 亮色下中性容器与顶栏太接近，改用主色容器保证按钮组能被看见 */
+:root[data-theme='light'] .app-bar__group {
+  --m3e-button-label-text-color: var(--md-sys-color-on-primary-container);
+  --m3e-button-icon-color: var(--md-sys-color-on-primary-container);
+  --m3e-button-hover-label-text-color: var(--md-sys-color-on-primary-container);
+  --m3e-button-hover-icon-color: var(--md-sys-color-on-primary-container);
+  --m3e-button-focus-label-text-color: var(--md-sys-color-on-primary-container);
+  --m3e-button-focus-icon-color: var(--md-sys-color-on-primary-container);
+  --m3e-icon-button-icon-color: var(--md-sys-color-on-primary-container);
+  --m3e-icon-button-hover-icon-color: var(--md-sys-color-on-primary-container);
+  --m3e-icon-button-focus-icon-color: var(--md-sys-color-on-primary-container);
+  --m3e-icon-button-pressed-icon-color: var(--md-sys-color-on-primary-container);
 }
 
 /* 文本按钮默认比图标按钮矮，拉齐后连接组才不会错位 */
@@ -35,6 +51,7 @@
 
 /* 窄屏优先保证标题与操作按钮，副标题和版本号让位 */
 @media (max-width: 599px) {
+
   .app-bar__subtitle,
   .app-bar__version {
     display: none;

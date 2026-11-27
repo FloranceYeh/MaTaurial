@@ -191,7 +191,7 @@ const IntegrationsPage = (): JSX.Element => {
             <span slot='label'>{t('integrations.machine.error', { error })}</span>
           </M3eCallout>
         ) : null}
-        <M3eList>
+        <M3eList variant='segmented'>
           {rows.map((row) => (
             <M3eListItem key={row.label}>
               <M3eIcon slot='leading' name={row.icon} aria-hidden='true' />
@@ -206,7 +206,7 @@ const IntegrationsPage = (): JSX.Element => {
         <M3eHeading variant='headline' size='small' level={2}>
           {t('integrations.capabilities.title')}
         </M3eHeading>
-        <M3eList>
+        <M3eList variant='segmented'>
           {CAPABILITIES.map((item) => (
             <M3eListItem key={item.titleKey}>
               <M3eIcon slot='leading' name={item.icon} aria-hidden='true' />

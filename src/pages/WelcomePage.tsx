@@ -10,6 +10,7 @@ import { M3eShape } from '@m3e/react/shape';
 import RuntimeCard from '@components/runtime/RuntimeCard';
 import { useI18n } from '@i18n/I18nProvider';
 import type { MessageKey } from '@i18n';
+import { openExternal } from '@services/TauriAPI';
 import { notify } from '@services/snackbar';
 import { APP_DISPLAY_NAME } from '@utils/constants';
 import { RouteName } from '@utils/RouteName';
@@ -46,6 +47,31 @@ const COMMANDS: ReadonlyArray<{ labelKey: MessageKey; command: string }> = [
   { labelKey: 'home.command.dev', command: 'pnpm dev' },
   { labelKey: 'home.command.desktop', command: 'pnpm tauri:dev' },
 ];
+
+/** 技术底座：logo 放进形状里，整块形状链到各自官网。 */
+const STACK_LINKS = [
+  {
+    key: 'tauri',
+    name: 'Tauri 2',
+    href: 'https://v2.tauri.app/',
+    shape: 'sunny',
+    logo: '/logos/tauri.svg',
+  },
+  {
+    key: 'react',
+    name: 'React',
+    href: 'https://react.dev/',
+    shape: 'flower',
+    logo: '/logos/react.svg',
+  },
+  {
+    key: 'm3e',
+    name: 'M3E',
+    href: 'https://matraic.github.io/m3e',
+    shape: '8-leaf-clover',
+    logo: '/logos/m3e.png',
+  },
+] as const;
 
 /**
  * 首页。
@@ -112,6 +138,39 @@ const WelcomePage = (): JSX.Element => {
       <section className='page__section'>
         <div className='home-section-head'>
           <M3eHeading variant='title' size='medium' level={2}>
+            {t('home.stack.title')}
+          </M3eHeading>
+          <span className='hint'>{t('home.stack.hint')}</span>
+        </div>
+
+        <div className='home-stack'>
+          {STACK_LINKS.map((link) => (
+            <a
+              key={link.key}
+              className={`home-stack__link home-stack__link--${link.key}`}
+              href={link.href}
+              target='_blank'
+              rel='noreferrer'
+              aria-label={t('home.stack.open', { name: link.name })}
+              onClick={(event): void => {
+                event.preventDefault();
+                void openExternal(link.href);
+              }}
+            >
+              <M3eShape className='home-stack__shape' name={link.shape} aria-hidden='true'>
+                <span className='home-stack__logo-wrap'>
+                  <img className='home-stack__logo' src={link.logo} alt='' />
+                </span>
+              </M3eShape>
+              <span className='home-stack__name'>{link.name}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className='page__section'>
+        <div className='home-section-head'>
+          <M3eHeading variant='title' size='medium' level={2}>
             {t('home.pages.title')}
           </M3eHeading>
           <span className='hint'>{t('home.pages.hint')}</span>
@@ -149,7 +208,7 @@ const WelcomePage = (): JSX.Element => {
           <span className='hint'>{t('home.run.hint')}</span>
         </div>
 
-        <M3eList>
+        <M3eList variant='segmented'>
           {COMMANDS.map((item, index) => (
             <M3eListItem key={item.command}>
               <span slot='leading' className='home-step'>

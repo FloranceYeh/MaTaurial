@@ -65,6 +65,9 @@ export const en = {
   'home.command.clipboardError': 'Clipboard is blocked here — copy the command by hand.',
   'home.environment.title': 'Environment',
   'home.environment.hint': 'Live from Rust; placeholders in the browser.',
+  'home.stack.title': 'Built with',
+  'home.stack.hint': 'Official sites.',
+  'home.stack.open': 'Open the {name} website',
 
   'runtime.title': 'App environment',
   'runtime.hint': 'Values from app_info; retry any time.',

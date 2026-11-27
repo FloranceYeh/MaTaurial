@@ -63,6 +63,9 @@ export const zh: Record<MessageKey, string> = {
   'home.command.clipboardError': '这里没有剪贴板权限，请手动复制命令。',
   'home.environment.title': '运行环境',
   'home.environment.hint': '浏览器里是占位值，桌面端由 Rust 返回。',
+  'home.stack.title': '技术底座',
+  'home.stack.hint': '官方网站。',
+  'home.stack.open': '打开 {name} 官网',
 
   'runtime.title': '应用环境',
   'runtime.hint': '数据来自 app_info，随时可以重新读取。',

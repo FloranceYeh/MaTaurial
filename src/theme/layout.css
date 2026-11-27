@@ -57,6 +57,31 @@
   background: var(--md-sys-color-surface-container-low);
 }
 
+/*
+ * 页面级容器：列表与卡片落在有色的填充面上，不再用描边区分层次。
+ * 组件展示页保持 M3E 示例的原始外观，所以排除在外。
+ */
+:root {
+  /* 亮色主题的中性容器都接近页面底色，往下退一档用 surface-dim 拉开层次。 */
+  --app-surface-fill: var(--md-sys-color-surface-dim);
+}
+
+:root[data-theme='dark'] {
+  /* 深色主题里容器层级够清楚，直接用最高一档的中性容器。 */
+  --app-surface-fill: var(--md-sys-color-surface-container-highest);
+}
+
+.page:not(.showcase-page) m3e-list {
+  --m3e-segmented-list-item-container-color: var(--app-surface-fill);
+  --m3e-list-item-container-color: var(--app-surface-fill);
+}
+
+.page:not(.showcase-page) m3e-card {
+  --m3e-filled-card-container-color: var(--app-surface-fill);
+  --m3e-outlined-card-container-color: var(--app-surface-fill);
+  --m3e-outlined-card-outline-thickness: 0;
+}
+
 .muted {
   color: var(--md-sys-color-on-surface-variant);
 }

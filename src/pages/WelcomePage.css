@@ -42,8 +42,8 @@
 .home-hero__blob {
   flex: 0 0 auto;
   --m3e-shape-size: 120px;
-  --m3e-shape-container-color: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  --m3e-shape-container-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
   transform: rotate(-8deg);
 }
 
@@ -156,4 +156,83 @@
   color: var(--md-sys-color-on-secondary-container);
   font-size: 0.75rem;
   font-weight: 600;
+}
+
+/* 技术底座：logo 放在 M3E 形状里，整块形状就是官网入口 */
+.home-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+}
+
+.home-stack__link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 28px;
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+}
+
+.home-stack__link:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 3px;
+}
+
+.home-stack__shape {
+  --m3e-shape-size: 84px;
+  --m3e-shape-container-color: var(--app-surface-fill);
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 每个形状用不同的容器色，避免三个灰块糊在一起 */
+.home-stack__link--tauri .home-stack__shape {
+  --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
+}
+
+.home-stack__link--react .home-stack__shape {
+  --m3e-shape-container-color: var(--md-sys-color-primary-container);
+}
+
+.home-stack__link--m3e .home-stack__shape {
+  --m3e-shape-container-color: var(--md-sys-color-surface-dim);
+}
+
+/* 深色下 surface-dim 贴近页面底色，M3E 的深色标志会看不见，改用浅色的反色表面 */
+:root[data-theme='dark'] .home-stack__link--m3e .home-stack__shape {
+  --m3e-shape-container-color: var(--md-sys-color-inverse-surface);
+}
+
+.home-stack__link:hover .home-stack__shape,
+.home-stack__link:focus-visible .home-stack__shape {
+  transform: translateY(-3px) rotate(-5deg);
+}
+
+.home-stack__logo-wrap {
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  place-items: center;
+}
+
+.home-stack__logo {
+  display: block;
+  inline-size: 32px;
+  block-size: 32px;
+  object-fit: contain;
+}
+
+.home-stack__name {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .home-stack__link:hover .home-stack__shape,
+  .home-stack__link:focus-visible .home-stack__shape {
+    transform: none;
+  }
 }
