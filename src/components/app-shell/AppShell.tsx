@@ -86,13 +86,16 @@ const AppShell = (): JSX.Element => {
 
           <main className='app-shell__main'>
             <div id={CONTENT_ID} className='app-shell__surface' tabIndex={-1}>
-              <Routes>
-                <Route path={RouteName.WELCOME} element={<WelcomePage />} />
-                <Route path={RouteName.SHOWCASE} element={<ShowcasePage />} />
-                <Route path={RouteName.INTEGRATIONS} element={<IntegrationsPage />} />
-                <Route path={RouteName.ABOUT} element={<AboutPage />} />
-                <Route path='*' element={<Navigate to={RouteName.WELCOME} replace />} />
-              </Routes>
+              {/* 内层负责滚动，外层负责圆角裁剪，滚动条不会被圆角切断 */}
+              <div className='app-shell__scroll'>
+                <Routes>
+                  <Route path={RouteName.WELCOME} element={<WelcomePage />} />
+                  <Route path={RouteName.SHOWCASE} element={<ShowcasePage />} />
+                  <Route path={RouteName.INTEGRATIONS} element={<IntegrationsPage />} />
+                  <Route path={RouteName.ABOUT} element={<AboutPage />} />
+                  <Route path='*' element={<Navigate to={RouteName.WELCOME} replace />} />
+                </Routes>
+              </div>
             </div>
           </main>
         </M3eDrawerContainer>

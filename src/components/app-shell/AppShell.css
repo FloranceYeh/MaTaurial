@@ -19,6 +19,9 @@
 .app-shell__drawer {
   display: block;
   block-size: 100%;
+  /* 侧栏底色与应用底色保持一致，只让内容面板形成对比 */
+  --m3e-drawer-container-color: var(--md-sys-color-surface-container);
+  --m3e-modal-drawer-container-color: var(--md-sys-color-surface-container);
   --m3e-drawer-container-width: 268px;
 }
 
@@ -31,12 +34,17 @@
 /* 内容面板：圆角、独立滚动，标题栏与侧栏始终在外面 */
 .app-shell__surface {
   block-size: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scroll-behavior: smooth;
+  overflow: hidden;
   border-radius: 28px;
   background: var(--md-sys-color-surface);
   outline: none;
+}
+
+.app-shell__scroll {
+  block-size: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
 }
 
 @media (max-width: 599px) {
@@ -50,7 +58,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-shell__surface {
+  .app-shell__scroll {
     scroll-behavior: auto;
   }
 }

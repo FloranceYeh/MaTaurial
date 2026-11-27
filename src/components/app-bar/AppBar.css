@@ -1,6 +1,8 @@
 .app-bar {
-  /* 顶栏自带底色，与内容面板的圆角形成层次 */
+  /* 顶栏不另起底色：直接透出应用底色，与侧栏、内容面板之间形成一致的层次 */
   background: transparent;
+  --m3e-app-bar-container-color: transparent;
+  --m3e-app-bar-container-color-on-scroll: transparent;
 }
 
 .app-bar__actions {

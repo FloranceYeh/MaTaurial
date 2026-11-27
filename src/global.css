@@ -45,3 +45,33 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * 滚动条：细滚动条 + 主题描边色，轨道透明。
+ * Chromium 121+ 用 scrollbar-width/color，WebKit 伪元素作为旧内核兜底；
+ * M3E 组件在 shadow DOM 内部自带滚动条样式，这里只作用于宿主页面。
+ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-sys-color-outline-variant) transparent;
+}
+
+*::-webkit-scrollbar {
+  inline-size: 10px;
+  block-size: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: var(--md-sys-color-outline-variant);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--md-sys-color-outline);
+}
