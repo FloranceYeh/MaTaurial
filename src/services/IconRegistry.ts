@@ -35,6 +35,13 @@ import '@m3e/icons/outlined/content_copy';
 // 组件展示页
 import '@m3e/icons/outlined/add';
 import '@m3e/icons/outlined/star';
+import '@m3e/icons/outlined/favorite';
+import '@m3e/icons/outlined/delete';
+import '@m3e/icons/outlined/mail';
+import '@m3e/icons/outlined/search';
+import '@m3e/icons/outlined/folder';
+import '@m3e/icons/outlined/schedule';
+import '@m3e/icons/outlined/notifications';
 import '@m3e/icons/outlined/refresh';
 import '@m3e/icons/outlined/format_paint';
 import '@m3e/icons/outlined/animation';
