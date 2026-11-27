@@ -38,7 +38,14 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
   const { settings, updateSettings, resetSettings } = useAppTheme();
 
   return (
-    <M3eDialog className='theme-settings-dialog' open={open} dismissible onClosed={onClose}>
+    <M3eDialog
+      className='theme-settings-dialog'
+      open={open}
+      dismissible
+      aria-hidden={open ? undefined : true}
+      inert={!open}
+      onClosed={onClose}
+    >
       <M3eHeading slot='header' variant='title' size='medium'>
         外观设置
       </M3eHeading>

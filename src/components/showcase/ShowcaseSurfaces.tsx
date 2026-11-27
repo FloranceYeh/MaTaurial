@@ -38,7 +38,14 @@ const ShowcaseSurfaces = (): JSX.Element => {
         <M3eButton variant='filled' onClick={(): void => setDialogOpen(true)}>
           打开对话框
         </M3eButton>
-        <M3eDialog open={dialogOpen} alert dismissible onClosed={(): void => setDialogOpen(false)}>
+        <M3eDialog
+          open={dialogOpen}
+          alert
+          dismissible
+          aria-hidden={dialogOpen ? undefined : true}
+          inert={!dialogOpen}
+          onClosed={(): void => setDialogOpen(false)}
+        >
           <M3eHeading slot='header' variant='title' size='medium'>
             删除这个项目？
           </M3eHeading>
