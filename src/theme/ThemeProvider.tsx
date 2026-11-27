@@ -3,12 +3,18 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useMemo,
   useState,
   type JSX,
   type ReactNode,
 } from 'react';
-import { M3eTheme, type ColorScheme, type MotionScheme } from '@m3e/react/theme';
+import {
+  M3eTheme,
+  type ColorScheme,
+  type M3eThemeElement,
+  type MotionScheme,
+} from '@m3e/react/theme';
 import { useMediaQuery } from '@hooks/useMediaQuery';
 import { THEME_STORAGE_KEY } from '@utils/constants';
 
@@ -105,6 +111,49 @@ export const ThemeProvider = ({ children }: ThemeProviderProps): JSX.Element => 
   const [settings, setSettings] = useState<ThemeSettings>(readStoredSettings);
   const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
   const isDark = settings.scheme === 'dark' || (settings.scheme === 'auto' && prefersDark);
+  const themeRef = useRef<M3eThemeElement>(null);
+  const mirroredTokens = useRef<string[]>([]);
+
+  /**
+   * 把 m3e-theme 生成的 `--md-sys-*` 变量同步到 `<html>`。
+   *
+   * M3E 的下拉面板、菜单、snackbar 等浮层会挂到 `<body>` 下，
+   * 它们在 `m3e-theme` 子树之外，拿不到主题变量，只能继承 documentElement 上的值。
+   * 不同步的话，这些浮层会一直使用 M3E 的默认浅色。
+   */
+  const mirrorThemeTokens = useCallback((): void => {
+    const theme = themeRef.current;
+    if (!theme) return;
+
+    const computed = window.getComputedStyle(theme);
+    const root = document.documentElement;
+    const names: string[] = [];
+
+    for (let index = 0; index < computed.length; index += 1) {
+      const name = computed[index];
+      if (name.startsWith('--md-sys-')) {
+        root.style.setProperty(name, computed.getPropertyValue(name));
+        names.push(name);
+      }
+    }
+
+    mirroredTokens.current = names;
+  }, []);
+
+  // 主题属性变化后，等 m3e-theme 自己完成一次更新，再镜像变量
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(mirrorThemeTokens);
+    return (): void => window.cancelAnimationFrame(frame);
+  }, [settings, mirrorThemeTokens]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    return (): void => {
+      for (const name of mirroredTokens.current) {
+        root.style.removeProperty(name);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -134,6 +183,7 @@ export const ThemeProvider = ({ children }: ThemeProviderProps): JSX.Element => 
   return (
     <ThemeContext.Provider value={value}>
       <M3eTheme
+        ref={themeRef}
         color={settings.color}
         variant='tonal-spot'
         scheme={settings.scheme}
@@ -141,6 +191,7 @@ export const ThemeProvider = ({ children }: ThemeProviderProps): JSX.Element => 
         density={settings.density}
         motion={settings.motion}
         strongFocus
+        onChange={mirrorThemeTokens}
       >
         {children}
       </M3eTheme>
