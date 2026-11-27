@@ -30,6 +30,7 @@ import '@m3e/icons/outlined/bolt';
 import '@m3e/icons/outlined/shapes';
 import '@m3e/icons/outlined/north_east';
 import '@m3e/icons/outlined/check_circle';
+import '@m3e/icons/outlined/content_copy';
 
 // 组件展示页
 import '@m3e/icons/outlined/add';
