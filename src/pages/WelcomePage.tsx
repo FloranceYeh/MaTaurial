@@ -43,9 +43,8 @@ const COMMANDS = [
 /**
  * 欢迎页。
  *
- * 一是招呼：一张主色容器卡片，写清楚模板能替用户做什么，并给出两个入口；
- * 二是快捷入口：三张可点击的卡片，直达组件、集成与关于页面；
- * 最后是快速开始命令与运行时信息。
+ * 首屏是一张 `m3e-card`：标题、说明、入口按钮与装饰形状都放进它的插槽，
+ * 下面的快捷入口同样是可点击的 `m3e-card`，命令列表用 `m3e-list`。
  */
 const WelcomePage = (): JSX.Element => {
   const navigate = useNavigate();
@@ -61,48 +60,49 @@ const WelcomePage = (): JSX.Element => {
 
   return (
     <div className='page'>
-      <section className='home-hero'>
-        <div className='home-hero__copy'>
+      <M3eCard className='home-hero' variant='filled'>
+        <div slot='header' className='home-hero__head'>
           <p className='home-hero__eyebrow'>Material 3 Expressive · Tauri 2</p>
           <M3eHeading variant='display' size='small' level={1}>
             {APP_DISPLAY_NAME}
           </M3eHeading>
-          <p className='home-hero__lead'>
-            React + Material 3 Expressive + Tauri 的桌面端模板。主题、抽屉导航、 路由与 Rust
-            命令都接好了，克隆之后可以直接写业务。
-          </p>
-          <div className='home-hero__actions'>
-            <M3eButton
-              variant='filled'
-              type='button'
-              onClick={(): void => {
-                void navigate(RouteName.SHOWCASE);
-              }}
-            >
-              <M3eIcon slot='icon' name='widgets' aria-hidden='true' />
-              浏览组件
-            </M3eButton>
-            <M3eButton
-              variant='text'
-              type='button'
-              onClick={(): void => {
-                void navigate(RouteName.INTEGRATIONS);
-              }}
-            >
-              查看 Tauri 集成
-              <M3eIcon slot='trailing-icon' name='chevron_right' aria-hidden='true' />
-            </M3eButton>
-          </div>
         </div>
 
-        <div className='home-hero__art' aria-hidden='true'>
-          <M3eShape className='home-hero__blob' name='flower'>
+        <div slot='content' className='home-hero__content'>
+          <p className='home-hero__lead'>
+            React + Material 3 Expressive + Tauri 的桌面端模板。主题、抽屉导航、路由与 Rust
+            命令都接好了，克隆之后可以直接写业务。
+          </p>
+          <M3eShape className='home-hero__blob' name='flower' aria-hidden='true'>
             <span className='home-hero__blob-content'>
               <M3eIcon name='auto_awesome_motion' />
             </span>
           </M3eShape>
         </div>
-      </section>
+
+        <div slot='actions' className='home-hero__actions'>
+          <M3eButton
+            variant='filled'
+            type='button'
+            onClick={(): void => {
+              void navigate(RouteName.SHOWCASE);
+            }}
+          >
+            <M3eIcon slot='icon' name='widgets' aria-hidden='true' />
+            浏览组件
+          </M3eButton>
+          <M3eButton
+            variant='text'
+            type='button'
+            onClick={(): void => {
+              void navigate(RouteName.INTEGRATIONS);
+            }}
+          >
+            查看 Tauri 集成
+            <M3eIcon slot='trailing-icon' name='chevron_right' aria-hidden='true' />
+          </M3eButton>
+        </div>
+      </M3eCard>
 
       <section className='page__section'>
         <div className='home-section-head'>
