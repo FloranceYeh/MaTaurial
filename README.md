@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-A desktop starter built with React, Material 3 Expressive (M3E), and Tauri.
+An app starter built with React, Material 3 Expressive (M3E), and Tauri.
 
 Theming, drawer navigation, routing, Rust commands, and code style are already in place, so a new project can skip the setup and start on the product. The interface is a top app bar and a drawer wrapped around a rounded content surface, and every control comes from M3E Web Components.
 
@@ -82,6 +82,8 @@ src-tauri              Rust side: commands, window, plugins, capabilities
 - The app bar spans the top; `m3e-drawer-container` below it holds the drawer and the main area.
 - The main area is a rounded `surface` pane on the app background, with its own scroll container.
 - At 960px and wider the drawer is persistent (side); 600–959px pushes, narrower screens overlay. The menu button is wired through `m3e-drawer-toggle`.
+- On mobile the app bar reserves the top safe area (status bar / notch), and the content pane and drawer footer stay clear of the bottom home indicator.
+- Narrow screens use 8px gutters and single-column page grids; gallery examples only span two columns when their container is at least 496px wide.
 
 ## Component gallery
 

@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-用 React、Material 3 Expressive（M3E）和 Tauri 搭的桌面端起点。
+用 React、Material 3 Expressive（M3E）和 Tauri 搭的应用起点。
 
 主题、抽屉导航、路由、Rust 命令和代码规范都已经接好，新项目可以跳过搭架子的阶段，直接开始写产品。界面由顶栏、抽屉和一块圆角内容面板组成，控件全部来自 M3E Web Components。
 
@@ -82,6 +82,8 @@ src-tauri              Rust 端：命令、窗口、插件与能力清单
 - 标题栏横跨顶部，`m3e-drawer-container` 在其下方承载"侧边抽屉 + 主内容"。
 - 主内容是嵌在应用底色上的圆角面板（`surface`），自己滚动；应用底色用 `surface-container` 衬托。
 - 抽屉在 960px 及以上是常驻侧边栏（side），600–959px 为 push，窄屏为遮罩式；菜单按钮通过 `m3e-drawer-toggle` 与抽屉联动。
+- 移动端顶栏让出状态栏 / 刘海的安全区，内容面板与抽屉页脚让出底部手势条的安全区。
+- 窄屏使用 8px 外边距与单列页面网格；组件展示里的宽卡只有容器宽度达到 496px 时才占两列。
 
 ## 组件展示
 

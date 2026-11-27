@@ -4,7 +4,8 @@
   gap: 8px;
   width: 268px;
   block-size: 100%;
-  padding: 12px 0 16px;
+  /* 抽屉底部的页脚也要让出手势条 */
+  padding: 12px 0 calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
 .navigation__menu {

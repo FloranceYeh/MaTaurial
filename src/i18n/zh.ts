@@ -4,7 +4,7 @@
 import type { MessageKey } from './en';
 
 export const zh: Record<MessageKey, string> = {
-  'app.title': 'MaTaurial · Material 3 桌面端起点',
+  'app.title': 'MaTaurial · Material 3 应用起点',
   'app.skip': '跳到主要内容',
 
   'appbar.menu.collapse': '收起导航菜单',
@@ -42,7 +42,7 @@ export const zh: Record<MessageKey, string> = {
 
   'home.eyebrow': 'Tauri 2 · Material 3 Expressive',
   'home.lead':
-    '一个开箱就有完成感的桌面端起点：界面是 Material 3 Expressive，底层是 Rust，中间该接的都接好了。',
+    '一个开箱就有完成感的应用起点：界面是 Material 3 Expressive，底层是 Rust，中间该接的都接好了。',
   'home.cta.showcase': '浏览组件',
   'home.cta.integrations': '看看 Rust 桥接',
   'home.pages.title': '页面',
@@ -57,12 +57,12 @@ export const zh: Record<MessageKey, string> = {
   'home.run.hint': '三条命令。',
   'home.command.install': '安装依赖',
   'home.command.dev': '浏览器预览',
-  'home.command.desktop': '运行桌面端',
+  'home.command.desktop': '运行应用',
   'home.command.copy': '复制命令：{command}',
   'home.command.copied': '已复制 {command}',
   'home.command.clipboardError': '这里没有剪贴板权限，请手动复制命令。',
   'home.environment.title': '运行环境',
-  'home.environment.hint': '浏览器里是占位值，桌面端由 Rust 返回。',
+  'home.environment.hint': '浏览器里是占位值，Tauri 里由 Rust 返回。',
   'home.stack.title': '技术底座',
   'home.stack.hint': '官方网站。',
   'home.stack.open': '打开 {name} 官网',
@@ -78,14 +78,15 @@ export const zh: Record<MessageKey, string> = {
   'runtime.row.tauri': 'Tauri',
   'runtime.row.system': '系统',
   'runtime.row.architecture': '架构',
-  'runtime.desktop': 'Tauri 桌面端',
+  'runtime.desktop': 'Tauri 应用',
   'runtime.browser': '浏览器预览',
   'runtime.browserNote': '浏览器预览——运行 pnpm tauri:dev 才会启动 Rust 宿主。',
   'runtime.reload': '重新读取',
 
   'integrations.title': 'Rust 桥接',
-  'integrations.lead': '两个命令把界面接到 Rust。桌面端真正执行，浏览器预览会说明哪些只是模拟。',
-  'integrations.browserNote': '浏览器预览——用 pnpm tauri:dev 启动桌面端后，命令才会执行。',
+  'integrations.lead':
+    '两个命令把界面接到 Rust。在 Tauri 应用里真正执行，浏览器预览会说明哪些只是模拟。',
+  'integrations.browserNote': '浏览器预览——用 pnpm tauri:dev 启动 Tauri 应用后，命令才会执行。',
   'integrations.greet.title': '调用 greet',
   'integrations.greet.hint': '把名字交给 Rust，再把返回显示出来。',
   'integrations.greet.name': '名字',
@@ -117,7 +118,7 @@ export const zh: Record<MessageKey, string> = {
 
   'about.title': '关于 MaTaurial',
   'about.lead':
-    '一个从第一屏就该显得讲究的桌面端起点：表面是 Material 3 Expressive，底层是 Rust，中间是一套小而清楚的代码。',
+    '一个从第一屏就该显得讲究的应用起点：表面是 Material 3 Expressive，底层是 Rust，中间是一套小而清楚的代码。',
   'about.stack.title': '技术栈',
   'about.stack.react': '函数组件、Hooks，开启 StrictMode。',
   'about.stack.m3e': 'Web Components，配一层很薄的 React 绑定。',

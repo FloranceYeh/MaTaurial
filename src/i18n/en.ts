@@ -6,7 +6,7 @@
  * starter is for, not everything it does.
  */
 export const en = {
-  'app.title': 'MaTaurial · a Material 3 desktop starter',
+  'app.title': 'MaTaurial · a Material 3 app starter',
   'app.skip': 'Skip to content',
 
   'appbar.menu.collapse': 'Collapse navigation',
@@ -44,7 +44,7 @@ export const en = {
 
   'home.eyebrow': 'Tauri 2 · Material 3 Expressive',
   'home.lead':
-    'A desktop starter that already looks and feels finished: Material 3 Expressive up front, Rust underneath, and the wiring out of your way.',
+    'An app starter that already looks and feels finished: Material 3 Expressive up front, Rust underneath, and the wiring out of your way.',
   'home.cta.showcase': 'Browse components',
   'home.cta.integrations': 'See the Rust bridge',
   'home.pages.title': 'Pages',
@@ -59,7 +59,7 @@ export const en = {
   'home.run.hint': 'Three commands.',
   'home.command.install': 'Install dependencies',
   'home.command.dev': 'Preview in the browser',
-  'home.command.desktop': 'Run the desktop app',
+  'home.command.desktop': 'Run the app',
   'home.command.copy': 'Copy command: {command}',
   'home.command.copied': 'Copied {command}',
   'home.command.clipboardError': 'Clipboard is blocked here — copy the command by hand.',
@@ -80,16 +80,16 @@ export const en = {
   'runtime.row.tauri': 'Tauri',
   'runtime.row.system': 'System',
   'runtime.row.architecture': 'Architecture',
-  'runtime.desktop': 'Tauri desktop',
+  'runtime.desktop': 'Tauri app',
   'runtime.browser': 'Browser preview',
   'runtime.browserNote': 'Browser preview — run pnpm tauri:dev to start the Rust host.',
   'runtime.reload': 'Reload',
 
   'integrations.title': 'Rust bridge',
   'integrations.lead':
-    'Two commands connect the interface to Rust. In the desktop app they run for real; in the browser, the page tells you what is simulated.',
+    'Two commands connect the interface to Rust. In the Tauri app they run for real; in the browser, the page tells you what is simulated.',
   'integrations.browserNote':
-    'Browser preview — start the desktop app with pnpm tauri:dev to run these commands.',
+    'Browser preview — start the Tauri app with pnpm tauri:dev to run these commands.',
   'integrations.greet.title': 'Call greet',
   'integrations.greet.hint': 'Sends a name to Rust and shows what comes back.',
   'integrations.greet.name': 'Name',
@@ -123,7 +123,7 @@ export const en = {
 
   'about.title': 'About MaTaurial',
   'about.lead':
-    'A starting point for desktop apps that should feel considered from the first screen: Material 3 Expressive on the surface, Rust underneath, and a small codebase in between.',
+    'A starting point for apps that should feel considered from the first screen: Material 3 Expressive on the surface, Rust underneath, and a small codebase in between.',
   'about.stack.title': 'Stack',
   'about.stack.react': 'Function components, hooks, StrictMode.',
   'about.stack.m3e': 'Web Components with thin React bindings.',

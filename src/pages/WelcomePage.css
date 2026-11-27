@@ -69,6 +69,18 @@
   }
 }
 
+/* 窄屏的操作按钮各自占满一行，点按目标更大，也不用猜断行位置 */
+@media (max-width: 420px) {
+  .home-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-hero__actions m3e-button {
+    inline-size: 100%;
+  }
+}
+
 /* 小节标题行 */
 .home-section-head {
   display: flex;
@@ -230,7 +242,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .home-stack__link:hover .home-stack__shape,
   .home-stack__link:focus-visible .home-stack__shape {
     transform: none;
