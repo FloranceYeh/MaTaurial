@@ -1,75 +1,113 @@
-import { useState, type JSX } from 'react';
-import { M3eButton } from '@m3e/react/button';
+import type { ReactNode } from 'react';
+import { M3eAvatar } from '@m3e/react/avatar';
 import { M3eCard } from '@m3e/react/card';
-import { M3eDialog } from '@m3e/react/dialog';
+import { M3eContentPane } from '@m3e/react/content-pane';
 import { M3eDivider } from '@m3e/react/divider';
 import { M3eExpansionPanel } from '@m3e/react/expansion-panel';
 import { M3eHeading } from '@m3e/react/heading';
-import ComponentCard from './ComponentCard';
-import './showcase.css';
+import { M3eIcon } from '@m3e/react/icon';
+import { M3eShape } from '@m3e/react/shape';
+import { M3eSplitPane } from '@m3e/react/split-pane';
 
-/** 容器类：卡片、展开面板、对话框、分隔线。 */
-const ShowcaseSurfaces = (): JSX.Element => {
-  const [dialogOpen, setDialogOpen] = useState(false);
-
-  return (
-    <div className='component-grid'>
-      <ComponentCard name='卡片' tag='m3e-card'>
-        <M3eCard variant='outlined' inline>
-          <M3eHeading slot='header' variant='title' size='small'>
-            设计系统
-          </M3eHeading>
-          <p slot='content' className='preview-label'>
-            12 个文件
-          </p>
-        </M3eCard>
-      </ComponentCard>
-
-      <ComponentCard name='展开面板' tag='m3e-expansion-panel'>
-        <div className='preview-column'>
-          <M3eExpansionPanel>
-            <span slot='header'>详情</span>
-            <p className='preview-label'>展开后显示更多设置。</p>
-          </M3eExpansionPanel>
+export const CONTENT_ITEMS: ReadonlyArray<{ name: string; tags: string; demo: ReactNode }> = [
+  {
+    name: 'Card',
+    tags: 'card 卡片',
+    demo: (
+      <M3eCard variant='outlined' inline>
+        <M3eHeading slot='header' variant='title' size='small'>
+          设计系统
+        </M3eHeading>
+        <p slot='content' className='demo-caption'>
+          12 个文件
+        </p>
+      </M3eCard>
+    ),
+  },
+  {
+    name: 'Expansion Panel',
+    tags: 'expansion-panel 展开面板',
+    demo: (
+      <M3eExpansionPanel>
+        <span slot='header'>详情</span>
+        <p className='demo-caption'>展开后显示更多设置。</p>
+      </M3eExpansionPanel>
+    ),
+  },
+  {
+    name: 'Divider',
+    tags: 'divider 分隔线',
+    demo: (
+      <div className='demo-column'>
+        <span className='demo-caption'>上一组</span>
+        <M3eDivider />
+        <span className='demo-caption'>下一组</span>
+      </div>
+    ),
+  },
+  {
+    name: 'Avatar',
+    tags: 'avatar 头像',
+    demo: <M3eAvatar>MT</M3eAvatar>,
+  },
+  {
+    name: 'Heading',
+    tags: 'heading 标题',
+    demo: (
+      <div className='demo-column'>
+        <M3eHeading variant='title' size='medium' level={3}>
+          Title
+        </M3eHeading>
+        <M3eHeading variant='label' size='large' level={4}>
+          Label
+        </M3eHeading>
+      </div>
+    ),
+  },
+  {
+    name: 'Icon',
+    tags: 'icon 图标',
+    demo: (
+      <div className='demo-inline'>
+        <M3eIcon name='widgets' aria-hidden='true' />
+        <M3eIcon name='palette' aria-hidden='true' />
+        <M3eIcon name='terminal' aria-hidden='true' />
+        <M3eIcon name='verified' aria-hidden='true' />
+      </div>
+    ),
+  },
+  {
+    name: 'Shape',
+    tags: 'shape 形状',
+    demo: (
+      <div className='demo-inline'>
+        <M3eShape className='preview-shape' name='flower' />
+        <M3eShape className='preview-shape' name='arch' />
+        <M3eShape className='preview-shape' name='gem' />
+      </div>
+    ),
+  },
+  {
+    name: 'Content Pane',
+    tags: 'content-pane 内容面板',
+    demo: (
+      <M3eContentPane className='preview-pane'>
+        <p className='demo-caption'>带形状与内边距的滚动容器。</p>
+      </M3eContentPane>
+    ),
+  },
+  {
+    name: 'Split Pane',
+    tags: 'split-pane 分隔面板',
+    demo: (
+      <M3eSplitPane className='split-demo' value={50} label='调整分栏宽度'>
+        <div slot='start' className='split-demo__pane'>
+          左侧
         </div>
-      </ComponentCard>
-
-      <ComponentCard name='对话框' tag='m3e-dialog'>
-        <M3eButton variant='filled' onClick={(): void => setDialogOpen(true)}>
-          打开对话框
-        </M3eButton>
-        <M3eDialog
-          open={dialogOpen}
-          alert
-          dismissible
-          aria-hidden={dialogOpen ? undefined : true}
-          inert={!dialogOpen}
-          onClosed={(): void => setDialogOpen(false)}
-        >
-          <M3eHeading slot='header' variant='title' size='medium'>
-            删除这个项目？
-          </M3eHeading>
-          <p className='preview-label'>删除后无法恢复。</p>
-          <div slot='actions' className='dialog-actions'>
-            <M3eButton variant='text' onClick={(): void => setDialogOpen(false)}>
-              取消
-            </M3eButton>
-            <M3eButton variant='filled' onClick={(): void => setDialogOpen(false)}>
-              删除
-            </M3eButton>
-          </div>
-        </M3eDialog>
-      </ComponentCard>
-
-      <ComponentCard name='分隔线' tag='m3e-divider'>
-        <div className='preview-column'>
-          <span className='preview-label'>上一组</span>
-          <M3eDivider />
-          <span className='preview-label'>下一组</span>
+        <div slot='end' className='split-demo__pane'>
+          右侧
         </div>
-      </ComponentCard>
-    </div>
-  );
-};
-
-export default ShowcaseSurfaces;
+      </M3eSplitPane>
+    ),
+  },
+];

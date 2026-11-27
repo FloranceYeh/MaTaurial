@@ -1,71 +1,102 @@
-import type { JSX, ReactNode } from 'react';
-import { M3eDivider } from '@m3e/react/divider';
+import { useMemo, useState, type JSX } from 'react';
+import { M3eExpansionPanel } from '@m3e/react/expansion-panel';
 import { M3eHeading } from '@m3e/react/heading';
-import ShowcaseActions from '@components/showcase/ShowcaseActions';
-import ShowcaseFeedback from '@components/showcase/ShowcaseFeedback';
-import ShowcaseForms from '@components/showcase/ShowcaseForms';
-import ShowcaseNavigation from '@components/showcase/ShowcaseNavigation';
-import ShowcaseSurfaces from '@components/showcase/ShowcaseSurfaces';
-import './ShowcasePage.css';
+import { M3eIcon } from '@m3e/react/icon';
+import { M3eSearchBar } from '@m3e/react/search';
+import GalleryItem from '@components/showcase/GalleryItem';
+import { ACTION_ITEMS } from '@components/showcase/ShowcaseActions';
+import { FEEDBACK_ITEMS } from '@components/showcase/ShowcaseFeedback';
+import { INPUT_ITEMS } from '@components/showcase/ShowcaseForms';
+import { NAVIGATION_ITEMS } from '@components/showcase/ShowcaseNavigation';
+import { CONTENT_ITEMS } from '@components/showcase/ShowcaseSurfaces';
 
-type CategoryProps = {
-  title: string;
-  description: string;
-  children: ReactNode;
-};
-
-/** 一个组件类别：分隔线 + 标题 + 说明 + 该类的组件卡片网格。 */
-const Category = ({ title, description, children }: CategoryProps): JSX.Element => (
-  <section className='showcase-category'>
-    <M3eDivider />
-    <div className='showcase-category__head'>
-      <M3eHeading variant='title' size='medium' level={2}>
-        {title}
-      </M3eHeading>
-      <p className='hint'>{description}</p>
-    </div>
-    {children}
-  </section>
-);
+const CATEGORIES = [
+  { title: '操作', subtitle: '按钮、菜单与更多', items: ACTION_ITEMS },
+  { title: '输入与选择', subtitle: '表单、选择与控件', items: INPUT_ITEMS },
+  { title: '导航', subtitle: '在页面之间找到路', items: NAVIGATION_ITEMS },
+  { title: '内容与布局', subtitle: '组织你的内容', items: CONTENT_ITEMS },
+  { title: '反馈与沟通', subtitle: '把状态告诉用户', items: FEEDBACK_ITEMS },
+];
 
 /**
  * 组件展示页。
  *
- * 布局参照 M3E 的组件总览：按类别分区，每类下面用卡片网格陈列组件，
- * 每张卡片上方是可交互预览，下方是组件名与标签名。
+ * 与 M3E 官方组件总览同样的结构：标题 + 搜索框 + 按类别折叠的面板，
+ * 每格里是一个可直接交互的组件。差别只有分类与名称用中文、不挂文档链接，
+ * 因此名称后面没有箭头；搜索直接过滤本地列表。
  */
-const ShowcasePage = (): JSX.Element => (
-  <div className='page'>
-    <header className='showcase-header'>
-      <M3eHeading variant='display' size='small' level={1}>
-        组件展示
-      </M3eHeading>
-      <p className='page__lead'>
-        下列组件全部来自 M3E 的 Web Components，通过 @m3e/react
-        绑定使用。右上角的外观设置会同时改变这里的配色、密度与动效。
-      </p>
-    </header>
+const ShowcasePage = (): JSX.Element => {
+  const [query, setQuery] = useState('');
+  const keyword = query.trim().toLowerCase();
 
-    <Category title='操作' description='按钮、图标按钮与悬浮操作按钮'>
-      <ShowcaseActions />
-    </Category>
+  const categories = useMemo(
+    () =>
+      CATEGORIES.map((category) => ({
+        ...category,
+        items: category.items.filter(
+          (item) => !keyword || item.name.toLowerCase().includes(keyword),
+        ),
+      })).filter((category) => category.items.length > 0),
+    [keyword],
+  );
 
-    <Category title='输入与选择' description='表单字段、下拉、开关、复选框、单选组与滑块'>
-      <ShowcaseForms />
-    </Category>
+  const matchCount = categories.reduce((count, category) => count + category.items.length, 0);
 
-    <Category title='沟通与反馈' description='进度、加载、提示、提示条、工具提示与徽标'>
-      <ShowcaseFeedback />
-    </Category>
+  return (
+    <div className='page'>
+      <header className='gallery-header'>
+        <div className='gallery-header__copy'>
+          <p className='gallery-eyebrow'>组件总览</p>
+          <M3eHeading variant='display' size='small' level={1}>
+            看看组件长什么样
+          </M3eHeading>
+        </div>
+        <p className='gallery-header__note'>
+          每个格子里都是能直接点、直接输入的真实组件；切换右上角的外观设置，配色、密度与动效会一起变化。
+        </p>
+      </header>
 
-    <Category title='容器' description='卡片、展开面板、对话框与分隔线'>
-      <ShowcaseSurfaces />
-    </Category>
+      <div className='gallery-search'>
+        <M3eSearchBar clearable>
+          <M3eIcon slot='leading' name='search' aria-hidden='true' />
+          <input
+            slot='input'
+            aria-label='搜索组件'
+            placeholder='搜索组件'
+            value={query}
+            onChange={(event): void => setQuery(event.target.value)}
+          />
+        </M3eSearchBar>
+        <p className='gallery-search-status' role='status' aria-live='polite'>
+          {keyword
+            ? matchCount > 0
+              ? `找到 ${matchCount} 个组件`
+              : '没有找到匹配的组件，换个关键词试试'
+            : `共 ${matchCount} 个组件`}
+        </p>
+      </div>
 
-    <Category title='导航与数据' description='选项卡与列表'>
-      <ShowcaseNavigation />
-    </Category>
-  </div>
-);
+      {categories.map((category) => (
+        <M3eExpansionPanel key={category.title} className='gallery-category' open>
+          <span slot='header' className='gallery-category-header'>
+            <span>{category.title}</span>
+            <span>{category.subtitle}</span>
+          </span>
+          <div className='gallery-grid'>
+            {category.items.map((item) => (
+              <GalleryItem key={item.name} name={item.name}>
+                {item.demo}
+              </GalleryItem>
+            ))}
+          </div>
+        </M3eExpansionPanel>
+      ))}
+
+      {matchCount === 0 ? (
+        <p className='gallery-empty demo-caption'>没有找到匹配的组件，换个关键词试试。</p>
+      ) : null}
+    </div>
+  );
+};
 
 export default ShowcasePage;
