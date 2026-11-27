@@ -1,5 +1,6 @@
 import { useState, type JSX } from 'react';
 import { M3eButton } from '@m3e/react/button';
+import { M3eAssistChip, M3eFilterChip } from '@m3e/react/chips';
 import { M3eFab } from '@m3e/react/fab';
 import { M3eIcon } from '@m3e/react/icon';
 import { M3eIconButton, type M3eIconButtonElement } from '@m3e/react/icon-button';
@@ -33,14 +34,10 @@ const ShowcaseActions = (): JSX.Element => {
         </M3eFab>
       </ComponentCard>
 
-      <ComponentCard name='按钮组' tag='m3e-button'>
+      <ComponentCard name='标签' tag='m3e-assist-chip'>
         <div className='preview-column'>
-          <M3eButton variant='tonal' size='small'>
-            Tonal
-          </M3eButton>
-          <M3eButton variant='outlined' size='small'>
-            Outlined
-          </M3eButton>
+          <M3eAssistChip>查看详情</M3eAssistChip>
+          <M3eFilterChip selected>已筛选</M3eFilterChip>
         </div>
       </ComponentCard>
     </div>

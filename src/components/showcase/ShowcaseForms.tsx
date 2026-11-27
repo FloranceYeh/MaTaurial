@@ -31,7 +31,7 @@ const ShowcaseForms = (): JSX.Element => {
             <label slot='label' htmlFor='preview-plan'>
               构建方案
             </label>
-            <input id='preview-plan' autoComplete='off' />
+            <input id='preview-plan' placeholder='输入或选择' autoComplete='off' />
           </M3eFormField>
           {/* htmlFor 即文档里的 for="preview-plan"，用于把下拉挂到输入框上 */}
           <M3eAutocomplete htmlFor='preview-plan'>
