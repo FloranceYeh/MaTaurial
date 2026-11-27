@@ -91,3 +91,9 @@ m3e-form-field.field-narrow {
   white-space: nowrap;
   border: 0;
 }
+
+/* m3e-callout 的 label 默认不换行，长文案在窄窗口会溢出 */
+m3e-callout [slot='label'] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

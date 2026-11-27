@@ -1,5 +1,7 @@
 .app-shell {
   display: grid;
+  /* 单列 + minmax(0,1fr)：避免子元素的最小内容宽度把整页撑出窗口 */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
   /* 应用底色：比内容面板更深/更浅一档，形成"包裹"关系 */
@@ -8,16 +10,21 @@
 }
 
 .app-shell__bar {
+  min-inline-size: 0;
+  overflow: hidden;
   padding-block-start: env(safe-area-inset-top, 0);
 }
 
 .app-shell__body {
+  min-inline-size: 0;
   min-height: 0;
+  overflow: hidden;
 }
 
 /* 抽屉容器铺满剩余空间，内部由 M3E 负责抽屉与内容的编排 */
 .app-shell__drawer {
   display: block;
+  min-inline-size: 0;
   block-size: 100%;
   /* 侧栏底色与应用底色保持一致，只让内容面板形成对比 */
   --m3e-drawer-container-color: var(--md-sys-color-surface-container);
@@ -27,6 +34,7 @@
 
 .app-shell__main {
   block-size: 100%;
+  min-inline-size: 0;
   min-height: 0;
   padding: 0 12px 12px;
 }
