@@ -5,18 +5,9 @@ import { M3eDivider } from '@m3e/react/divider';
 import { M3eIcon } from '@m3e/react/icon';
 import { M3eIconButton } from '@m3e/react/icon-button';
 import { M3eLinearProgressIndicator } from '@m3e/react/progress-indicator';
-import { getAppInfo, isTauri, type AppInfo } from '@services/TauriAPI';
+import { browserAppInfo, getAppInfo, isTauri, type AppInfo } from '@services/TauriAPI';
 import { useTauriApi } from '@services/useTauriApi';
 import './RuntimeCard.css';
-
-/** 浏览器预览时的占位信息，保证页面在没有 Tauri 宿主时也能讲清楚状态。 */
-const browserFallback = (): AppInfo => ({
-  name: __APP_NAME__,
-  version: __APP_VERSION__,
-  tauriVersion: '—',
-  os: '浏览器预览',
-  arch: '—',
-});
 
 const describeRuntime = (desktop: boolean): string =>
   desktop ? 'Tauri 桌面端（Rust 运行时可用）' : '浏览器预览（Tauri 命令不可用）';
@@ -31,7 +22,7 @@ const RuntimeCard = (): JSX.Element => {
   const desktop = isTauri();
 
   const loadAppInfo = useCallback(
-    async (): Promise<AppInfo> => (desktop ? getAppInfo() : browserFallback()),
+    async (): Promise<AppInfo> => (desktop ? getAppInfo() : browserAppInfo()),
     [desktop],
   );
 

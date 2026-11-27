@@ -17,6 +17,15 @@ export const isTauri = (): boolean =>
 /** 读取应用与运行时信息（见 src-tauri/src/lib.rs 的 `app_info` 命令）。 */
 export const getAppInfo = (): Promise<AppInfo> => invoke<AppInfo>('app_info');
 
+/** 浏览器预览时的占位信息，字段与 `app_info` 保持一致，避免页面出现整列空值。 */
+export const browserAppInfo = (): AppInfo => ({
+  name: __APP_NAME__,
+  version: __APP_VERSION__,
+  tauriVersion: '—',
+  os: '浏览器预览',
+  arch: '—',
+});
+
 /** 调用 Rust 端的 `greet` 命令。 */
 export const greet = (name: string): Promise<string> => invoke<string>('greet', { name });
 

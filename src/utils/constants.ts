@@ -1,3 +1,6 @@
+/** 展示用应用名：与 package.json 的 name（构建标识）区分开。 */
+export const APP_DISPLAY_NAME = 'MaTaurial';
+
 /** 主内容区 DOM id：顶栏吸附与"跳到主要内容"都依赖它。 */
 export const CONTENT_ID = 'app-content';
 

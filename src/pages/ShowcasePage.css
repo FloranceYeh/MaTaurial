@@ -4,34 +4,14 @@
   gap: 12px;
 }
 
-.showcase-section-head {
+.showcase-category {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-}
-
-.showcase-demos {
-  display: grid;
   gap: 16px;
 }
 
-.demo-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 12px;
-}
-
-.demo-skeleton {
-  block-size: 56px;
-}
-
-.demo-skeleton--short {
-  block-size: 32px;
-  inline-size: 60%;
-}
-
-.demo-dialog-actions {
+.showcase-category__head {
   display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+  flex-direction: column;
+  gap: 4px;
 }

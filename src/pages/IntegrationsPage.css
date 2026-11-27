@@ -1,0 +1,20 @@
+.integrations-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.integrations-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.integrations-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-block-end: 4px;
+}

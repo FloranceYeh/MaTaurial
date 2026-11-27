@@ -7,7 +7,7 @@ import { M3eIconButton } from '@m3e/react/icon-button';
 import type { ColorScheme } from '@m3e/react/theme';
 import ThemeSettingsDialog from '@components/theme/ThemeSettingsDialog';
 import { useAppTheme } from '@theme/ThemeProvider';
-import { NAV_DRAWER_ID } from '@utils/constants';
+import { APP_DISPLAY_NAME, NAV_DRAWER_ID } from '@utils/constants';
 import type { Destination } from '@utils/destinations';
 import './AppBar.css';
 
@@ -54,7 +54,7 @@ const AppBar = ({ destination, drawerOpen }: AppBarProps): JSX.Element => {
         </M3eIconButton>
 
         <span slot='title' className='app-bar__title'>
-          MaTaurial
+          {APP_DISPLAY_NAME}
         </span>
         <span slot='subtitle' className='app-bar__subtitle'>
           {destination.label}

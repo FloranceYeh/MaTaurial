@@ -9,7 +9,7 @@ import { M3eIconButton } from '@m3e/react/icon-button';
 import { M3eList, M3eListItem } from '@m3e/react/list';
 import RuntimeCard from '@components/runtime/RuntimeCard';
 import { notify } from '@services/snackbar';
-import { openExternal } from '@services/TauriAPI';
+import { APP_DISPLAY_NAME } from '@utils/constants';
 import { RouteName } from '@utils/RouteName';
 import './WelcomePage.css';
 
@@ -78,7 +78,7 @@ const WelcomePage = (): JSX.Element => {
     <div className='page'>
       <section className='welcome-hero'>
         <M3eHeading variant='display' size='small' level={1}>
-          MaTaurial
+          {APP_DISPLAY_NAME}
         </M3eHeading>
         <p className='page__lead'>
           React + Material 3 Expressive + Tauri 的桌面端模板。主题、抽屉导航、路由、Rust 命令与
@@ -105,16 +105,6 @@ const WelcomePage = (): JSX.Element => {
           >
             查看 Tauri 集成
           </M3eButton>
-          <M3eButton
-            variant='text'
-            type='button'
-            onClick={(): void => {
-              void openExternal('https://matraic.github.io/m3e');
-            }}
-          >
-            打开 M3E 文档
-            <M3eIcon slot='trailing-icon' name='open_in_new' aria-hidden='true' />
-          </M3eButton>
         </div>
 
         <div className='welcome-hero__tech'>
@@ -131,12 +121,16 @@ const WelcomePage = (): JSX.Element => {
         <M3eHeading variant='headline' size='small' level={2}>
           快速开始
         </M3eHeading>
-        <div className='welcome-commands'>
+        <M3eList>
           {COMMANDS.map((item) => (
-            <div key={item.command} className='welcome-commands__row'>
-              <span className='welcome-commands__label'>{item.label}</span>
-              <code className='code welcome-commands__code'>{item.command}</code>
+            <M3eListItem key={item.command}>
+              <M3eIcon slot='leading' name='terminal' aria-hidden='true' />
+              {item.label}
+              <span slot='supporting-text' className='code'>
+                {item.command}
+              </span>
               <M3eIconButton
+                slot='trailing'
                 aria-label={`复制命令：${item.command}`}
                 onClick={(): void => {
                   void copyCommand(item.command);
@@ -144,9 +138,9 @@ const WelcomePage = (): JSX.Element => {
               >
                 <M3eIcon name='content_copy' aria-hidden='true' />
               </M3eIconButton>
-            </div>
+            </M3eListItem>
           ))}
-        </div>
+        </M3eList>
       </section>
 
       <section className='page__section'>

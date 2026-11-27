@@ -61,6 +61,19 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
+/* 说明性小字：示例旁的一句话解释 */
+.hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* 表单字段占满可用宽度，但不超过适合阅读的宽度 */
+m3e-form-field.field-narrow {
+  display: block;
+  inline-size: min(100%, 420px);
+}
+
 .code {
   font-family: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
   font-size: 13px;
