@@ -117,3 +117,7 @@ src-tauri              Rust 端：命令、窗口、插件与能力清单
 ## 参考
 
 目录结构参考 [Tauronic](https://github.com/rgilsimoes/tauronic)（组件 / 页面 / 服务 / 主题分层、`src-tauri` 并列、编辑器与格式化配置）。设计系统与界面完全基于 M3E，不使用 Ionic。
+
+## 许可证
+
+[MIT](LICENSE) © 2026 FloranceYeh

@@ -117,3 +117,7 @@ The Components page follows the M3E overview: eyebrow, title and intro, search w
 ## Credits
 
 The structure follows [Tauronic](https://github.com/rgilsimoes/tauronic): components/pages/services/theme layers, `src-tauri` alongside the web app, editor and formatting setup. The design system is M3E, not Ionic.
+
+## License
+
+[MIT](LICENSE) © 2026 FloranceYeh
