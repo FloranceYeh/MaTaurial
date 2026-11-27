@@ -12,10 +12,7 @@ import { useTauriApi } from '@services/useTauriApi';
 import './RuntimeCard.css';
 
 /**
- * 运行环境卡片。
- *
- * 演示 `useTauriApi` 的用法：加载中显示进度条、失败时用 callout 说明原因、
- * 成功时以列表形式展示 Rust 端返回的应用与平台信息。
+ * 运行环境卡片，演示 useTauriApi 的加载、失败与刷新。
  */
 const RuntimeCard = (): JSX.Element => {
   const { language, t } = useI18n();
@@ -26,7 +23,7 @@ const RuntimeCard = (): JSX.Element => {
     [desktop],
   );
 
-  // 浏览器占位信息里包含语言相关的文案，切换语言时重新取一次。
+  // 占位信息含本地化文案，切语言时重新读取。
   const { data, error, loading, reload } = useTauriApi(loadAppInfo, [desktop, language]);
 
   const rows: ReadonlyArray<{ label: string; value: string; icon: string }> = [

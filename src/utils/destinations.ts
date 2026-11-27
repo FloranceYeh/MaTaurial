@@ -1,17 +1,16 @@
 import type { MessageKey } from '@i18n';
 import { RouteName, type RoutePath } from '@utils/RouteName';
 
-/** 一个主导航目的地。图标名对应已在 IconRegistry 中注册的 M3E 图标。 */
+/** 一个导航目的地，图标需已在 IconRegistry 注册。 */
 export type Destination = {
   path: RoutePath;
-  /** 导航文案的翻译键，切换语言时无需重建导航数据。 */
+  /** 导航文案的翻译键。 */
   labelKey: MessageKey;
   icon: string;
 };
 
 /**
- * 单一数据源：导航、顶栏标题与路由共用这一份目的地定义，
- * 避免出现多套导航状态。
+ * 导航、顶栏和路由共用的目的地列表。
  */
 export const destinations: readonly Destination[] = [
   {

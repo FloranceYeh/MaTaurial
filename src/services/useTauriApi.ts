@@ -15,11 +15,8 @@ const toMessage = (cause: unknown): string => {
 };
 
 /**
- * 执行一个异步的 Tauri 调用，并暴露 loading / error / reload。
- *
- * 与直接 `useEffect` 手写相比，这里额外处理了两件事：
- * 组件卸载后不再 setState；`loader` 每次渲染变化不会重复请求，
- * 只有 `deps` 或手动 `reload()` 时才重新执行。
+ * 执行一次异步 Tauri 调用，提供 loading / error / reload。`loader` 变化不会重复请求，
+ * 只在 deps 或 reload 时重跑。
  */
 export const useTauriApi = <T>(
   loader: () => Promise<T>,

@@ -1,7 +1,5 @@
 /*
- * 页面级布局工具类。
- * M3E 已提供卡片、列表、展开面板等容器组件，这里只补充"宿主应用"层面的
- * 栅格与间距，全部基于 m3e-theme 生成的语义色，不引入自定义色板。
+ * 页面级布局工具类。只补栅格与间距，颜色全用 m3e-theme 的语义色。
  */
 
 .page {
@@ -58,16 +56,15 @@
 }
 
 /*
- * 页面级容器：列表与卡片落在有色的填充面上，不再用描边区分层次。
- * 组件展示页保持 M3E 示例的原始外观，所以排除在外。
+ * 页面容器用填充面区分层次，组件展示页除外。
  */
 :root {
-  /* 亮色主题的中性容器都接近页面底色，往下退一档用 surface-dim 拉开层次。 */
+  /* 亮色下用 surface-dim 拉开层次。 */
   --app-surface-fill: var(--md-sys-color-surface-dim);
 }
 
 :root[data-theme='dark'] {
-  /* 深色主题里容器层级够清楚，直接用最高一档的中性容器。 */
+  /* 深色下层级已够，用最高一档中性容器。 */
   --app-surface-fill: var(--md-sys-color-surface-container-highest);
 }
 
@@ -112,14 +109,14 @@ m3e-radio,
   color: var(--md-sys-color-on-surface-variant);
 }
 
-/* 说明性小字：示例旁的一句话解释 */
+/* 说明性小字 */
 .hint {
   margin: 0;
   font-size: 0.8125rem;
   color: var(--md-sys-color-on-surface-variant);
 }
 
-/* 表单字段占满可用宽度，但不超过适合阅读的宽度 */
+/* 表单字段宽度上限 */
 m3e-form-field.field-narrow {
   display: block;
   inline-size: min(100%, 420px);

@@ -82,7 +82,7 @@ export type GalleryItem = {
   name: string;
   /** 需要横向空间的示例占两列。 */
   wide?: boolean;
-  /** 卡片上半部分的现场示例。 */
+  /** 卡片里的示例。 */
   content: ReactNode;
 };
 
@@ -94,7 +94,7 @@ export type GalleryCategory = {
   items: readonly GalleryItem[];
 };
 
-/** 轮播用的本地插画，避免桌面端在离线时依赖外部图片地址。 */
+/** 轮播插画，本地资源，离线可用。 */
 const DESTINATIONS = [
   { title: 'Coast', subtitle: 'Follow the ocean breeze', image: '/showcase/coast.svg' },
   { title: 'Forest', subtitle: 'Take the quieter trail', image: '/showcase/forest.svg' },
@@ -107,10 +107,7 @@ const DESTINATIONS = [
 ] as const;
 
 /**
- * 底部面板示例。
- *
- * 面板挂到画廊根部，而不是塞进某张卡片：它是固定定位的浮层，放在分类面板内部
- * 容易被展开动画的裁剪影响，也和官方总览把面板放在 body 末端的做法一致。
+ * 底部面板示例。放在画廊根部，避免被分类面板的展开动画裁剪。
  */
 export const GalleryBottomSheet = (): JSX.Element => (
   <M3eBottomSheet id='gallery-sheet' modal handle hideable detents={['fit', 'half', 'full']}>
@@ -123,7 +120,7 @@ export const GalleryBottomSheet = (): JSX.Element => (
   </M3eBottomSheet>
 );
 
-/** 轻触手势示例：统计手势结束的次数，验证事件确实由 M3E 手势组件产生。 */
+/** 轻触手势：统计手势结束次数。 */
 const GesturePreview = (): JSX.Element => {
   const [taps, setTaps] = useState(0);
 
@@ -143,7 +140,7 @@ const GesturePreview = (): JSX.Element => {
   );
 };
 
-/** 滑动消除示例：消除与复位都需要调用组件实例方法。 */
+/** 滑动消除示例。 */
 const SwipeRevealPreview = (): JSX.Element => {
   const reveal = useRef<M3eSwipeRevealElement>(null);
 
@@ -175,7 +172,7 @@ const SwipeRevealPreview = (): JSX.Element => {
   );
 };
 
-/** 主题示例：用当前种子色再生成一套配色，色块随应用主题变化。 */
+/** 用当前种子色生成一套配色。 */
 const ThemePreview = (): JSX.Element => {
   const { settings } = useAppTheme();
 
@@ -193,10 +190,7 @@ const ThemePreview = (): JSX.Element => {
 const showSnackbar = (): void => notify(translate('showcase.snackbarMessage'));
 
 /**
- * 组件画廊的数据源。
- *
- * 分类、卡片顺序、宽卡（占两列）与示例内容都对齐 M3E 官方组件总览，
- * 区别只有两点：组件名不再链到外部文档；示例改用 @m3e/react 的包装组件书写。
+ * 画廊数据：分类、顺序与示例内容。
  */
 export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   {
@@ -1067,17 +1061,14 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   },
 ];
 
-/** 组件总数，用于搜索框未输入时的状态文案。 */
+/** 组件总数，用于搜索框为空时的文案。 */
 export const GALLERY_ITEM_COUNT = GALLERY_CATEGORIES.reduce(
   (total, category) => total + category.items.length,
   0,
 );
 
 /**
- * 中文检索词。
- *
- * 卡片标题保留组件在 M3E 文档里的英文名，方便和代码、文档对照；
- * 搜索时再额外匹配这里的中文说法，输入"按钮""日期"也能找到。
+ * 中文检索词。卡片标题保留英文组件名，搜索时额外匹配这里。
  */
 const KEYWORDS: Readonly<Record<string, string>> = {
   Button: '按钮',
@@ -1140,12 +1131,12 @@ const KEYWORDS: Readonly<Record<string, string>> = {
   'Swipe Reveal': '滑动 侧滑',
 };
 
-/** 卡片是否命中关键词：英文组件名与中文说法都参与匹配。 */
+/** 英文名或中文说法命中即为匹配。 */
 export const matchesGalleryItem = (item: GalleryItem, keyword: string): boolean =>
   item.name.toLowerCase().includes(keyword) ||
   (KEYWORDS[item.name]?.toLowerCase().includes(keyword) ?? false);
 
-/** 按组件名或中文关键词过滤，返回仍有命中的分类；关键词为空时返回全部。 */
+/** 按关键词过滤分类，关键词为空时返回全部。 */
 export const filterGallery = (query: string): readonly GalleryCategory[] => {
   const keyword = query.trim().toLowerCase();
   if (!keyword) return GALLERY_CATEGORIES;

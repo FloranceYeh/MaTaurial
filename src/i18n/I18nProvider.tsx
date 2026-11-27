@@ -25,10 +25,8 @@ type I18nProviderProps = {
 };
 
 /**
- * Language boundary.
- *
- * The store lives outside React so plain modules (services, notifications)
- * can translate too; this provider only re-renders the tree when it changes.
+ * Language boundary. The store lives outside React so plain modules can
+ * translate too; this provider only re-renders when the language changes.
  */
 export const I18nProvider = ({ children }: I18nProviderProps): JSX.Element => {
   const language = useSyncExternalStore(subscribeLanguage, getLanguage, getLanguage);

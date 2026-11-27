@@ -10,10 +10,7 @@ type NotifyOptions = {
 };
 
 /**
- * 轻量提示。
- *
- * 使用 M3E 的全局 snackbar 服务：任意组件都可以调用，无需在组件树里挂载容器。
- * 适合"操作已生效"这类短暂反馈；需要用户决策的错误请用对话框或内联提示。
+ * 全局轻提示。适合短暂反馈；需要用户决策时改用对话框或内联提示。
  */
 export const notify = (message: string, options: NotifyOptions = {}): void => {
   const { action, onAction, duration } = options;

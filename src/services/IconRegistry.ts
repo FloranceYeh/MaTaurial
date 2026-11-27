@@ -1,12 +1,6 @@
 /**
- * M3E 图标注册入口。
- *
- * `@m3e/icons` 的每个模块在导入时会调用 `registerIcon()` 把 SVG 写入
- * `m3e-icon` 的注册表，所以这里只做副作用导入。相比加载 Material Symbols
- * 网络字体，SVG 图标可离线使用，桌面端首屏也不会因网络抖动而缺图标。
- *
- * 需要新图标时：确认 `node_modules/@m3e/icons/dist/outlined/<name>.js` 存在，
- * 然后在此追加一行导入即可。
+ * M3E 图标注册。每个导入都会调用 `registerIcon()`，所以这里只做副作用导入。
+ * 新图标确认 `@m3e/icons/dist/outlined/<name>.js` 存在后，追加一行即可。
  */
 
 // 导航与外壳

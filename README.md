@@ -2,9 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-An app starter built with React, Material 3 Expressive (M3E), and Tauri.
-
-Theming, drawer navigation, routing, Rust commands, and code style are already in place, so a new project can skip the setup and start on the product. The interface is a top app bar and a drawer wrapped around a rounded content surface, and every control comes from M3E Web Components.
+A template for apps built with React 19, Material 3 Expressive (M3E) Web Components and Tauri 2. Theme, routing, drawer navigation and two Rust commands are already wired; the UI is built from M3E components.
 
 ## Preview
 
@@ -16,16 +14,20 @@ Theming, drawer navigation, routing, Rust commands, and code style are already i
 | -------------------------------------------------- | ---------------------------------------------------- |
 | ![Appearance](docs/screenshots/theme-settings.png) | ![Narrow drawer](docs/screenshots/mobile-drawer.png) |
 
+| Mobile home                                         | Mobile gallery                                          | Mobile appearance                                                |
+| --------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------- |
+| ![Mobile home](docs/screenshots/mobile-welcome.png) | ![Mobile gallery](docs/screenshots/mobile-showcase.png) | ![Mobile appearance](docs/screenshots/mobile-theme-settings.png) |
+
 ## Stack
 
 | Layer         | Choice                                                                         |
 | ------------- | ------------------------------------------------------------------------------ |
 | View          | React 19 + TypeScript 6 (strict)                                               |
 | Design system | [M3E](https://matraic.github.io/m3e) Web Components, `@m3e/web` + `@m3e/react` |
-| Icons         | SVG icons from `@m3e/icons`, bundled at build time and available offline       |
+| Icons         | SVG icons from `@m3e/icons`, bundled at build time, offline                    |
 | Desktop shell | Tauri 2 (Rust + WebView2 / WKWebView)                                          |
 | Build         | Vite 8 + pnpm                                                                  |
-| Formatting    | Prettier 3 + EditorConfig, checked before commit                               |
+| Formatting    | Prettier 3 + EditorConfig                                                      |
 
 ## Quick start
 
@@ -45,49 +47,49 @@ pnpm typecheck    # typecheck only
 ```
 src
 ├─ components
-│  ├─ app-bar          app bar: menu, version, language, appearance
-│  ├─ app-shell        shell: app bar + drawer + rounded content pane
-│  ├─ navigation       drawer navigation (m3e-nav-menu)
+│  ├─ app-bar          menu, version, language, appearance
+│  ├─ app-shell        app bar + drawer + rounded content pane
+│  ├─ navigation       drawer menu (m3e-nav-menu)
 │  ├─ runtime          runtime card (app_info example)
 │  ├─ showcase         gallery cards and sections
 │  └─ theme            appearance dialog
 ├─ i18n                messages, language store, I18nProvider
-├─ pages               routed pages: welcome / components / bridge / about
+├─ pages               welcome / components / bridge / about
 ├─ services            TauriAPI, useTauriApi, snackbar, icon registry
-├─ theme               ThemeProvider (m3e-theme boundary) and layout helpers
+├─ theme               ThemeProvider (m3e-theme boundary), layout helpers
 ├─ types               module declaration for `@m3e/icons`
 ├─ utils               routes, destinations, constants
-├─ App.tsx             language + theme providers, HashRouter
+├─ App.tsx             providers and HashRouter
 ├─ global.css          reset, type, scrollbars
-└─ main.tsx            entry point
-src-tauri              Rust side: commands, window, plugins, capabilities
+└─ main.tsx            entry
+src-tauri              commands, window, plugins, capabilities
 ```
 
 ## Languages
 
-- Each language has its own file: `src/i18n/en.ts` and `src/i18n/zh.ts`. English is the source; the Chinese file must cover the same keys.
-- English is the default. The app-bar language button switches between 中文 and English, remembers the choice in localStorage, and updates `<html lang>` and the document title.
-- The language store lives outside React, so plain modules (such as the browser fallback in `TauriAPI`) can read the current language too.
-- Gallery demo copy stays in English so it can be compared with the M3E documentation; the gallery chrome is translated.
+- `src/i18n/en.ts` is the source; `src/i18n/zh.ts` must cover the same keys.
+- English is the default. The app-bar button switches languages, stores the choice in localStorage, and updates `<html lang>` and the title.
+- The language store lives outside React, so plain modules (such as the browser fallback in `TauriAPI`) can translate too.
+- Gallery demo copy stays in English to match the M3E docs; the rest of the page is translated.
 
 ## Theming
 
-- `src/theme/ThemeProvider.tsx` wraps the app in `m3e-theme`; color, density, and motion are generated from it.
-- Appearance settings (the tune icon) cover light/dark/system, seed color, density (-3 to +1), and expressive motion.
-- Only preferences are persisted. The palette is regenerated by `m3e-theme`; custom styles consume semantic `--md-sys-color-*` roles.
-- M3E menus, selects, and snackbars mount under `<body>`. `ThemeProvider` mirrors `--md-sys-*` onto `<html>` so those overlays follow the theme too.
+- `src/theme/ThemeProvider.tsx` wraps the app in `m3e-theme`; color, density and motion come from it.
+- The appearance dialog covers light/dark/system, seed color, density (-3 to +1) and expressive motion.
+- Only preferences are stored. Styles use the `--md-sys-color-*` roles.
+- Menus and snackbars mount under `<body>`, so `ThemeProvider` mirrors `--md-sys-*` onto `<html>`.
 
 ## Layout
 
-- The app bar spans the top; `m3e-drawer-container` below it holds the drawer and the main area.
-- The main area is a rounded `surface` pane on the app background, with its own scroll container.
-- At 960px and wider the drawer is persistent (side); 600–959px pushes, narrower screens overlay. The menu button is wired through `m3e-drawer-toggle`.
-- On mobile the app bar reserves the top safe area (status bar / notch), and the content pane and drawer footer stay clear of the bottom home indicator.
-- Narrow screens use 8px gutters and single-column page grids; gallery examples only span two columns when their container is at least 496px wide.
+- Top app bar; `m3e-drawer-container` below it holds the drawer and the main area.
+- The main area is a rounded `surface` with its own scroll container.
+- The drawer is persistent at 960px and up, pushes at 600–959px, and overlays below that. The menu button uses `m3e-drawer-toggle`.
+- On mobile the app bar keeps clear of the status bar and the content pane clears the home indicator.
+- Narrow screens use 8px gutters and single-column grids; wide gallery cards span two columns once the container is 496px.
 
 ## Component gallery
 
-The Components page follows the structure of the M3E overview: a small eyebrow, title and intro, search with a match count, and collapsible category panels. Each cell is a live, interactive example with the component name underneath. It covers 58 components across actions, inputs, navigation, content, feedback, and interaction.
+The Components page follows the M3E overview: eyebrow, title and intro, search with a match count, and collapsible categories. Each cell is a live example with the component name underneath, covering 58 components across six categories.
 
 ## Tauri bridge
 
@@ -98,20 +100,20 @@ The Components page follows the structure of the M3E overview: a small eyebrow, 
 | `greet(name, language)` | Returns a greeting in the requested language                   |
 | `app_info()`            | Returns app name, version, Tauri version, OS, and architecture |
 
-The UI wraps them in `src/services/TauriAPI.ts` and falls back to placeholder data in the browser. External links go through `@tauri-apps/plugin-opener` (`opener:default` is granted in the capability file).
+`src/services/TauriAPI.ts` wraps them and falls back to placeholder data in the browser. Links open through `@tauri-apps/plugin-opener` (`opener:default` in the capability file).
 
 ## Formatting
 
 - Prettier config is in `.prettierrc` (2 spaces, single quotes, LF, 100 columns); `.editorconfig` and `.gitattributes` keep line endings consistent.
-- Path aliases match the Vite config: `@components` `@pages` `@hooks` `@services` `@theme` `@utils` `@assets` `@i18n`.
-- `.vscode/settings.json` points at the M3E Custom Elements Manifest for component completion in HTML and CSS.
+- Path aliases match Vite: `@components` `@pages` `@hooks` `@services` `@theme` `@utils` `@assets` `@i18n`.
+- `.vscode/settings.json` points at the M3E Custom Elements Manifest for component completion.
 
-## Known limitations
+## Notes
 
 - Browser preview has no Rust host, so commands return placeholder data and the page says so.
-- `greet` falls back to English when the language argument is unknown.
-- The production build warns that the main chunk is over 500 kB because of M3E components and icons; add route-level dynamic imports if that matters for your target.
+- `greet` falls back to English for unknown languages.
+- The build warns about a main chunk over 500 kB from M3E and the icons; add route-level imports if the size matters.
 
 ## Credits
 
-The project structure follows [Tauronic](https://github.com/rgilsimoes/tauronic) (components/pages/services/theme layers, `src-tauri` alongside the web app, editor and formatting setup). The design system and UI are built entirely with M3E, not Ionic.
+The structure follows [Tauronic](https://github.com/rgilsimoes/tauronic): components/pages/services/theme layers, `src-tauri` alongside the web app, editor and formatting setup. The design system is M3E, not Ionic.

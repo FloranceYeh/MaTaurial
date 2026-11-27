@@ -4,7 +4,7 @@
   gap: 12px;
 }
 
-/* 参考组件总览的小标签排版，颜色仍取当前主题的 primary */
+/* 小标签：取主题 primary */
 .showcase-eyebrow {
   margin: 0;
   color: var(--md-sys-color-primary);
@@ -13,7 +13,7 @@
   letter-spacing: 0.12em;
 }
 
-/* 画廊比其它页面宽一档，宽屏下能放下四列 */
+/* 画廊比其它页面宽一档 */
 .showcase-page {
   max-width: 1200px;
 }

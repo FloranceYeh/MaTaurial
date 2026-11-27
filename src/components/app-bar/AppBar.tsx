@@ -14,15 +14,12 @@ import './AppBar.css';
 
 type AppBarProps = {
   destination: Destination;
-  /** 抽屉是否展开：用于同步菜单按钮的选中态与图标。 */
+  /** 抽屉是否展开，用于同步菜单按钮。 */
   drawerOpen: boolean;
 };
 
 /**
- * 标题栏：菜单开关、品牌与当前目的地、版本号，以及语言切换与外观设置入口。
- * 它位于内容面板之外，因此始终可见，并与侧边抽屉一起"包住"主内容。
- *
- * 浅色 / 深色切换放在外观设置里；这里留给语言，因为语言是更常用的一次性选择。
+ * 顶栏：抽屉开关、应用名、当前页面、版本、语言与外观入口。
  */
 const AppBar = ({ destination, drawerOpen }: AppBarProps): JSX.Element => {
   const { language, toggleLanguage, t } = useI18n();
@@ -31,7 +28,7 @@ const AppBar = ({ destination, drawerOpen }: AppBarProps): JSX.Element => {
   return (
     <>
       <M3eAppBar className='app-bar'>
-        {/* 抽屉开关：m3e-drawer-toggle 负责与抽屉状态联动，按钮本身是 toggle 语义 */}
+        {/* 抽屉开关：m3e-drawer-toggle 负责与抽屉联动 */}
         <M3eIconButton
           slot='leading'
           toggle

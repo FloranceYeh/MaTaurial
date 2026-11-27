@@ -1,5 +1,5 @@
 .theme-settings-dialog {
-  /* 默认上限 560px 会截断设置项；放宽并允许内容区滚动 */
+  /* 默认高度上限会截断设置项 */
   --m3e-dialog-max-height: min(760px, 100% - 48px);
 }
 
@@ -9,7 +9,7 @@
   gap: 20px;
   min-width: min(380px, 76vw);
   padding-block: 8px;
-  /* 内容超出时在对话框内部滚动，而不是被裁掉 */
+  /* 内容超出时在对话框内滚动 */
   min-height: 0;
   overflow-y: auto;
 }
@@ -38,7 +38,7 @@
   font-size: 0.8125rem;
 }
 
-/* 单选组：选项以 label 包裹 m3e-radio，保证文字在无 shadow 插槽时也能显示 */
+/* 用 label 包裹 m3e-radio，保证文字可见 */
 .theme-settings__options {
   display: flex;
   flex-wrap: wrap;

@@ -37,7 +37,7 @@ const PRINCIPLES: ReadonlyArray<{ icon: string; titleKey: MessageKey; textKey: M
 ];
 
 /**
- * 关于页：技术栈、取舍与版本信息。
+ * 关于页：技术栈、原则与构建信息。
  */
 const AboutPage = (): JSX.Element => {
   const { t } = useI18n();

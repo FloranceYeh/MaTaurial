@@ -1,9 +1,6 @@
 use serde::Serialize;
 
-/// 应用与运行时信息。
-///
-/// 用 `serde(rename_all = "camelCase")` 直接对应前端 `AppInfo` 类型，
-/// 避免两端各自做字段名转换。
+/// 应用与运行时信息，camelCase 对应前端 AppInfo。
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct AppInfo {
@@ -14,7 +11,7 @@ struct AppInfo {
     arch: String,
 }
 
-/// 接收一个名字与界面语言并返回问候语，用于演示参数传递与返回值。
+/// 返回问候语，演示参数传递与返回值。
 #[tauri::command]
 fn greet(name: &str, language: Option<String>) -> String {
     match language.as_deref() {

@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
 
 /**
- * 订阅一条媒体查询，并在视口变化时触发重渲染。
- *
- * 应用外壳用它决定渲染导航栏（窄屏）还是导航轨道（宽屏），
- * 而不是同时渲染两套导航再用 CSS 隐藏——那样会让隐藏项仍然可聚焦。
+ * 订阅一条媒体查询，视口变化时更新；无 window 时返回 fallback。
  */
 export const useMediaQuery = (query: string, fallback = false): boolean => {
   const [matches, setMatches] = useState<boolean>(() =>

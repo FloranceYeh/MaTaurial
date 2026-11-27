@@ -48,7 +48,7 @@ const COMMANDS: ReadonlyArray<{ labelKey: MessageKey; command: string }> = [
   { labelKey: 'home.command.desktop', command: 'pnpm tauri:dev' },
 ];
 
-/** 技术底座：logo 放进形状里，整块形状链到各自官网。 */
+/** 技术栈入口：logo 放在形状里，整块链到官网。 */
 const STACK_LINKS = [
   {
     key: 'tauri',
@@ -74,10 +74,7 @@ const STACK_LINKS = [
 ] as const;
 
 /**
- * 首页。
- *
- * 首屏只回答一个问题：这个项目适合拿来做什么。
- * 往下是三个入口、三条命令和一块运行环境信息。
+ * 首页：简介、技术栈、页面入口、启动命令与运行环境。
  */
 const WelcomePage = (): JSX.Element => {
   const navigate = useNavigate();
@@ -140,7 +137,6 @@ const WelcomePage = (): JSX.Element => {
           <M3eHeading variant='title' size='medium' level={2}>
             {t('home.stack.title')}
           </M3eHeading>
-          <span className='hint'>{t('home.stack.hint')}</span>
         </div>
 
         <div className='home-stack'>
@@ -173,7 +169,6 @@ const WelcomePage = (): JSX.Element => {
           <M3eHeading variant='title' size='medium' level={2}>
             {t('home.pages.title')}
           </M3eHeading>
-          <span className='hint'>{t('home.pages.hint')}</span>
         </div>
 
         <div className='home-entries'>
@@ -205,7 +200,6 @@ const WelcomePage = (): JSX.Element => {
           <M3eHeading variant='title' size='medium' level={2}>
             {t('home.run.title')}
           </M3eHeading>
-          <span className='hint'>{t('home.run.hint')}</span>
         </div>
 
         <M3eList variant='segmented'>
@@ -237,7 +231,6 @@ const WelcomePage = (): JSX.Element => {
           <M3eHeading variant='title' size='medium' level={2}>
             {t('home.environment.title')}
           </M3eHeading>
-          <span className='hint'>{t('home.environment.hint')}</span>
         </div>
         <RuntimeCard />
       </section>

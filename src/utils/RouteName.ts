@@ -1,8 +1,5 @@
 /**
- * 路由表。
- *
- * 使用 Hash 路由，是因为 Tauri 在生产环境通过自定义协议加载静态文件，
- * 避免刷新时由服务端处理 history 路径。
+ * 路由表。Hash 路由适配 Tauri 自定义协议下的静态资源加载。
  */
 export const RouteName = {
   WELCOME: '/',

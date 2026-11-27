@@ -19,15 +19,15 @@ import { useMediaQuery } from '@hooks/useMediaQuery';
 import type { MessageKey } from '@i18n';
 import { THEME_STORAGE_KEY } from '@utils/constants';
 
-/** 应用级外观设置，全部直接映射到 `m3e-theme` 的属性。 */
+/** 应用级外观设置，直接映射到 `m3e-theme` 的属性。 */
 export type ThemeSettings = {
-  /** 配色来源：跟随系统 / 强制浅色 / 强制深色。 */
+  /** 配色方案。 */
   scheme: ColorScheme;
   /** 密度，M3E 主题支持 -3 到 +1。 */
   density: number;
   /** 动效风格。 */
   motion: MotionScheme;
-  /** 品牌种子色，M3E 会据此生成整套配色。 */
+  /** 种子色，M3E 据此生成整套配色。 */
   color: string;
 };
 
@@ -38,7 +38,7 @@ export const DEFAULT_THEME_SETTINGS: ThemeSettings = {
   color: '#6750a4',
 };
 
-/** 品牌色候选，用于设置面板中的色卡。 */
+/** 品牌色候选，用于设置面板的色卡。 */
 export const THEME_SEEDS: ReadonlyArray<{ id: string; labelKey: MessageKey; color: string }> = [
   { id: 'violet', labelKey: 'theme.seed.violet', color: '#6750a4' },
   { id: 'lagoon', labelKey: 'theme.seed.lagoon', color: '#006a6a' },
@@ -55,7 +55,7 @@ type ThemeContextValue = {
   /** 合并式更新，只传需要变化的字段。 */
   updateSettings: (patch: Partial<ThemeSettings>) => void;
   resetSettings: () => void;
-  /** 当前实际生效的深浅色，供图标与文案使用。 */
+  /** 当前实际生效的深浅色。 */
   isDark: boolean;
 };
 
@@ -73,7 +73,7 @@ export const clampDensity = (value: number): number => Math.min(1, Math.max(-3, 
 const isHexColor = (value: unknown): value is string =>
   typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
 
-/** 读取本地偏好；任何字段不合法都回退到默认值，避免脏数据破坏主题。 */
+/** 读取本地偏好，字段非法时回退默认值。 */
 const readStoredSettings = (): ThemeSettings => {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -102,11 +102,7 @@ type ThemeProviderProps = {
 };
 
 /**
- * 应用主题边界。
- *
- * - 所有 M3E 组件都放在 `m3e-theme` 内部，从而继承同一套配色、密度与动效；
- * - 用户偏好持久化到 localStorage，只保存"选择"而不是生成后的调色板；
- * - 同步 `<html>` 的 color-scheme，让原生滚动条与表单控件跟随主题。
+ * 主题边界：统一 `m3e-theme`，加载偏好，并把变量镜像给 body 下的浮层。
  */
 export const ThemeProvider = ({ children }: ThemeProviderProps): JSX.Element => {
   const [settings, setSettings] = useState<ThemeSettings>(readStoredSettings);
@@ -116,11 +112,8 @@ export const ThemeProvider = ({ children }: ThemeProviderProps): JSX.Element => 
   const mirroredTokens = useRef<string[]>([]);
 
   /**
-   * 把 m3e-theme 生成的 `--md-sys-*` 变量同步到 `<html>`。
-   *
-   * M3E 的下拉面板、菜单、snackbar 等浮层会挂到 `<body>` 下，
-   * 它们在 `m3e-theme` 子树之外，拿不到主题变量，只能继承 documentElement 上的值。
-   * 不同步的话，这些浮层会一直使用 M3E 的默认浅色。
+   * 把 `--md-sys-*` 镜像到 `<html>`：菜单、snackbar 等浮层挂在 body 下，
+   * 拿不到 `m3e-theme` 里的变量。
    */
   const mirrorThemeTokens = useCallback((): void => {
     const theme = themeRef.current;
@@ -141,7 +134,7 @@ export const ThemeProvider = ({ children }: ThemeProviderProps): JSX.Element => 
     mirroredTokens.current = names;
   }, []);
 
-  // 主题属性变化后，等 m3e-theme 自己完成一次更新，再镜像变量
+  // 主题属性变化后，等 m3e-theme 更新完再镜像
   useEffect(() => {
     const frame = window.requestAnimationFrame(mirrorThemeTokens);
     return (): void => window.cancelAnimationFrame(frame);
@@ -160,7 +153,7 @@ export const ThemeProvider = ({ children }: ThemeProviderProps): JSX.Element => 
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
     } catch {
-      // 隐私模式或存储被禁用时忽略，主题仍然生效。
+      // 存储不可用时忽略，主题仍然生效。
     }
   }, [settings]);
 

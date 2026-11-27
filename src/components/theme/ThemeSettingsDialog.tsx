@@ -31,10 +31,7 @@ type ThemeSettingsDialogProps = {
 };
 
 /**
- * 外观设置面板。
- *
- * 所有选择最终都落到 `m3e-theme` 的属性上，由主题统一生成配色与动效；
- * 文案走 i18n，切换语言时对话框无需重新挂载。
+ * 外观设置：所有选项都映射到 `m3e-theme` 的属性。
  */
 const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.Element => {
   const { settings, updateSettings, resetSettings } = useAppTheme();

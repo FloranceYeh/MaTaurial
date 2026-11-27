@@ -44,7 +44,7 @@ const CAPABILITIES: ReadonlyArray<{ icon: string; titleKey: MessageKey; textKey:
 ];
 
 /**
- * Rust 桥接页：两个命令把界面接到原生侧，同时说明浏览器预览的边界。
+ * Rust 桥接页：演示 greet 与 app_info，并说明浏览器预览的限制。
  */
 const IntegrationsPage = (): JSX.Element => {
   const { language, t } = useI18n();
@@ -58,7 +58,7 @@ const IntegrationsPage = (): JSX.Element => {
     async (): Promise<AppInfo> => (desktop ? getAppInfo() : browserAppInfo()),
     [desktop],
   );
-  // 浏览器占位信息里有本地化文案，切换语言时重新取一次。
+  // 占位信息含本地化文案，切语言时重新读取。
   const { data: info, loading, error } = useTauriApi(loadAppInfo, [desktop, language]);
 
   const errorText = (cause: unknown): string => {

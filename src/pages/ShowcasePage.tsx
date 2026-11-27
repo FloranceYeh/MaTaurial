@@ -8,10 +8,7 @@ import { useI18n } from '@i18n/I18nProvider';
 import './ShowcasePage.css';
 
 /**
- * 组件展示页。
- *
- * 结构对齐 M3E 官方组件总览的组件画廊：标题说明 → 搜索 → 按类别折叠的示例网格。
- * 示例本身用 @m3e/react 包装组件书写，组件名只作为纯文本标签，不挂外部文档链接。
+ * 组件展示页：标题、搜索与按类别折叠的示例。
  */
 const ShowcasePage = (): JSX.Element => {
   const { t } = useI18n();

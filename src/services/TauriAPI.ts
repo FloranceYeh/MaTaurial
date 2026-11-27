@@ -3,7 +3,7 @@ import { openUrl } from '@tauri-apps/plugin-opener';
 import { translate } from '@i18n';
 import type { Language } from '@i18n';
 
-/** Rust 端 `app_info` 命令返回的数据结构（字段与 serde 的 camelCase 输出一致）。 */
+/** Rust 端 `app_info` 的返回结构，字段与 serde 的 camelCase 输出一致。 */
 export type AppInfo = {
   name: string;
   version: string;
@@ -16,10 +16,10 @@ export type AppInfo = {
 export const isTauri = (): boolean =>
   typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 
-/** 读取应用与运行时信息（见 src-tauri/src/lib.rs 的 `app_info` 命令）。 */
+/** 读取应用与运行时信息（见 `src-tauri/src/lib.rs` 的 `app_info`）。 */
 export const getAppInfo = (): Promise<AppInfo> => invoke<AppInfo>('app_info');
 
-/** 浏览器预览时的占位信息，字段与 `app_info` 保持一致，避免页面出现整列空值。 */
+/** 浏览器预览用的占位信息，字段与 `app_info` 一致。 */
 export const browserAppInfo = (): AppInfo => ({
   name: __APP_NAME__,
   version: __APP_VERSION__,

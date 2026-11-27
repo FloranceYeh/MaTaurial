@@ -14,18 +14,14 @@ type GalleryProps = {
 };
 
 /**
- * 组件画廊本体。
- *
- * 分类用 `m3e-expansion-panel` 折叠，卡片在自适应网格里排布，宽卡在容器够宽时占两列。
- * 搜索时不卸载示例（避免自定义元素反复重建），只切换 `hidden`：
- * 没有命中的卡片隐藏、整类没有命中的分类隐藏，命中分类自动展开。
+ * 组件画廊。搜索时只切换 `hidden`，不卸载示例，避免自定义元素重建。
  */
 const Gallery = ({ query }: GalleryProps): JSX.Element => {
   const { t } = useI18n();
   const keyword = query.trim().toLowerCase();
   const [openIds, setOpenIds] = useState<readonly string[]>(['actions']);
 
-  // 搜索期间忽略用户折叠，避免刚展开又被收起；清空后回到搜索前的展开状态。
+  // 搜索期间不响应用户折叠，清空后恢复原状态。
   const setCategoryOpen = (id: string, open: boolean): void => {
     if (keyword) return;
     setOpenIds((current) => {

@@ -1,12 +1,9 @@
 /**
- * English copy — the source language.
- *
- * MessageKey is derived from these keys, so every other language file must
- * cover the same set. Keep entries short and human: they explain what the
- * starter is for, not everything it does.
+ * English copy. MessageKey is derived from these keys, so every other
+ * language file has to match them.
  */
 export const en = {
-  'app.title': 'MaTaurial · a Material 3 app starter',
+  'app.title': 'MaTaurial · a Material 3 starter template',
   'app.skip': 'Skip to content',
 
   'appbar.menu.collapse': 'Collapse navigation',
@@ -38,25 +35,23 @@ export const en = {
   'theme.density.roomy': 'Roomy',
   'theme.density.custom': 'Custom',
   'theme.motion': 'Expressive motion',
-  'theme.motion.hint': 'Off uses the calmer standard spring.',
+  'theme.motion.hint': 'Off uses the standard spring.',
   'theme.reset': 'Reset',
   'theme.done': 'Done',
 
   'home.eyebrow': 'Tauri 2 · Material 3 Expressive',
   'home.lead':
-    'An app starter that already looks and feels finished: Material 3 Expressive up front, Rust underneath, and the wiring out of your way.',
+    'A template built with React, Material 3 Expressive and Tauri. Theme, routing, navigation and the Rust commands are already wired.',
   'home.cta.showcase': 'Browse components',
-  'home.cta.integrations': 'See the Rust bridge',
+  'home.cta.integrations': 'Try the Rust bridge',
   'home.pages.title': 'Pages',
-  'home.pages.hint': 'Three ways into the skeleton.',
   'home.entry.showcase.title': 'Components',
-  'home.entry.showcase.text': 'Every component, live.',
+  'home.entry.showcase.text': 'Live examples of every component.',
   'home.entry.integrations.title': 'Rust bridge',
-  'home.entry.integrations.text': 'Call native code without ceremony.',
+  'home.entry.integrations.text': 'Call Rust from the UI.',
   'home.entry.about.title': 'About',
-  'home.entry.about.text': 'The stack, and why it is shaped this way.',
+  'home.entry.about.text': 'Stack and build details.',
   'home.run.title': 'Run it',
-  'home.run.hint': 'Three commands.',
   'home.command.install': 'Install dependencies',
   'home.command.dev': 'Preview in the browser',
   'home.command.desktop': 'Run the app',
@@ -64,13 +59,11 @@ export const en = {
   'home.command.copied': 'Copied {command}',
   'home.command.clipboardError': 'Clipboard is blocked here — copy the command by hand.',
   'home.environment.title': 'Environment',
-  'home.environment.hint': 'Live from Rust; placeholders in the browser.',
   'home.stack.title': 'Built with',
-  'home.stack.hint': 'Official sites.',
-  'home.stack.open': 'Open the {name} website',
+  'home.stack.open': 'Open the {name} site',
 
   'runtime.title': 'App environment',
-  'runtime.hint': 'Values from app_info; retry any time.',
+  'runtime.hint': 'From the app_info command.',
   'runtime.refresh': 'Refresh app info',
   'runtime.loading': 'Loading app info',
   'runtime.error': 'Could not load app info: {error}',
@@ -87,19 +80,19 @@ export const en = {
 
   'integrations.title': 'Rust bridge',
   'integrations.lead':
-    'Two commands connect the interface to Rust. In the Tauri app they run for real; in the browser, the page tells you what is simulated.',
+    'This page calls two Rust commands. They run for real in the desktop app; the browser preview returns placeholder data.',
   'integrations.browserNote':
-    'Browser preview — start the Tauri app with pnpm tauri:dev to run these commands.',
+    'Browser preview — start the app with pnpm tauri:dev to run these commands.',
   'integrations.greet.title': 'Call greet',
-  'integrations.greet.hint': 'Sends a name to Rust and shows what comes back.',
+  'integrations.greet.hint': 'Sends a name to Rust and shows the reply.',
   'integrations.greet.name': 'Name',
-  'integrations.greet.nameHint': 'Passed to the greet command.',
+  'integrations.greet.nameHint': 'Passed to greet.',
   'integrations.greet.submit': 'Say hello',
   'integrations.greet.external': 'Open example.com',
   'integrations.greet.loading': 'Calling greet',
   'integrations.greet.error': 'greet failed: {error}',
   'integrations.machine.title': 'This machine',
-  'integrations.machine.hint': 'From the app_info command.',
+  'integrations.machine.hint': 'From app_info.',
   'integrations.machine.loading': 'Reading app info',
   'integrations.machine.error': 'Could not read app info: {error}',
   'integrations.row.runtime': 'Runtime',
@@ -110,37 +103,35 @@ export const en = {
   'integrations.capabilities.title': 'Capabilities',
   'integrations.capability.rust.title': 'Rust commands',
   'integrations.capability.rust.text':
-    'greet and app_info live in src-tauri/src/lib.rs; the UI calls them through services/TauriAPI.',
+    'greet and app_info live in src-tauri/src/lib.rs and are called through services/TauriAPI.',
   'integrations.capability.opener.title': 'Opener plugin',
   'integrations.capability.opener.text':
-    'opener:default is granted in capabilities/default.json, so links open in the system browser.',
+    'opener:default in capabilities/default.json opens links in the system browser.',
   'integrations.capability.window.title': 'Window and bundle',
   'integrations.capability.window.text':
-    'tauri.conf.json sets the window, the dev port, and the bundle targets.',
+    'tauri.conf.json sets the window, dev port and bundle targets.',
   'integrations.capability.permissions.title': 'Least privilege',
   'integrations.capability.permissions.text':
-    'Only the permissions in use are granted; add more as you add plugins.',
+    'Only the permissions in use are granted. Add more with each plugin.',
 
   'about.title': 'About MaTaurial',
-  'about.lead':
-    'A starting point for apps that should feel considered from the first screen: Material 3 Expressive on the surface, Rust underneath, and a small codebase in between.',
+  'about.lead': 'A small template: Material 3 Expressive on the surface, Rust underneath.',
   'about.stack.title': 'Stack',
   'about.stack.react': 'Function components, hooks, StrictMode.',
   'about.stack.m3e': 'Web Components with thin React bindings.',
-  'about.stack.tauri': 'Rust core, plugins, and scoped permissions.',
+  'about.stack.tauri': 'Rust core, plugins, scoped permissions.',
   'about.stack.vite': 'Dev server and production builds.',
   'about.stack.typescript': 'Strict types and path aliases.',
   'about.stack.prettier': 'One format, checked before commit.',
-  'about.principles.title': 'What it optimizes for',
+  'about.principles.title': 'Principles',
   'about.principle.color.title': 'Semantic color',
   'about.principle.color.text':
-    'Every color comes from m3e-theme roles, so light, dark, and seed changes need no stylesheet edits.',
+    'Colors come from m3e-theme roles; light, dark and seed changes need no CSS edits.',
   'about.principle.navigation.title': 'One navigation source',
-  'about.principle.navigation.text':
-    'The drawer, app bar, and routes all read the same destination list.',
+  'about.principle.navigation.text': 'Drawer, app bar and routes read the same destination list.',
   'about.principle.accessibility.title': 'Accessible by default',
   'about.principle.accessibility.text':
-    'Real links, labelled fields, named icon buttons; state never relies on color alone.',
+    'Real links, labelled fields, named icon buttons. State never relies on color alone.',
   'about.build.title': 'Build',
   'about.build.app': 'App',
   'about.build.version': 'Version',
@@ -151,18 +142,18 @@ export const en = {
   'showcase.galleryAria': 'Component gallery',
   'showcase.snackbarMessage': 'A message from M3E',
   'showcase.lead':
-    'Every component in the template, running for real. Open a group, try a control, then switch the theme to watch it restyle.',
+    'Live examples of the M3E components in this template. Open a group, try a control, then switch the theme.',
   'showcase.search': 'Search components',
   'showcase.total': '{count} components',
   'showcase.match.one': '{count} match',
   'showcase.match.other': '{count} matches',
   'showcase.empty': 'No components match “{query}”.',
   'showcase.category.actions.title': 'Actions',
-  'showcase.category.actions.text': 'Buttons, menus, and more',
+  'showcase.category.actions.text': 'Buttons, menus and more',
   'showcase.category.inputs.title': 'Inputs',
   'showcase.category.inputs.text': 'Forms and controls',
   'showcase.category.navigation.title': 'Navigation',
-  'showcase.category.navigation.text': 'Ways around the app',
+  'showcase.category.navigation.text': 'Menus and page links',
   'showcase.category.content.title': 'Content',
   'showcase.category.content.text': 'Structure and layout',
   'showcase.category.feedback.title': 'Feedback',

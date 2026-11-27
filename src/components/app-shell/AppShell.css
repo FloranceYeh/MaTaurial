@@ -1,12 +1,12 @@
 .app-shell {
   display: grid;
-  /* 单列 + minmax(0,1fr)：避免子元素的最小内容宽度把整页撑出窗口 */
+  /* minmax(0,1fr) 防止子元素把页面撑宽 */
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
   overflow: hidden;
   overscroll-behavior: none;
-  /* 应用底色：比内容面板更深/更浅一档，形成"包裹"关系 */
+  /* 应用底色，衬托内容面板 */
   background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
 }
@@ -14,7 +14,7 @@
 .app-shell__bar {
   min-inline-size: 0;
   overflow: hidden;
-  /* 状态栏与刘海：顶栏让出安全区，内容不会压在系统图标下面 */
+  /* 顶栏让出状态栏安全区 */
   padding-block-start: env(safe-area-inset-top, 0);
   padding-inline: env(safe-area-inset-left, 0) env(safe-area-inset-right, 0);
 }
@@ -26,12 +26,12 @@
   overscroll-behavior: none;
 }
 
-/* 抽屉容器铺满剩余空间，内部由 M3E 负责抽屉与内容的编排 */
+/* 抽屉容器铺满剩余空间 */
 .app-shell__drawer {
   display: block;
   min-inline-size: 0;
   block-size: 100%;
-  /* 侧栏底色与应用底色保持一致，只让内容面板形成对比 */
+  /* 侧栏与底色一致，只突出内容面板 */
   --m3e-drawer-container-color: var(--md-sys-color-surface-container);
   --m3e-modal-drawer-container-color: var(--md-sys-color-surface-container);
   --m3e-drawer-container-width: 268px;
@@ -42,12 +42,12 @@
   min-inline-size: 0;
   min-height: 0;
   overscroll-behavior: none;
-  /* 底部手势条与横向刘海：内容面板整体让出安全区 */
+  /* 让出底部手势条与横向刘海 */
   padding: 0 calc(12px + env(safe-area-inset-right, 0px))
     calc(12px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
 }
 
-/* 内容面板：圆角、独立滚动，标题栏与侧栏始终在外面 */
+/* 内容面板：圆角、独立滚动 */
 .app-shell__surface {
   block-size: 100%;
   overflow: hidden;
@@ -80,7 +80,7 @@
   }
 }
 
-/* 键盘用户按 Tab 第一下即可跳过导航，鼠标用户看不到它 */
+/* Tab 第一下即可跳过导航 */
 .app-shell__skip {
   position: absolute;
   inset-inline-start: 16px;

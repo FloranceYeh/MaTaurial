@@ -1,5 +1,5 @@
 /*
- * 组件画廊样式，取自 M3E 官方组件总览的 overview.css（只保留 gallery 相关规则）。
+ * 组件画廊样式，取自 M3E 官方 overview.css 的 gallery 部分。
  */
 
 .component-gallery {
@@ -66,7 +66,7 @@
   container-type: inline-size;
 }
 
-/* 需要横向空间的示例（分页器、步进器、日历、轮播…）在网格够宽时占两列 */
+/* 宽示例在网格够宽时占两列 */
 @container (min-width: 496px) {
   .gallery-item-wide {
     grid-column: span 2;
@@ -277,7 +277,7 @@
   }
 }
 
-/* 原版名称区是带箭头的链接；这里不挂文档地址，改成同样排版的纯文本名称 */
+/* 名称区是纯文本，不挂文档链接 */
 .gallery-item > .gallery-label {
   display: flex;
   align-items: center;

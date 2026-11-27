@@ -1,6 +1,5 @@
 /*
- * 全局基础样式：只负责重置、字体与滚动行为。
- * 颜色一律取自 m3e-theme 生成的 --md-sys-color-* 语义色，避免与主题层冲突。
+ * 全局基础样式：重置、字体与滚动行为。颜色只用 --md-sys-color-*。
  */
 
 *,
@@ -22,7 +21,7 @@ html {
 }
 
 :root {
-  /* 主题挂载前由系统决定浅色/深色，挂载后由 ThemeProvider 覆盖。 */
+  /* 主题就绪前跟随系统。 */
   color-scheme: light dark;
 }
 
@@ -38,7 +37,7 @@ body {
     'Roboto Flex', 'Roboto', 'Segoe UI Variable Text', 'Segoe UI', system-ui, 'Noto Sans SC',
     sans-serif;
   line-height: 1.55;
-  /* Canvas / CanvasText 是系统语义色，主题就绪前不会闪烁。 */
+  /* 系统语义色，主题就绪前不闪烁。 */
   background: Canvas;
   color: CanvasText;
   -webkit-font-smoothing: antialiased;
@@ -46,10 +45,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/*
- * 移动端点击时不显示浏览器默认的蓝色矩形高亮。
- * 用通配符是为了覆盖按钮、列表项和自定义元素，避免只有部分控件闪蓝。
- */
+/* 去掉移动端点击时的蓝色高亮 */
 * {
   -webkit-tap-highlight-color: transparent;
 }
@@ -66,9 +62,8 @@ body {
 }
 
 /*
- * 滚动条：只给应用自己的滚动容器上细滚动条，轨道透明。
- * 不要用 `*`：M3E 组件在 shadow DOM 里会隐藏或自定义滚动条，
- * 通配符会把宿主页面的规则压到 :host 规则之上，向上展开的浮层就会露出多余的滚动条。
+ * 滚动条只作用于应用自己的滚动容器。用 `*` 会压过 M3E 组件的 :host 规则，
+ * 向上展开的浮层会露出多余滚动条。
  */
 :where(html, body, .app-shell__scroll, .navigation__menu, .theme-settings, .gallery-toc-content) {
   scrollbar-width: thin;

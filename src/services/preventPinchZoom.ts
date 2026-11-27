@@ -1,8 +1,5 @@
 /**
- * 关闭移动端的双指捏合缩放。
- *
- * viewport 的 `user-scalable=no` 在部分 WebView / iOS Safari 上会被忽略，
- * 这里再拦一层 Safari 的 gesture 事件与多指 touchmove，单指滚动不受影响。
+ * 关闭移动端双指缩放：部分 WebView 会忽略 `user-scalable=no`。
  */
 export const disablePinchZoom = (): void => {
   const prevent = (event: Event): void => {
