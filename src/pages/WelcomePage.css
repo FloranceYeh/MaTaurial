@@ -174,7 +174,7 @@
 .home-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px 28px;
+  justify-content: space-between;
 }
 
 .home-stack__link {

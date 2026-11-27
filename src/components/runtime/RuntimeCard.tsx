@@ -4,7 +4,7 @@ import { M3eCallout } from '@m3e/react/callout';
 import { M3eDivider } from '@m3e/react/divider';
 import { M3eIcon } from '@m3e/react/icon';
 import { M3eIconButton } from '@m3e/react/icon-button';
-import { M3eList, M3eListItem } from '@m3e/react/list';
+import { M3eActionList, M3eListAction } from '@m3e/react/list';
 import { M3eLinearProgressIndicator } from '@m3e/react/progress-indicator';
 import { useI18n } from '@i18n/I18nProvider';
 import { browserAppInfo, getAppInfo, isTauri, type AppInfo } from '@services/TauriAPI';
@@ -65,15 +65,15 @@ const RuntimeCard = (): JSX.Element => {
         </M3eCallout>
       ) : null}
 
-      <M3eList variant='segmented'>
+      <M3eActionList variant='segmented'>
         {rows.map((row) => (
-          <M3eListItem key={row.label}>
+          <M3eListAction key={row.label}>
             <M3eIcon slot='leading' name={row.icon} aria-hidden='true' />
             {row.label}
             <span slot='trailing'>{row.value}</span>
-          </M3eListItem>
+          </M3eListAction>
         ))}
-      </M3eList>
+      </M3eActionList>
 
       {desktop ? null : (
         <>

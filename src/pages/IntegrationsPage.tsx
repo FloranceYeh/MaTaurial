@@ -4,7 +4,7 @@ import { M3eCallout } from '@m3e/react/callout';
 import { M3eFormField } from '@m3e/react/form-field';
 import { M3eHeading } from '@m3e/react/heading';
 import { M3eIcon } from '@m3e/react/icon';
-import { M3eList, M3eListItem } from '@m3e/react/list';
+import { M3eActionList, M3eListAction } from '@m3e/react/list';
 import { M3eLoadingIndicator } from '@m3e/react/loading-indicator';
 import { useI18n } from '@i18n/I18nProvider';
 import type { MessageKey } from '@i18n';
@@ -191,30 +191,30 @@ const IntegrationsPage = (): JSX.Element => {
             <span slot='label'>{t('integrations.machine.error', { error })}</span>
           </M3eCallout>
         ) : null}
-        <M3eList variant='segmented'>
+        <M3eActionList variant='segmented'>
           {rows.map((row) => (
-            <M3eListItem key={row.label}>
+            <M3eListAction key={row.label}>
               <M3eIcon slot='leading' name={row.icon} aria-hidden='true' />
               {row.label}
               <span slot='trailing'>{row.value}</span>
-            </M3eListItem>
+            </M3eListAction>
           ))}
-        </M3eList>
+        </M3eActionList>
       </section>
 
       <section className='page__section'>
         <M3eHeading variant='headline' size='small' level={2}>
           {t('integrations.capabilities.title')}
         </M3eHeading>
-        <M3eList variant='segmented'>
+        <M3eActionList variant='segmented'>
           {CAPABILITIES.map((item) => (
-            <M3eListItem key={item.titleKey}>
+            <M3eListAction key={item.titleKey}>
               <M3eIcon slot='leading' name={item.icon} aria-hidden='true' />
               {t(item.titleKey)}
               <span slot='supporting-text'>{t(item.textKey)}</span>
-            </M3eListItem>
+            </M3eListAction>
           ))}
-        </M3eList>
+        </M3eActionList>
       </section>
     </div>
   );

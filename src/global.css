@@ -35,6 +35,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/*
+ * 移动端点击时不显示浏览器默认的蓝色矩形高亮。
+ * 用通配符是为了覆盖按钮、列表项和自定义元素，避免只有部分控件闪蓝。
+ */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

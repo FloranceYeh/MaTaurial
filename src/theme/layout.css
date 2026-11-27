@@ -71,7 +71,7 @@
   --app-surface-fill: var(--md-sys-color-surface-container-highest);
 }
 
-.page:not(.showcase-page) m3e-list {
+.page:not(.showcase-page) :is(m3e-list, m3e-action-list) {
   --m3e-segmented-list-item-container-color: var(--app-surface-fill);
   --m3e-list-item-container-color: var(--app-surface-fill);
 }
@@ -80,6 +80,32 @@
   --m3e-filled-card-container-color: var(--app-surface-fill);
   --m3e-outlined-card-container-color: var(--app-surface-fill);
   --m3e-outlined-card-outline-thickness: 0;
+}
+
+/* 界面文字与控件不参与选中，正文、说明和代码仍可复制 */
+.app-shell__bar,
+.navigation,
+.app-shell__skip,
+m3e-button,
+m3e-icon-button,
+m3e-chip,
+m3e-filter-chip,
+m3e-list-action,
+m3e-segmented-button,
+m3e-switch,
+m3e-checkbox,
+m3e-radio,
+.home-hero__eyebrow,
+.home-section-head,
+.home-entry__title,
+.showcase-eyebrow,
+.gallery-category-header,
+.gallery-label,
+.runtime-card__title,
+.theme-settings__label,
+.about-card__header {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .muted {

@@ -2,7 +2,7 @@ import type { JSX } from 'react';
 import { M3eCard } from '@m3e/react/card';
 import { M3eHeading } from '@m3e/react/heading';
 import { M3eIcon } from '@m3e/react/icon';
-import { M3eList, M3eListItem } from '@m3e/react/list';
+import { M3eActionList, M3eListAction } from '@m3e/react/list';
 import { useI18n } from '@i18n/I18nProvider';
 import type { MessageKey } from '@i18n';
 import { isTauri } from '@services/TauriAPI';
@@ -77,38 +77,38 @@ const AboutPage = (): JSX.Element => {
         <M3eHeading variant='headline' size='small' level={2}>
           {t('about.principles.title')}
         </M3eHeading>
-        <M3eList variant='segmented'>
+        <M3eActionList variant='segmented'>
           {PRINCIPLES.map((item) => (
-            <M3eListItem key={item.titleKey}>
+            <M3eListAction key={item.titleKey}>
               <M3eIcon slot='leading' name={item.icon} aria-hidden='true' />
               {t(item.titleKey)}
               <span slot='supporting-text'>{t(item.textKey)}</span>
-            </M3eListItem>
+            </M3eListAction>
           ))}
-        </M3eList>
+        </M3eActionList>
       </section>
 
       <section className='page__section'>
         <M3eHeading variant='headline' size='small' level={2}>
           {t('about.build.title')}
         </M3eHeading>
-        <M3eList variant='segmented'>
-          <M3eListItem>
+        <M3eActionList variant='segmented'>
+          <M3eListAction>
             <M3eIcon slot='leading' name='layers' aria-hidden='true' />
             {t('about.build.app')}
             <span slot='trailing'>{APP_DISPLAY_NAME}</span>
-          </M3eListItem>
-          <M3eListItem>
+          </M3eListAction>
+          <M3eListAction>
             <M3eIcon slot='leading' name='verified' aria-hidden='true' />
             {t('about.build.version')}
             <span slot='trailing'>{__APP_VERSION__}</span>
-          </M3eListItem>
-          <M3eListItem>
+          </M3eListAction>
+          <M3eListAction>
             <M3eIcon slot='leading' name='computer' aria-hidden='true' />
             {t('about.build.runtime')}
             <span slot='trailing'>{t(desktop ? 'runtime.desktop' : 'runtime.browser')}</span>
-          </M3eListItem>
-        </M3eList>
+          </M3eListAction>
+        </M3eActionList>
       </section>
     </div>
   );
