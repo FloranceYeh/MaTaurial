@@ -1,0 +1,20 @@
+# 依赖与构建产物
+node_modules
+dist
+dist-ssr
+
+# 锁文件由 pnpm 维护，保持原样
+pnpm-lock.yaml
+
+# Rust / Tauri 生成物
+src-tauri/target
+src-tauri/gen
+
+# 二进制与静态资源
+public
+src-tauri/icons
+src/assets/img
+
+# 其他
+*.local
+*.log
