@@ -1,0 +1,47 @@
+/*
+ * 全局基础样式：只负责重置、字体与滚动行为。
+ * 颜色一律取自 m3e-theme 生成的 --md-sys-color-* 语义色，避免与主题层冲突。
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+:root {
+  /* 主题挂载前由系统决定浅色/深色，挂载后由 ThemeProvider 覆盖。 */
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family:
+    'Roboto Flex', 'Roboto', 'Segoe UI Variable Text', 'Segoe UI', system-ui, 'Noto Sans SC',
+    sans-serif;
+  line-height: 1.55;
+  /* Canvas / CanvasText 是系统语义色，主题就绪前不会闪烁。 */
+  background: Canvas;
+  color: CanvasText;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

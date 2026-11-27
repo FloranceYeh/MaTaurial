@@ -1,32 +1,50 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-// @ts-expect-error type error without @types/node package
-import process from "node:process";
+import { readFileSync } from 'node:fs';
+import { fileURLToPath, URL } from 'node:url';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')) as {
+  name: string;
+  version: string;
+};
+
+/** Tauri 在移动端调试时会注入该变量，用于局域网热更新。 */
 const host = process.env.TAURI_DEV_HOST;
 
-// https://vite.dev/config/
-export default defineConfig(() => ({
+const src = (path: string): string => fileURLToPath(new URL(`./src/${path}`, import.meta.url));
+
+export default defineConfig({
   plugins: [react()],
 
-  // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
-  //
-  // 1. prevent Vite from obscuring rust errors
+  define: {
+    __APP_NAME__: JSON.stringify(pkg.name),
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
+
+  resolve: {
+    alias: {
+      '@components': src('components'),
+      '@pages': src('pages'),
+      '@hooks': src('hooks'),
+      '@services': src('services'),
+      '@theme': src('theme'),
+      '@utils': src('utils'),
+      '@assets': src('assets'),
+    },
+  },
+
+  // Tauri 相关：保持控制台中的 Rust 报错可见，并固定端口。
   clearScreen: false,
-  // 2. tauri expects a fixed port, fail if that port is not available
   server: {
     port: 1420,
     strictPort: true,
     host: host || false,
-    hmr: host
-      ? {
-          protocol: "ws",
-          host,
-          port: 1421,
-        }
-      : undefined,
-    watch: {
-      // 3. tell Vite to ignore watching `src-tauri`
-      ignored: ["**/src-tauri/**"],
-    },
+    hmr: host ? { protocol: 'ws', host, port: 1421 } : undefined,
+    watch: { ignored: ['**/src-tauri/**'] },
   },
-}));
+  build: {
+    // Tauri 使用的 WebView 版本比浏览器更可控，按 WebView2 / WKWebView 基线编译。
+    target: 'chrome105',
+    sourcemap: !!process.env.TAURI_ENV_DEBUG,
+  },
+});

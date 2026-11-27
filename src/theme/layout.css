@@ -1,0 +1,80 @@
+/*
+ * 页面级布局工具类。
+ * M3E 已提供卡片、列表、展开面板等容器组件，这里只补充"宿主应用"层面的
+ * 栅格与间距，全部基于 m3e-theme 生成的语义色，不引入自定义色板。
+ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: 24px 16px 48px;
+}
+
+@media (min-width: 840px) {
+  .page {
+    padding: 32px 24px 56px;
+  }
+}
+
+.page__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page__lead {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+
+.surface {
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.muted {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.code {
+  font-family: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
+  font-size: 13px;
+}
+
+/* 供视觉隐藏但仍能被读屏访问的文本使用 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,29 @@
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+/* 品牌标：固定 40×40 的居中盒，让 24px 图标在小尺寸顶栏里不贴边 */
+.app-bar__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  color: var(--md-sys-color-primary);
+}
+
+.app-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 小尺寸顶栏的副标题在窄屏下会挤压标题，窄屏隐藏但内容仍可从"关于"页获得 */
+@media (max-width: 599px) {
+  .app-bar__subtitle {
+    display: none;
+  }
+}

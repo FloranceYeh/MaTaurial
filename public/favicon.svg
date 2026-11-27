@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MaTaurial">
+  <defs>
+    <linearGradient id="mat" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#b69df8" />
+      <stop offset="1" stop-color="#6750a4" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#141218" />
+  <path
+    fill="url(#mat)"
+    d="M20 46V26.5c0-1.4 1.1-2.5 2.5-2.5h3.2c.8 0 1.6.4 2 1.1l4.3 6.9 4.3-6.9c.4-.7 1.2-1.1 2-1.1h3.2c1.4 0 2.5 1.1 2.5 2.5V46h-6.4V34.2l-3.6 5.6h-4l-3.6-5.6V46H20Z"
+  />
+  <circle cx="32" cy="20" r="3" fill="#cfbcff" />
+</svg>

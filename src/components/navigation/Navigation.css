@@ -1,0 +1,13 @@
+.navigation--rail {
+  height: 100%;
+  padding-block: 12px;
+  background: var(--md-sys-color-surface-container-low);
+  border-inline-end: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.navigation--bar {
+  background: var(--md-sys-color-surface-container);
+  border-block-start: 1px solid var(--md-sys-color-outline-variant);
+  /* 移动端底部安全区（刘海屏 / 手势条） */
+  padding-block-end: env(safe-area-inset-bottom, 0);
+}
