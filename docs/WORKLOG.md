@@ -52,3 +52,10 @@
 - 按路由做 `React.lazy` 拆包，降低首屏体积。
 - 增加单元测试与 Tauri 端集成测试脚本。
 - 补充 CI（typecheck + format:check + build）。
+
+### 追加修复（同日）
+
+- `197cd4d` fix(theme)：M3E 的下拉面板 / 菜单 / snackbar 会挂到 `<body>` 下，位于 `m3e-theme` 子树之外，
+  拿不到 `--md-sys-*` 变量，浅色/深色切换时仍用默认配色。`ThemeProvider` 现在把 `m3e-theme` 生成的
+  `--md-sys-*` 镜像到 `<html>`，并在主题 `change` 事件与设置变化后同步；已验证 autocomplete 面板在
+  浅色、深色、以及运行时切换后都会跟着变色。
