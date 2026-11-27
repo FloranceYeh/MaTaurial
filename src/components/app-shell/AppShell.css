@@ -1,21 +1,20 @@
 .app-shell {
   position: relative;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
   height: 100dvh;
   background: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
 }
 
-.app-shell__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-height: 0;
+/* 抽屉容器铺满窗口，内部由 M3E 负责抽屉与内容的编排 */
+.app-shell__drawer {
+  display: block;
+  block-size: 100%;
+  --m3e-drawer-container-width: 280px;
 }
 
 .app-shell__content {
   position: relative;
-  min-width: 0;
+  block-size: 100%;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -25,17 +24,6 @@
 
 .app-shell__page {
   min-width: 0;
-}
-
-/* 宽屏：侧边导航轨道 + 内容区，底部导航让位 */
-@media (min-width: 600px) {
-  .app-shell {
-    grid-template-rows: minmax(0, 1fr);
-  }
-
-  .app-shell__body {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

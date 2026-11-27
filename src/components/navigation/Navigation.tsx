@@ -1,49 +1,50 @@
 import type { JSX } from 'react';
 import { useLocation } from 'react-router-dom';
 import { M3eIcon } from '@m3e/react/icon';
-import { M3eNavBar, M3eNavItem } from '@m3e/react/nav-bar';
-import { M3eNavRail } from '@m3e/react/nav-rail';
+import { M3eNavMenu, M3eNavMenuItem } from '@m3e/react/nav-menu';
 import { destinations } from '@utils/destinations';
 import './Navigation.css';
 
 type NavigationProps = {
-  /** rail：宽屏侧边导航；bar：窄屏底部导航。 */
-  variant: 'bar' | 'rail';
+  /** 抽屉元素的 id，供 m3e-drawer-toggle 关联。 */
+  drawerId: string;
+  /** 点击目的地后的回调，用于在窄屏收起抽屉。 */
+  onNavigate: () => void;
 };
 
 /**
- * 主导航。
+ * 主导航（抽屉内容）。
  *
- * 两种形态共享同一份目的地与同一套路由状态：这里只按可用宽度渲染其中一种，
- * 另一种不会以"隐藏但可聚焦"的形式留在 DOM 里。
- * 使用真实 `href`（Hash 路由），因此链接可以被读屏、被中键新开，也支持键盘操作。
+ * 使用 `m3e-nav-menu`：它专为侧边栏 / 抽屉设计，支持多级菜单，
+ * 目的地使用真实 `href`（Hash 路由），因此链接语义、键盘操作和中键新开都成立。
+ * 当前路由通过 `selected` 与路由状态保持同步，只有一份导航状态。
  */
-const Navigation = ({ variant }: NavigationProps): JSX.Element => {
+const Navigation = ({ drawerId, onNavigate }: NavigationProps): JSX.Element => {
   const { pathname } = useLocation();
 
-  const items = destinations.map((destination) => (
-    <M3eNavItem
-      key={destination.path}
-      href={`#${destination.path}`}
-      selected={pathname === destination.path}
-    >
-      <M3eIcon slot='icon' name={destination.icon} aria-hidden='true' />
-      {destination.label}
-    </M3eNavItem>
-  ));
-
-  if (variant === 'rail') {
-    return (
-      <M3eNavRail className='navigation navigation--rail' mode='expanded' aria-label='主导航'>
-        {items}
-      </M3eNavRail>
-    );
-  }
-
   return (
-    <M3eNavBar className='navigation navigation--bar' aria-label='主导航'>
-      {items}
-    </M3eNavBar>
+    <nav slot='start' id={drawerId} className='navigation' aria-label='主导航'>
+      <div className='navigation__brand'>
+        <M3eIcon name='auto_awesome_motion' aria-hidden='true' />
+        <span className='navigation__brand-name'>MaTaurial</span>
+      </div>
+
+      <M3eNavMenu className='navigation__menu'>
+        {destinations.map((destination) => (
+          <M3eNavMenuItem
+            key={destination.path}
+            href={`#${destination.path}`}
+            selected={pathname === destination.path}
+            onClick={onNavigate}
+          >
+            <M3eIcon slot='icon' name={destination.icon} aria-hidden='true' />
+            <span slot='label'>{destination.label}</span>
+          </M3eNavMenuItem>
+        ))}
+      </M3eNavMenu>
+
+      <p className='navigation__footer muted'>v{__APP_VERSION__}</p>
+    </nav>
   );
 };
 

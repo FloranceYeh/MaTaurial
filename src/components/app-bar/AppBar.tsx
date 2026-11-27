@@ -1,11 +1,12 @@
 import { useState, type JSX } from 'react';
 import { M3eAppBar } from '@m3e/react/app-bar';
+import { M3eDrawerToggle } from '@m3e/react/drawer-container';
 import { M3eIcon } from '@m3e/react/icon';
 import { M3eIconButton } from '@m3e/react/icon-button';
 import type { ColorScheme } from '@m3e/react/theme';
 import ThemeSettingsDialog from '@components/theme/ThemeSettingsDialog';
 import { useAppTheme } from '@theme/ThemeProvider';
-import { CONTENT_ID } from '@utils/constants';
+import { CONTENT_ID, NAV_DRAWER_ID } from '@utils/constants';
 import type { Destination } from '@utils/destinations';
 import './AppBar.css';
 
@@ -23,13 +24,15 @@ const NEXT_SCHEME: Record<ColorScheme, ColorScheme> = {
 
 type AppBarProps = {
   destination: Destination;
+  /** 抽屉是否展开：用于同步菜单按钮的选中态与图标。 */
+  drawerOpen: boolean;
 };
 
 /**
- * 顶栏：显示当前目的地，并提供配色切换与外观设置入口。
+ * 顶栏：菜单开关、当前目的地、配色切换与外观设置入口。
  * 通过 `htmlFor` 绑定到滚动容器，滚动时由 M3E 自动处理抬升效果。
  */
-const AppBar = ({ destination }: AppBarProps): JSX.Element => {
+const AppBar = ({ destination, drawerOpen }: AppBarProps): JSX.Element => {
   const { settings, updateSettings, isDark } = useAppTheme();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const nextScheme = NEXT_SCHEME[settings.scheme];
@@ -37,9 +40,18 @@ const AppBar = ({ destination }: AppBarProps): JSX.Element => {
   return (
     <>
       <M3eAppBar className='app-bar' htmlFor={CONTENT_ID}>
-        <span slot='leading' className='app-bar__brand'>
-          <M3eIcon name='auto_awesome_motion' aria-hidden='true' />
-        </span>
+        {/* 抽屉开关：m3e-drawer-toggle 负责与抽屉状态联动，按钮本身是 toggle 语义 */}
+        <M3eIconButton
+          slot='leading'
+          toggle
+          selected={drawerOpen}
+          aria-label={drawerOpen ? '收起导航菜单' : '展开导航菜单'}
+        >
+          <M3eIcon name='menu' aria-hidden='true' />
+          <M3eIcon slot='selected' name='menu_open' aria-hidden='true' />
+          <M3eDrawerToggle htmlFor={NAV_DRAWER_ID} />
+        </M3eIconButton>
+
         <span slot='title' className='app-bar__title'>
           {destination.label}
         </span>
