@@ -1,7 +1,6 @@
 .app-bar {
-  position: sticky;
-  top: 0;
-  z-index: 3;
+  /* 顶栏自带底色，与内容面板的圆角形成层次 */
+  background: transparent;
 }
 
 .app-bar__actions {
@@ -10,9 +9,15 @@
   gap: 4px;
 }
 
-/* 小尺寸顶栏的副标题在窄屏下会挤压标题；宽屏再显示 */
+.app-bar__version {
+  margin-inline-end: 8px;
+  pointer-events: none;
+}
+
+/* 窄屏优先保证标题与操作按钮，副标题和版本号让位 */
 @media (max-width: 599px) {
-  .app-bar__subtitle {
+  .app-bar__subtitle,
+  .app-bar__version {
     display: none;
   }
 }

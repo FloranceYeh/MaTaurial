@@ -2,26 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: 280px;
+  width: 268px;
   block-size: 100%;
   padding: 12px 0 16px;
-  background: var(--md-sys-color-surface-container-low);
-  border-inline-end: 1px solid var(--md-sys-color-outline-variant);
-}
-
-.navigation__brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 16px 16px;
-  color: var(--md-sys-color-primary);
-}
-
-.navigation__brand-name {
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--md-sys-color-on-surface);
 }
 
 .navigation__menu {
@@ -32,13 +15,7 @@
 
 .navigation__footer {
   margin: 0;
-  padding: 8px 16px 0;
+  padding: 8px 20px 0;
   font-size: 0.75rem;
   letter-spacing: 0.02em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .navigation {
-    transition: none;
-  }
 }

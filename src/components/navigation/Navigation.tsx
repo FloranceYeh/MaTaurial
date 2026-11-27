@@ -24,11 +24,6 @@ const Navigation = ({ drawerId, onNavigate }: NavigationProps): JSX.Element => {
 
   return (
     <nav slot='start' id={drawerId} className='navigation' aria-label='主导航'>
-      <div className='navigation__brand'>
-        <M3eIcon name='auto_awesome_motion' aria-hidden='true' />
-        <span className='navigation__brand-name'>MaTaurial</span>
-      </div>
-
       <M3eNavMenu className='navigation__menu'>
         {destinations.map((destination) => (
           <M3eNavMenuItem
@@ -43,7 +38,7 @@ const Navigation = ({ drawerId, onNavigate }: NavigationProps): JSX.Element => {
         ))}
       </M3eNavMenu>
 
-      <p className='navigation__footer muted'>v{__APP_VERSION__}</p>
+      <p className='navigation__footer muted'>React · M3E · Tauri</p>
     </nav>
   );
 };

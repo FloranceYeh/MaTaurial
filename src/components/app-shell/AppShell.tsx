@@ -24,11 +24,12 @@ const prefersPersistentDrawer = (): boolean =>
 /**
  * 应用外壳。
  *
- * `m3e-drawer-container` 包住整个页面：左侧导航是抽屉，右侧是内容区。
- * 顶栏吸附在内容区顶部，菜单按钮通过 `m3e-drawer-toggle` 控制抽屉开合。
+ * 结构：标题栏横跨顶部，其下是"侧边抽屉 + 主内容"。
+ * 主内容是嵌在应用底色上的一块圆角面板（surface），自己滚动，
+ * 顶栏和侧栏因此始终包住内容，不会随页面滚走。
  *
- * 抽屉的开合由 M3E 自己维护（它会在不同断点自动降级），这里只订阅 `change`
- * 事件把状态同步给顶栏按钮，并在窄屏跳转后主动收起。
+ * 抽屉由 `m3e-drawer-container` 管理：宽屏是常驻侧边抽屉，
+ * 窄屏降级为遮罩式抽屉，菜单按钮通过 `m3e-drawer-toggle` 与之联动。
  */
 const AppShell = (): JSX.Element => {
   const { pathname } = useLocation();
@@ -70,27 +71,32 @@ const AppShell = (): JSX.Element => {
         跳到主要内容
       </a>
 
-      <M3eDrawerContainer
-        ref={drawerRef}
-        className='app-shell__drawer'
-        startMode='auto'
-        onChange={handleDrawerChange}
-      >
-        <Navigation drawerId={NAV_DRAWER_ID} onNavigate={closeDrawer} />
+      <header className='app-shell__bar'>
+        <AppBar destination={destination} drawerOpen={drawerOpen} />
+      </header>
 
-        <main id={CONTENT_ID} className='app-shell__content' tabIndex={-1}>
-          <AppBar destination={destination} drawerOpen={drawerOpen} />
-          <div className='app-shell__page'>
-            <Routes>
-              <Route path={RouteName.WELCOME} element={<WelcomePage />} />
-              <Route path={RouteName.SHOWCASE} element={<ShowcasePage />} />
-              <Route path={RouteName.INTEGRATIONS} element={<IntegrationsPage />} />
-              <Route path={RouteName.ABOUT} element={<AboutPage />} />
-              <Route path='*' element={<Navigate to={RouteName.WELCOME} replace />} />
-            </Routes>
-          </div>
-        </main>
-      </M3eDrawerContainer>
+      <div className='app-shell__body'>
+        <M3eDrawerContainer
+          ref={drawerRef}
+          className='app-shell__drawer'
+          startMode='auto'
+          onChange={handleDrawerChange}
+        >
+          <Navigation drawerId={NAV_DRAWER_ID} onNavigate={closeDrawer} />
+
+          <main className='app-shell__main'>
+            <div id={CONTENT_ID} className='app-shell__surface' tabIndex={-1}>
+              <Routes>
+                <Route path={RouteName.WELCOME} element={<WelcomePage />} />
+                <Route path={RouteName.SHOWCASE} element={<ShowcasePage />} />
+                <Route path={RouteName.INTEGRATIONS} element={<IntegrationsPage />} />
+                <Route path={RouteName.ABOUT} element={<AboutPage />} />
+                <Route path='*' element={<Navigate to={RouteName.WELCOME} replace />} />
+              </Routes>
+            </div>
+          </main>
+        </M3eDrawerContainer>
+      </div>
     </div>
   );
 };

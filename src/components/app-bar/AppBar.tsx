@@ -1,12 +1,13 @@
 import { useState, type JSX } from 'react';
 import { M3eAppBar } from '@m3e/react/app-bar';
+import { M3eChip } from '@m3e/react/chips';
 import { M3eDrawerToggle } from '@m3e/react/drawer-container';
 import { M3eIcon } from '@m3e/react/icon';
 import { M3eIconButton } from '@m3e/react/icon-button';
 import type { ColorScheme } from '@m3e/react/theme';
 import ThemeSettingsDialog from '@components/theme/ThemeSettingsDialog';
 import { useAppTheme } from '@theme/ThemeProvider';
-import { CONTENT_ID, NAV_DRAWER_ID } from '@utils/constants';
+import { NAV_DRAWER_ID } from '@utils/constants';
 import type { Destination } from '@utils/destinations';
 import './AppBar.css';
 
@@ -29,8 +30,8 @@ type AppBarProps = {
 };
 
 /**
- * 顶栏：菜单开关、当前目的地、配色切换与外观设置入口。
- * 通过 `htmlFor` 绑定到滚动容器，滚动时由 M3E 自动处理抬升效果。
+ * 标题栏：菜单开关、品牌与当前目的地、版本号，以及配色切换与外观设置入口。
+ * 它位于内容面板之外，因此始终可见，并与侧边抽屉一起"包住"主内容。
  */
 const AppBar = ({ destination, drawerOpen }: AppBarProps): JSX.Element => {
   const { settings, updateSettings, isDark } = useAppTheme();
@@ -39,7 +40,7 @@ const AppBar = ({ destination, drawerOpen }: AppBarProps): JSX.Element => {
 
   return (
     <>
-      <M3eAppBar className='app-bar' htmlFor={CONTENT_ID}>
+      <M3eAppBar className='app-bar'>
         {/* 抽屉开关：m3e-drawer-toggle 负责与抽屉状态联动，按钮本身是 toggle 语义 */}
         <M3eIconButton
           slot='leading'
@@ -53,13 +54,16 @@ const AppBar = ({ destination, drawerOpen }: AppBarProps): JSX.Element => {
         </M3eIconButton>
 
         <span slot='title' className='app-bar__title'>
-          {destination.label}
+          MaTaurial
         </span>
         <span slot='subtitle' className='app-bar__subtitle'>
-          {destination.summary}
+          {destination.label}
         </span>
 
         <div slot='trailing' className='app-bar__actions'>
+          <M3eChip variant='outlined' className='app-bar__version'>
+            v{__APP_VERSION__}
+          </M3eChip>
           <M3eIconButton
             aria-label={`配色：${SCHEME_LABEL[settings.scheme]}，切换到${SCHEME_LABEL[nextScheme]}`}
             onClick={(): void => updateSettings({ scheme: nextScheme })}
