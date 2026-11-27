@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Desert">
+  <defs>
+    <linearGradient id="desert-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d5b8" />
+      <stop offset="1" stop-color="#f8ecd8" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#desert-sky)" />
+  <circle cx="620" cy="168" r="62" fill="#efc184" />
+  <path d="M0 394 Q180 330 392 392 T800 380 V600 H0Z" fill="#d5a86f" />
+  <path d="M0 454 Q250 402 470 462 T800 448 V600 H0Z" fill="#bb8952" />
+  <path d="M0 522 Q300 486 548 524 T800 514 V600 H0Z" fill="#95673c" />
+</svg>

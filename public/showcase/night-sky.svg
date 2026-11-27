@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Night sky">
+  <defs>
+    <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3350" />
+      <stop offset="1" stop-color="#5f6288" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#night-sky)" />
+  <circle cx="614" cy="150" r="52" fill="#f2e6c8" />
+  <g fill="#f6f1e2">
+    <circle cx="120" cy="96" r="3" />
+    <circle cx="240" cy="170" r="2.4" />
+    <circle cx="346" cy="86" r="2.8" />
+    <circle cx="470" cy="196" r="2.2" />
+    <circle cx="690" cy="92" r="2.6" />
+    <circle cx="722" cy="252" r="3" />
+    <circle cx="84" cy="238" r="2.2" />
+    <circle cx="196" cy="300" r="2" />
+  </g>
+  <path d="M0 448 L180 352 L352 448 L520 366 L690 452 L800 400 V600 H0Z" fill="#232a41" />
+</svg>

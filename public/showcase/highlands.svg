@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Highlands">
+  <defs>
+    <linearGradient id="highland-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdd7cf" />
+      <stop offset="1" stop-color="#f0efe3" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#highland-sky)" />
+  <path d="M0 356 Q160 268 330 348 T640 322 T800 366 V600 H0Z" fill="#9bab94" />
+  <path d="M0 432 Q210 360 418 428 T800 404 V600 H0Z" fill="#6f846f" />
+  <path d="M0 508 Q260 462 512 508 T800 494 V600 H0Z" fill="#4f6553" />
+  <g fill="#eef1e6" opacity="0.72">
+    <path d="M96 402 Q210 376 320 402 Q210 424 96 402Z" />
+    <path d="M420 470 Q540 446 664 470 Q540 492 420 470Z" />
+  </g>
+</svg>

@@ -22,6 +22,9 @@ export default defineConfig({
   },
 
   resolve: {
+    // 不启用 "development" 导出条件：M3E 依赖的 Lit 开发版会在构造 m3e-select /
+    // m3e-date-input 这类组件时抛 class-field shadowing 错误，改用其生产版即可正常渲染。
+    conditions: ['import', 'module', 'browser', 'default'],
     alias: {
       '@components': src('components'),
       '@pages': src('pages'),

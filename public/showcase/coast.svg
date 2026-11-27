@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Coast">
+  <defs>
+    <linearGradient id="coast-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9cddb" />
+      <stop offset="1" stop-color="#efe4d0" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#coast-sky)" />
+  <circle cx="596" cy="152" r="54" fill="#f3d9a6" />
+  <path d="M0 372 Q210 328 408 366 T800 356 V600 H0Z" fill="#6a9cac" />
+  <path d="M0 438 Q240 392 462 446 T800 436 V600 H0Z" fill="#457686" />
+  <path d="M0 512 Q252 476 508 514 T800 504 V600 H0Z" fill="#e7dbc2" />
+</svg>
