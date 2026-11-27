@@ -6,8 +6,8 @@
   gap: 24px;
   padding: 28px;
   border-radius: 28px;
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
 }
 
 @media (min-width: 720px) {
@@ -28,19 +28,19 @@
 
 .home-hero__eyebrow {
   margin: 0;
+  color: var(--md-sys-color-primary);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  opacity: 0.75;
 }
 
 .home-hero__lead {
   max-width: 46ch;
   margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
   font-size: 0.9375rem;
   line-height: 1.7;
-  opacity: 0.85;
 }
 
 .home-hero__actions {
@@ -123,8 +123,8 @@
   inline-size: 44px;
   block-size: 44px;
   border-radius: 14px;
-  background: var(--md-sys-color-tertiary-container);
-  color: var(--md-sys-color-on-tertiary-container);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 .home-entry__chevron {

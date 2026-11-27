@@ -59,3 +59,9 @@
   拿不到 `--md-sys-*` 变量，浅色/深色切换时仍用默认配色。`ThemeProvider` 现在把 `m3e-theme` 生成的
   `--md-sys-*` 镜像到 `<html>`，并在主题 `change` 事件与设置变化后同步；已验证 autocomplete 面板在
   浅色、深色、以及运行时切换后都会跟着变色。
+
+### 追加：首页配色收敛
+
+- `c3d1d78` 之后首页主色块偏鲜艳，与页面其它区域不协调。改为中性 `surface-container-low` 卡片承载标题与入口，
+  装饰形状与图标底色统一用 `secondary-container` / `on-secondary-container` 成对角色，不再覆盖组件颜色；
+  标题回到模板名，不再加入问候语。

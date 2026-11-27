@@ -65,12 +65,11 @@ const WelcomePage = (): JSX.Element => {
         <div className='home-hero__copy'>
           <p className='home-hero__eyebrow'>Material 3 Expressive · Tauri 2</p>
           <M3eHeading variant='display' size='small' level={1}>
-            你好，
-            <br />
             {APP_DISPLAY_NAME}
           </M3eHeading>
           <p className='home-hero__lead'>
-            主题、抽屉导航、路由与 Rust 命令都已经接好。把这个问候换成你的内容，剩下的骨架照用。
+            React + Material 3 Expressive + Tauri 的桌面端模板。主题、抽屉导航、 路由与 Rust
+            命令都接好了，克隆之后可以直接写业务。
           </p>
           <div className='home-hero__actions'>
             <M3eButton
