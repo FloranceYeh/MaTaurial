@@ -1,56 +1,37 @@
 import type { JSX } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { M3eButton } from '@m3e/react/button';
 import { M3eCard } from '@m3e/react/card';
-import { M3eChip } from '@m3e/react/chips';
 import { M3eHeading } from '@m3e/react/heading';
 import { M3eIcon } from '@m3e/react/icon';
 import { M3eIconButton } from '@m3e/react/icon-button';
 import { M3eList, M3eListItem } from '@m3e/react/list';
+import { M3eShape } from '@m3e/react/shape';
 import RuntimeCard from '@components/runtime/RuntimeCard';
 import { notify } from '@services/snackbar';
 import { APP_DISPLAY_NAME } from '@utils/constants';
 import { RouteName } from '@utils/RouteName';
 import './WelcomePage.css';
 
-const TECH = [
-  { label: 'React 19', icon: 'code' },
-  { label: 'M3E 2.13', icon: 'palette' },
-  { label: 'Tauri 2', icon: 'terminal' },
-  { label: 'TypeScript', icon: 'verified' },
-] as const;
-
-const FEATURES = [
+const ENTRIES = [
   {
-    icon: 'palette',
-    title: 'Material 3 Expressive',
-    description:
-      '页面全部由 M3E Web Components 组成，配色、密度、动效来自同一套 m3e-theme tokens，浅色、深色与动态配色都能即时切换。',
+    to: RouteName.SHOWCASE,
+    icon: 'widgets',
+    title: '组件展示',
+    text: '按类别浏览模板里可用的 M3E 组件',
   },
   {
-    icon: 'terminal',
-    title: 'Tauri 2 已接好',
-    description:
-      'Rust 命令、opener 插件与能力清单都已配置，前端用类型化的 invoke 包装调用，浏览器预览时自动降级。',
+    to: RouteName.INTEGRATIONS,
+    icon: 'extension',
+    title: 'Tauri 集成',
+    text: '调用 Rust 命令，查看本机与能力清单',
   },
   {
-    icon: 'code',
-    title: '工程质量',
-    description:
-      'Prettier 统一代码风格，TypeScript 严格模式、路径别名、Hash 路由与 pnpm 锁文件保证结果可复现。',
+    to: RouteName.ABOUT,
+    icon: 'info',
+    title: '关于模板',
+    text: '技术栈、设计取舍与版本信息',
   },
-] as const;
-
-const LAYOUT = [
-  {
-    path: 'src/components',
-    icon: 'layers',
-    description: '应用外壳、抽屉导航、外观设置等可复用组件',
-  },
-  { path: 'src/pages', icon: 'widgets', description: '路由级页面，一个文件对应一个目的地' },
-  { path: 'src/services', icon: 'api', description: 'Tauri 调用、图标注册、snackbar 提示' },
-  { path: 'src/theme', icon: 'palette', description: '主题边界（m3e-theme）与共享布局工具类' },
-  { path: 'src-tauri', icon: 'terminal', description: 'Rust 端：命令、窗口、插件与能力清单' },
 ] as const;
 
 const COMMANDS = [
@@ -60,7 +41,11 @@ const COMMANDS = [
 ] as const;
 
 /**
- * 欢迎页：说明模板包含什么、怎么跑起来，并展示运行时信息。
+ * 欢迎页。
+ *
+ * 一是招呼：一张主色容器卡片，写清楚模板能替用户做什么，并给出两个入口；
+ * 二是快捷入口：三张可点击的卡片，直达组件、集成与关于页面；
+ * 最后是快速开始命令与运行时信息。
  */
 const WelcomePage = (): JSX.Element => {
   const navigate = useNavigate();
@@ -76,55 +61,96 @@ const WelcomePage = (): JSX.Element => {
 
   return (
     <div className='page'>
-      <section className='welcome-hero'>
-        <M3eHeading variant='display' size='small' level={1}>
-          {APP_DISPLAY_NAME}
-        </M3eHeading>
-        <p className='page__lead'>
-          React + Material 3 Expressive + Tauri 的桌面端模板。主题、抽屉导航、路由、Rust 命令与
-          Prettier 都已经接好，克隆之后可以直接写业务。
-        </p>
-
-        <div className='welcome-hero__actions'>
-          <M3eButton
-            variant='filled'
-            type='button'
-            onClick={(): void => {
-              void navigate(RouteName.SHOWCASE);
-            }}
-          >
-            <M3eIcon slot='icon' name='widgets' aria-hidden='true' />
-            浏览组件
-          </M3eButton>
-          <M3eButton
-            variant='outlined'
-            type='button'
-            onClick={(): void => {
-              void navigate(RouteName.INTEGRATIONS);
-            }}
-          >
-            查看 Tauri 集成
-          </M3eButton>
+      <section className='home-hero'>
+        <div className='home-hero__copy'>
+          <p className='home-hero__eyebrow'>Material 3 Expressive · Tauri 2</p>
+          <M3eHeading variant='display' size='small' level={1}>
+            你好，
+            <br />
+            {APP_DISPLAY_NAME}
+          </M3eHeading>
+          <p className='home-hero__lead'>
+            主题、抽屉导航、路由与 Rust 命令都已经接好。把这个问候换成你的内容，剩下的骨架照用。
+          </p>
+          <div className='home-hero__actions'>
+            <M3eButton
+              variant='filled'
+              type='button'
+              onClick={(): void => {
+                void navigate(RouteName.SHOWCASE);
+              }}
+            >
+              <M3eIcon slot='icon' name='widgets' aria-hidden='true' />
+              浏览组件
+            </M3eButton>
+            <M3eButton
+              variant='text'
+              type='button'
+              onClick={(): void => {
+                void navigate(RouteName.INTEGRATIONS);
+              }}
+            >
+              查看 Tauri 集成
+              <M3eIcon slot='trailing-icon' name='chevron_right' aria-hidden='true' />
+            </M3eButton>
+          </div>
         </div>
 
-        <div className='welcome-hero__tech'>
-          {TECH.map((item) => (
-            <M3eChip key={item.label} variant='outlined'>
-              <M3eIcon slot='icon' name={item.icon} aria-hidden='true' />
-              {item.label}
-            </M3eChip>
+        <div className='home-hero__art' aria-hidden='true'>
+          <M3eShape className='home-hero__blob' name='flower'>
+            <span className='home-hero__blob-content'>
+              <M3eIcon name='auto_awesome_motion' />
+            </span>
+          </M3eShape>
+        </div>
+      </section>
+
+      <section className='page__section'>
+        <div className='home-section-head'>
+          <M3eHeading variant='title' size='medium' level={2}>
+            快捷入口
+          </M3eHeading>
+          <span className='hint'>三个页面覆盖模板的全部能力</span>
+        </div>
+
+        <div className='home-entries'>
+          {ENTRIES.map((entry) => (
+            <Link key={entry.to} to={entry.to} className='home-entry'>
+              <M3eCard variant='filled' className='home-entry__card'>
+                <div slot='header' className='home-entry__head'>
+                  <span className='home-entry__icon'>
+                    <M3eIcon name={entry.icon} aria-hidden='true' />
+                  </span>
+                  <M3eIcon
+                    className='home-entry__chevron'
+                    name='chevron_right'
+                    aria-hidden='true'
+                  />
+                </div>
+                <div slot='content' className='home-entry__body'>
+                  <p className='home-entry__title'>{entry.title}</p>
+                  <p className='home-entry__text'>{entry.text}</p>
+                </div>
+              </M3eCard>
+            </Link>
           ))}
         </div>
       </section>
 
       <section className='page__section'>
-        <M3eHeading variant='headline' size='small' level={2}>
-          快速开始
-        </M3eHeading>
+        <div className='home-section-head'>
+          <M3eHeading variant='title' size='medium' level={2}>
+            快速开始
+          </M3eHeading>
+          <span className='hint'>三条命令跑起来</span>
+        </div>
+
         <M3eList>
-          {COMMANDS.map((item) => (
+          {COMMANDS.map((item, index) => (
             <M3eListItem key={item.command}>
-              <M3eIcon slot='leading' name='terminal' aria-hidden='true' />
+              <span slot='leading' className='home-step'>
+                {index + 1}
+              </span>
               {item.label}
               <span slot='supporting-text' className='code'>
                 {item.command}
@@ -144,45 +170,12 @@ const WelcomePage = (): JSX.Element => {
       </section>
 
       <section className='page__section'>
-        <M3eHeading variant='headline' size='small' level={2}>
-          模板包含什么
-        </M3eHeading>
-        <div className='card-grid'>
-          {FEATURES.map((feature) => (
-            <M3eCard key={feature.title} variant='filled'>
-              <div slot='header' className='welcome-card__header'>
-                <M3eIcon name={feature.icon} aria-hidden='true' className='welcome-card__icon' />
-                <M3eHeading variant='title' size='medium'>
-                  {feature.title}
-                </M3eHeading>
-              </div>
-              <p slot='content' className='welcome-card__text'>
-                {feature.description}
-              </p>
-            </M3eCard>
-          ))}
+        <div className='home-section-head'>
+          <M3eHeading variant='title' size='medium' level={2}>
+            运行环境
+          </M3eHeading>
+          <span className='hint'>由 app_info 命令返回，浏览器预览时显示占位值</span>
         </div>
-      </section>
-
-      <section className='page__section'>
-        <M3eHeading variant='headline' size='small' level={2}>
-          目录结构
-        </M3eHeading>
-        <M3eList>
-          {LAYOUT.map((item) => (
-            <M3eListItem key={item.path}>
-              <M3eIcon slot='leading' name={item.icon} aria-hidden='true' />
-              <span className='code'>{item.path}</span>
-              <span slot='supporting-text'>{item.description}</span>
-            </M3eListItem>
-          ))}
-        </M3eList>
-      </section>
-
-      <section className='page__section'>
-        <M3eHeading variant='headline' size='small' level={2}>
-          运行环境
-        </M3eHeading>
         <RuntimeCard />
       </section>
     </div>

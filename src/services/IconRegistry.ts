@@ -35,6 +35,7 @@ import '@m3e/icons/outlined/content_copy';
 // 组件展示页
 import '@m3e/icons/outlined/add';
 import '@m3e/icons/outlined/star';
+import '@m3e/icons/outlined/chevron_right';
 import '@m3e/icons/outlined/favorite';
 import '@m3e/icons/outlined/delete';
 import '@m3e/icons/outlined/mail';

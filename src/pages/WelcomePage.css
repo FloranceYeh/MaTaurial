@@ -1,38 +1,166 @@
-.welcome-hero {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-block-start: 8px;
+/* 首页：问候卡 + 入口卡片 + 命令与运行时 */
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
 }
 
-.welcome-hero__actions {
+@media (min-width: 720px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 32px;
+    padding: 36px 40px;
+  }
+}
+
+.home-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.home-hero__eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.home-hero__lead {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.home-hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  padding-block-start: 4px;
 }
 
-.welcome-hero__tech {
+.home-hero__art {
+  display: none;
+  place-items: center;
+}
+
+@media (min-width: 720px) {
+  .home-hero__art {
+    display: grid;
+  }
+}
+
+.home-hero__blob {
+  --m3e-shape-size: 152px;
+  --m3e-shape-container-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  transform: rotate(-8deg);
+}
+
+.home-hero__blob-content {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  font-size: 44px;
+}
+
+/* 小节标题行 */
+.home-section-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
 }
 
-.welcome-card__header {
+/* 快捷入口卡片 */
+.home-entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+
+.home-entry {
+  display: block;
+  border-radius: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-entry:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 3px;
+}
+
+.home-entry__card {
+  block-size: 100%;
+}
+
+.home-entry__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-entry__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 14px;
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.home-entry__chevron {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.home-entry__body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 
-.welcome-card__icon {
-  color: var(--md-sys-color-primary);
-}
-
-.welcome-card__text {
+.home-entry__title {
   margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+.home-entry__text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   color: var(--md-sys-color-on-surface-variant);
-  font-size: 0.875rem;
-  line-height: 1.6;
-  /* M3E 卡片内容默认居中，长段落改为起始对齐更好读 */
-  text-align: start;
+}
+
+/* 快速开始的步骤序号 */
+.home-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
