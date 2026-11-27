@@ -65,3 +65,5 @@
 - `c3d1d78` 之后首页主色块偏鲜艳，与页面其它区域不协调。改为中性 `surface-container-low` 卡片承载标题与入口，
   装饰形状与图标底色统一用 `secondary-container` / `on-secondary-container` 成对角色，不再覆盖组件颜色；
   标题回到模板名，不再加入问候语。
+- 首页首屏与外层结构改为 `m3e-card` 承载（`33d0792`）；组件页按官方总览重写为「标题 + 搜索 + 分类折叠面板 + 画廊格子」，组件扩到 41 个（`273bf7f`），并按要求去掉了指向文档的箭头。
+- 画册里移除了 `m3e-select`、`m3e-paginator` 与 `m3e-date-input` 三项：前两者会触发 `@m3e/web@2.13.7` 已知的 class-field shadowing 缺陷，date-input 需要额外配置才能渲染，先不放进模板。
