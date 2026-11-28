@@ -31,6 +31,8 @@
 
 ## 快速开始
 
+首次使用请先看[模板初始化指南](docs/TEMPLATE_SETUP.md)，了解环境要求、改名清单和发布前安全检查。
+
 ```bash
 pnpm install      # 安装依赖
 pnpm dev          # 浏览器预览（Tauri 命令自动降级）

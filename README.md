@@ -31,6 +31,8 @@ A template for apps built with React 19, Material 3 Expressive (M3E) Web Compone
 
 ## Quick start
 
+See [Template setup](docs/TEMPLATE_SETUP.md) for prerequisites, renaming, security checks, and the first product changes.
+
 ```bash
 pnpm install      # install dependencies
 pnpm dev          # browser preview (Tauri commands fall back)
