@@ -24,6 +24,7 @@
 | -------- | ----------------------------------------------------------------------------------- |
 | 视图     | React 19 + TypeScript 6（严格模式）                                                 |
 | 设计系统 | [M3E](https://matraic.github.io/m3e) Web Components，`@m3e/web` + `@m3e/react` 绑定 |
+| 样式     | Tailwind CSS 4.3 + `@tailwindcss/vite`                                              |
 | 图标     | `@m3e/icons` 的 SVG 图标，构建期打包，离线可用                                      |
 | 桌面壳   | Tauri 2（Rust + WebView2 / WKWebView）                                              |
 | 构建     | Vite 8 + pnpm                                                                       |
@@ -58,11 +59,11 @@ src
 ├─ i18n                文案表、语言存储与 I18nProvider
 ├─ pages               欢迎 / 组件 / 桥接 / 关于
 ├─ services            TauriAPI、useTauriApi、snackbar、图标注册
-├─ theme               ThemeProvider（m3e-theme 边界）、布局工具类
+├─ theme               ThemeProvider（m3e-theme 边界）
 ├─ types               `@m3e/icons` 的模块声明
 ├─ utils               路由表、目的地、常量
 ├─ App.tsx             语言与主题边界、HashRouter
-├─ global.css          重置、字体、滚动条
+├─ global.css          Tailwind 主题、重置、滚动条
 └─ main.tsx            入口
 src-tauri              Rust 端：命令、窗口、插件与能力清单
 ```

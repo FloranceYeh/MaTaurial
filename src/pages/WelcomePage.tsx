@@ -14,7 +14,6 @@ import { openExternal } from '@services/TauriAPI';
 import { notify } from '@services/snackbar';
 import { APP_DISPLAY_NAME } from '@utils/constants';
 import { RouteName } from '@utils/RouteName';
-import './WelcomePage.css';
 
 const ENTRIES: ReadonlyArray<{
   to: string;
@@ -52,6 +51,7 @@ const COMMANDS: ReadonlyArray<{ labelKey: MessageKey; command: string }> = [
 const STACK_LINKS = [
   {
     key: 'tauri',
+    shapeClassName: '[--m3e-shape-container-color:var(--md-sys-color-tertiary-container)]',
     name: 'Tauri 2',
     href: 'https://v2.tauri.app/',
     shape: 'sunny',
@@ -59,6 +59,7 @@ const STACK_LINKS = [
   },
   {
     key: 'react',
+    shapeClassName: '[--m3e-shape-container-color:var(--md-sys-color-primary-container)]',
     name: 'React',
     href: 'https://react.dev/',
     shape: 'flower',
@@ -66,6 +67,8 @@ const STACK_LINKS = [
   },
   {
     key: 'm3e',
+    shapeClassName:
+      '[--m3e-shape-container-color:var(--md-sys-color-surface-dim)] dark:[--m3e-shape-container-color:var(--md-sys-color-inverse-surface)]',
     name: 'M3E',
     href: 'https://matraic.github.io/m3e',
     shape: '8-leaf-clover',
@@ -90,25 +93,36 @@ const WelcomePage = (): JSX.Element => {
   };
 
   return (
-    <div className='page'>
-      <M3eCard className='home-hero' variant='filled'>
-        <div slot='header' className='home-hero__head'>
-          <p className='home-hero__eyebrow'>{t('home.eyebrow')}</p>
+    <div className='mx-auto flex w-full max-w-[1040px] flex-col gap-8 px-4 pt-6 pb-12 min-[840px]:px-6 min-[840px]:pt-8 min-[840px]:pb-14 filled-surfaces'>
+      <M3eCard className='p-1' variant='filled'>
+        <div slot='header' className='flex w-full flex-col items-start gap-2 text-start'>
+          <p className='m-0 select-none text-[0.75rem] font-medium tracking-[0.06em] text-primary uppercase'>
+            {t('home.eyebrow')}
+          </p>
           <M3eHeading variant='display' size='small' level={1}>
             {APP_DISPLAY_NAME}
           </M3eHeading>
         </div>
 
-        <div slot='content' className='home-hero__content'>
-          <p className='home-hero__lead'>{t('home.lead')}</p>
-          <M3eShape className='home-hero__blob' name='flower' aria-hidden='true'>
-            <span className='home-hero__blob-content'>
+        <div slot='content' className='flex w-full items-center justify-between gap-6 text-start'>
+          <p className='m-0 max-w-[46ch] text-[0.9375rem] leading-[1.7] text-on-surface-variant'>
+            {t('home.lead')}
+          </p>
+          <M3eShape
+            className='flex-none -rotate-[8deg] text-on-primary [--m3e-shape-size:120px] [--m3e-shape-container-color:var(--md-sys-color-primary)] max-[720px]:hidden'
+            name='flower'
+            aria-hidden='true'
+          >
+            <span className='grid h-full w-full place-items-center text-[36px]'>
               <M3eIcon name='auto_awesome_motion' />
             </span>
           </M3eShape>
         </div>
 
-        <div slot='actions' className='home-hero__actions'>
+        <div
+          slot='actions'
+          className='flex w-full flex-wrap justify-start gap-2 max-[421px]:flex-col max-[421px]:items-stretch max-[421px]:[&_m3e-button]:w-full'
+        >
           <M3eButton
             variant='filled'
             type='button'
@@ -132,18 +146,18 @@ const WelcomePage = (): JSX.Element => {
         </div>
       </M3eCard>
 
-      <section className='page__section'>
-        <div className='home-section-head'>
+      <section className='flex flex-col gap-4'>
+        <div className='flex select-none flex-wrap items-baseline justify-between gap-x-4 gap-y-1'>
           <M3eHeading variant='title' size='medium' level={2}>
             {t('home.stack.title')}
           </M3eHeading>
         </div>
 
-        <div className='home-stack'>
+        <div className='flex flex-wrap justify-around'>
           {STACK_LINKS.map((link) => (
             <a
               key={link.key}
-              className={`home-stack__link home-stack__link--${link.key}`}
+              className='group inline-flex flex-col items-center gap-2.5 rounded-[28px] p-1.5 text-on-surface no-underline focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-primary focus-visible:outline-offset-3'
               href={link.href}
               target='_blank'
               rel='noreferrer'
@@ -153,41 +167,53 @@ const WelcomePage = (): JSX.Element => {
                 void openExternal(link.href);
               }}
             >
-              <M3eShape className='home-stack__shape' name={link.shape} aria-hidden='true'>
-                <span className='home-stack__logo-wrap'>
-                  <img className='home-stack__logo' src={link.logo} alt='' />
+              <M3eShape
+                className={`[--m3e-shape-size:84px] transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:[transform:translateY(-3px)_rotate(-5deg)] group-focus-visible:[transform:translateY(-3px)_rotate(-5deg)] motion-reduce:group-hover:transform-none motion-reduce:group-focus-visible:transform-none ${link.shapeClassName}`}
+                name={link.shape}
+                aria-hidden='true'
+              >
+                <span className='grid h-full w-full place-items-center'>
+                  <img className='block h-8 w-8 object-contain' src={link.logo} alt='' />
                 </span>
               </M3eShape>
-              <span className='home-stack__name'>{link.name}</span>
+              <span className='text-[0.875rem] font-medium'>{link.name}</span>
             </a>
           ))}
         </div>
       </section>
 
-      <section className='page__section'>
-        <div className='home-section-head'>
+      <section className='flex flex-col gap-4'>
+        <div className='flex select-none flex-wrap items-baseline justify-between gap-x-4 gap-y-1'>
           <M3eHeading variant='title' size='medium' level={2}>
             {t('home.pages.title')}
           </M3eHeading>
         </div>
 
-        <div className='home-entries'>
+        <div className='grid grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] gap-4'>
           {ENTRIES.map((entry) => (
-            <Link key={entry.to} to={entry.to} className='home-entry'>
-              <M3eCard variant='filled' className='home-entry__card'>
-                <div slot='header' className='home-entry__head'>
-                  <span className='home-entry__icon'>
+            <Link
+              key={entry.to}
+              to={entry.to}
+              className='block rounded-3xl text-inherit no-underline focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-primary focus-visible:outline-offset-3'
+            >
+              <M3eCard variant='filled' className='h-full'>
+                <div slot='header' className='flex items-center justify-between gap-3'>
+                  <span className='inline-flex h-11 w-11 items-center justify-center rounded-[14px] bg-secondary-container text-on-secondary-container'>
                     <M3eIcon name={entry.icon} aria-hidden='true' />
                   </span>
                   <M3eIcon
-                    className='home-entry__chevron'
+                    className='text-on-surface-variant'
                     name='chevron_right'
                     aria-hidden='true'
                   />
                 </div>
-                <div slot='content' className='home-entry__body'>
-                  <p className='home-entry__title'>{t(entry.titleKey)}</p>
-                  <p className='home-entry__text'>{t(entry.textKey)}</p>
+                <div slot='content' className='flex flex-col gap-1 text-start'>
+                  <p className='m-0 select-none text-[1rem] font-semibold text-on-surface'>
+                    {t(entry.titleKey)}
+                  </p>
+                  <p className='m-0 text-[0.8125rem] leading-[1.5] text-on-surface-variant'>
+                    {t(entry.textKey)}
+                  </p>
                 </div>
               </M3eCard>
             </Link>
@@ -195,8 +221,8 @@ const WelcomePage = (): JSX.Element => {
         </div>
       </section>
 
-      <section className='page__section'>
-        <div className='home-section-head'>
+      <section className='flex flex-col gap-4'>
+        <div className='flex select-none flex-wrap items-baseline justify-between gap-x-4 gap-y-1'>
           <M3eHeading variant='title' size='medium' level={2}>
             {t('home.run.title')}
           </M3eHeading>
@@ -205,11 +231,14 @@ const WelcomePage = (): JSX.Element => {
         <M3eList variant='segmented'>
           {COMMANDS.map((item, index) => (
             <M3eListItem key={item.command}>
-              <span slot='leading' className='home-step'>
+              <span
+                slot='leading'
+                className='inline-flex h-6 w-6 items-center justify-center rounded-full bg-secondary-container text-[0.75rem] font-semibold text-on-secondary-container'
+              >
                 {index + 1}
               </span>
               {t(item.labelKey)}
-              <span slot='supporting-text' className='code'>
+              <span slot='supporting-text' className='font-mono text-[13px]'>
                 {item.command}
               </span>
               <M3eIconButton
@@ -226,8 +255,8 @@ const WelcomePage = (): JSX.Element => {
         </M3eList>
       </section>
 
-      <section className='page__section'>
-        <div className='home-section-head'>
+      <section className='flex flex-col gap-4'>
+        <div className='flex select-none flex-wrap items-baseline justify-between gap-x-4 gap-y-1'>
           <M3eHeading variant='title' size='medium' level={2}>
             {t('home.environment.title')}
           </M3eHeading>

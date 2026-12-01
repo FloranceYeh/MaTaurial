@@ -7,7 +7,6 @@ import { useI18n } from '@i18n/I18nProvider';
 import type { MessageKey } from '@i18n';
 import { isTauri } from '@services/TauriAPI';
 import { APP_DISPLAY_NAME } from '@utils/constants';
-import './AboutPage.css';
 
 const STACK: ReadonlyArray<{ icon: string; title: string; noteKey: MessageKey }> = [
   { icon: 'code', title: 'React 19', noteKey: 'about.stack.react' },
@@ -44,28 +43,28 @@ const AboutPage = (): JSX.Element => {
   const desktop = isTauri();
 
   return (
-    <div className='page'>
-      <header className='about-header'>
+    <div className='mx-auto flex w-full max-w-[1040px] flex-col gap-8 px-4 pt-6 pb-12 min-[840px]:px-6 min-[840px]:pt-8 min-[840px]:pb-14 filled-surfaces'>
+      <header className='flex flex-col gap-3'>
         <M3eHeading variant='display' size='small' level={1}>
           {t('about.title')}
         </M3eHeading>
-        <p className='page__lead'>{t('about.lead')}</p>
+        <p className='m-0 max-w-[72ch] text-on-surface-variant'>{t('about.lead')}</p>
       </header>
 
-      <section className='page__section'>
+      <section className='flex flex-col gap-4'>
         <M3eHeading variant='headline' size='small' level={2}>
           {t('about.stack.title')}
         </M3eHeading>
-        <div className='card-grid'>
+        <div className='grid grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-4'>
           {STACK.map((item) => (
             <M3eCard key={item.title} variant='filled'>
-              <div slot='header' className='about-card__header'>
-                <M3eIcon name={item.icon} aria-hidden='true' className='about-card__icon' />
+              <div slot='header' className='flex select-none items-center gap-2'>
+                <M3eIcon name={item.icon} aria-hidden='true' className='text-primary' />
                 <M3eHeading variant='title' size='small'>
                   {item.title}
                 </M3eHeading>
               </div>
-              <p slot='content' className='hint'>
+              <p slot='content' className='m-0 text-[0.8125rem] text-on-surface-variant'>
                 {t(item.noteKey)}
               </p>
             </M3eCard>
@@ -73,7 +72,7 @@ const AboutPage = (): JSX.Element => {
         </div>
       </section>
 
-      <section className='page__section'>
+      <section className='flex flex-col gap-4'>
         <M3eHeading variant='headline' size='small' level={2}>
           {t('about.principles.title')}
         </M3eHeading>
@@ -88,7 +87,7 @@ const AboutPage = (): JSX.Element => {
         </M3eActionList>
       </section>
 
-      <section className='page__section'>
+      <section className='flex flex-col gap-4'>
         <M3eHeading variant='headline' size='small' level={2}>
           {t('about.build.title')}
         </M3eHeading>

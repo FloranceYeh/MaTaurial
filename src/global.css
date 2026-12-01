@@ -1,119 +1,153 @@
-/*
- * 全局基础样式：重置、字体与滚动行为。颜色只用 --md-sys-color-*。
- */
+@layer theme, base, components, utilities;
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* 沿用应用的基础重置，排版和原生表单继续使用现有默认值。 */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
 
-html,
-body,
-#root {
-  height: 100%;
-}
+@source './';
 
-/* 页面本身永远不滚动：滚动只发生在内容面板内部 */
-html {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
 
-:root {
-  /* 主题就绪前跟随系统。 */
-  color-scheme: light dark;
-}
-
-body {
-  position: fixed;
-  inset: 0;
-  margin: 0;
-  overflow: hidden;
-  overscroll-behavior: none;
-  /* 只允许平移与滚动，不允许双指缩放 */
-  touch-action: pan-x pan-y;
-  font-family:
+/* 主题色在运行时由 M3E 提供，工具类直接引用当前主题的语义色。 */
+@theme inline {
+  --color-primary: var(--md-sys-color-primary);
+  --color-on-primary: var(--md-sys-color-on-primary);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+  --color-secondary: var(--md-sys-color-secondary);
+  --color-secondary-container: var(--md-sys-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --color-tertiary: var(--md-sys-color-tertiary);
+  --color-surface: var(--md-sys-color-surface);
+  --color-surface-container: var(--md-sys-color-surface-container);
+  --color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-on-surface: var(--md-sys-color-on-surface);
+  --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --color-outline: var(--md-sys-color-outline);
+  --color-outline-variant: var(--md-sys-color-outline-variant);
+  --font-sans:
     'Roboto Flex', 'Roboto', 'Segoe UI Variable Text', 'Segoe UI', system-ui, 'Noto Sans SC',
     sans-serif;
-  line-height: 1.55;
-  /* 系统语义色，主题就绪前不闪烁。 */
-  background: Canvas;
-  color: CanvasText;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
 }
 
-/* 去掉移动端点击时的蓝色高亮 */
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+
+  html {
+    @apply overflow-hidden overscroll-none;
+  }
+
+  :root {
+    color-scheme: light dark;
+    --app-surface-fill: var(--md-sys-color-surface-dim);
+  }
+
+  :root[data-theme='dark'] {
+    --app-surface-fill: var(--md-sys-color-surface-container-highest);
+  }
+
+  body {
+    @apply fixed inset-0 m-0 overflow-hidden overscroll-none touch-pan-x touch-pan-y font-sans leading-[1.55] antialiased;
+    background: Canvas;
+    color: CanvasText;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  m3e-button,
+  m3e-icon-button,
+  m3e-chip,
+  m3e-filter-chip,
+  m3e-list-action,
+  m3e-segmented-button,
+  m3e-switch,
+  m3e-checkbox,
+  m3e-radio {
+    @apply select-none;
+  }
+
+  m3e-callout [slot='label'] {
+    @apply whitespace-normal [overflow-wrap:anywhere];
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-/*
- * 滚动条只作用于应用自己的滚动容器。用 `*` 会压过 M3E 组件的 :host 规则，
- * 向上展开的浮层会露出多余滚动条。
- */
-:where(html, body, .app-shell__scroll, .navigation__menu, .theme-settings, .gallery-toc-content) {
+@utility filled-surfaces {
+  & :is(m3e-list, m3e-action-list) {
+    --m3e-segmented-list-item-container-color: var(--app-surface-fill);
+    --m3e-list-item-container-color: var(--app-surface-fill);
+  }
+
+  & m3e-card {
+    --m3e-filled-card-container-color: var(--app-surface-fill);
+    --m3e-outlined-card-container-color: var(--app-surface-fill);
+    --m3e-outlined-card-outline-thickness: 0;
+  }
+}
+
+@utility app-bar-action-colors {
+  @variant light {
+    --m3e-button-label-text-color: var(--md-sys-color-on-primary-container);
+    --m3e-button-icon-color: var(--md-sys-color-on-primary-container);
+    --m3e-button-hover-label-text-color: var(--md-sys-color-on-primary-container);
+    --m3e-button-hover-icon-color: var(--md-sys-color-on-primary-container);
+    --m3e-button-focus-label-text-color: var(--md-sys-color-on-primary-container);
+    --m3e-button-focus-icon-color: var(--md-sys-color-on-primary-container);
+    --m3e-icon-button-icon-color: var(--md-sys-color-on-primary-container);
+    --m3e-icon-button-hover-icon-color: var(--md-sys-color-on-primary-container);
+    --m3e-icon-button-focus-icon-color: var(--md-sys-color-on-primary-container);
+    --m3e-icon-button-pressed-icon-color: var(--md-sys-color-on-primary-container);
+  }
+}
+
+/* 仅在应用自己的滚动容器上使用，避免覆盖 M3E 浮层的滚动行为。 */
+@utility app-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: var(--md-sys-color-outline-variant) transparent;
-}
 
-:where(
-  html,
-  body,
-  .app-shell__scroll,
-  .navigation__menu,
-  .theme-settings,
-  .gallery-toc-content
-)::-webkit-scrollbar {
-  inline-size: 10px;
-  block-size: 10px;
-}
+  &::-webkit-scrollbar {
+    inline-size: 10px;
+    block-size: 10px;
+  }
 
-:where(
-  html,
-  body,
-  .app-shell__scroll,
-  .navigation__menu,
-  .theme-settings,
-  .gallery-toc-content
-)::-webkit-scrollbar-track {
-  background: transparent;
-}
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-:where(
-  html,
-  body,
-  .app-shell__scroll,
-  .navigation__menu,
-  .theme-settings,
-  .gallery-toc-content
-)::-webkit-scrollbar-thumb {
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background-color: var(--md-sys-color-outline-variant);
-  background-clip: content-box;
-}
+  &::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-color: var(--md-sys-color-outline-variant);
+    background-clip: content-box;
+  }
 
-:where(
-    html,
-    body,
-    .app-shell__scroll,
-    .navigation__menu,
-    .theme-settings,
-    .gallery-toc-content
-  )::-webkit-scrollbar-thumb:hover {
-  background-color: var(--md-sys-color-outline);
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--md-sys-color-outline);
+  }
 }

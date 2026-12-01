@@ -10,7 +10,6 @@ import ThemeSettingsDialog from '@components/theme/ThemeSettingsDialog';
 import { useI18n } from '@i18n/I18nProvider';
 import { APP_DISPLAY_NAME, NAV_DRAWER_ID } from '@utils/constants';
 import type { Destination } from '@utils/destinations';
-import './AppBar.css';
 
 type AppBarProps = {
   destination: Destination;
@@ -27,7 +26,7 @@ const AppBar = ({ destination, drawerOpen }: AppBarProps): JSX.Element => {
 
   return (
     <>
-      <M3eAppBar className='app-bar'>
+      <M3eAppBar className='bg-transparent [--m3e-app-bar-container-color:transparent] [--m3e-app-bar-container-color-on-scroll:transparent]'>
         {/* 抽屉开关：m3e-drawer-toggle 负责与抽屉联动 */}
         <M3eIconButton
           slot='leading'
@@ -40,21 +39,22 @@ const AppBar = ({ destination, drawerOpen }: AppBarProps): JSX.Element => {
           <M3eDrawerToggle htmlFor={NAV_DRAWER_ID} />
         </M3eIconButton>
 
-        <span slot='title' className='app-bar__title'>
-          {APP_DISPLAY_NAME}
-        </span>
-        <span slot='subtitle' className='app-bar__subtitle'>
+        <span slot='title'>{APP_DISPLAY_NAME}</span>
+        <span slot='subtitle' className='max-[600px]:hidden'>
           {t(destination.labelKey)}
         </span>
 
-        <div slot='trailing' className='app-bar__actions'>
-          <M3eChip variant='outlined' className='app-bar__version'>
+        <div slot='trailing' className='flex items-center gap-1'>
+          <M3eChip variant='outlined' className='pointer-events-none me-2 max-[600px]:hidden'>
             v{__APP_VERSION__}
           </M3eChip>
-          <M3eButtonGroup variant='connected' className='app-bar__group'>
+          <M3eButtonGroup
+            variant='connected'
+            className='ms-1 rounded-3xl bg-secondary-container [&_m3e-button]:[--m3e-button-container-height:48px] app-bar-action-colors'
+          >
             <M3eButton variant='text' aria-label={t('appbar.language')} onClick={toggleLanguage}>
               <M3eIcon slot='icon' name='translate' aria-hidden='true' />
-              <span className='app-bar__language-label'>{language === 'en' ? '中文' : 'EN'}</span>
+              <span className='max-[421px]:hidden'>{language === 'en' ? 'EN' : '中文'}</span>
             </M3eButton>
             <M3eIconButton
               aria-label={t('appbar.settings')}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type JSX } from 'react';
+import { useRef, useState, type JSX } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { M3eDrawerContainer, type M3eDrawerContainerElement } from '@m3e/react/drawer-container';
 import AppBar from '@components/app-bar/AppBar';
@@ -11,7 +11,6 @@ import WelcomePage from '@pages/WelcomePage';
 import { CONTENT_ID, NAV_DRAWER_ID } from '@utils/constants';
 import { findDestination } from '@utils/destinations';
 import { RouteName } from '@utils/RouteName';
-import './AppShell.css';
 
 // 960px 及以上是常驻侧边抽屉，更窄时降级为临时抽屉。
 const PERSISTENT_DRAWER_QUERY = '(min-width: 960px)';
@@ -29,13 +28,6 @@ const AppShell = (): JSX.Element => {
   const drawerRef = useRef<M3eDrawerContainerElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(prefersPersistentDrawer);
 
-  // 宽屏首次进入时展开抽屉，之后交给 M3E。
-  useEffect(() => {
-    if (drawerRef.current && prefersPersistentDrawer()) {
-      drawerRef.current.start = true;
-    }
-  }, []);
-
   const handleDrawerChange = (event: Event): void => {
     const container = drawerRef.current;
     if (!container || event.target !== container) return;
@@ -48,12 +40,13 @@ const AppShell = (): JSX.Element => {
     if (drawerRef.current) {
       drawerRef.current.start = false;
     }
+    setDrawerOpen(false);
   };
 
   return (
-    <div className='app-shell'>
+    <div className='grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] overflow-hidden overscroll-none bg-surface-container text-on-surface'>
       <a
-        className='app-shell__skip'
+        className='absolute -top-16 start-4 z-10 select-none rounded-full bg-primary px-5 py-2.5 text-on-primary no-underline transition-[top] duration-150 ease-out focus-visible:top-3 focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-primary focus-visible:outline-offset-2'
         href={`#${CONTENT_ID}`}
         onClick={(event): void => {
           event.preventDefault();
@@ -63,23 +56,28 @@ const AppShell = (): JSX.Element => {
         {t('app.skip')}
       </a>
 
-      <header className='app-shell__bar'>
+      <header className='min-w-0 select-none overflow-hidden [padding-block-start:env(safe-area-inset-top,0px)] [padding-inline:env(safe-area-inset-left,0px)_env(safe-area-inset-right,0px)]'>
         <AppBar destination={destination} drawerOpen={drawerOpen} />
       </header>
 
-      <div className='app-shell__body'>
+      <div className='min-h-0 min-w-0 overflow-hidden overscroll-none'>
         <M3eDrawerContainer
           ref={drawerRef}
-          className='app-shell__drawer'
+          className='block h-full min-w-0 [--m3e-drawer-container-color:var(--md-sys-color-surface-container)] [--m3e-modal-drawer-container-color:var(--md-sys-color-surface-container)] [--m3e-drawer-container-width:268px]'
+          start={drawerOpen}
           startMode='auto'
           onChange={handleDrawerChange}
         >
           <Navigation drawerId={NAV_DRAWER_ID} onNavigate={closeDrawer} />
 
-          <main className='app-shell__main'>
-            <div id={CONTENT_ID} className='app-shell__surface' tabIndex={-1}>
+          <main className='h-full min-h-0 min-w-0 overscroll-none [padding:0_calc(12px+env(safe-area-inset-right,0px))_calc(12px+env(safe-area-inset-bottom,0px))_calc(12px+env(safe-area-inset-left,0px))] max-[600px]:[padding:0_calc(8px+env(safe-area-inset-right,0px))_calc(8px+env(safe-area-inset-bottom,0px))_calc(8px+env(safe-area-inset-left,0px))]'>
+            <div
+              id={CONTENT_ID}
+              className='h-full overflow-hidden rounded-[28px] bg-surface outline-none max-[600px]:rounded-[20px]'
+              tabIndex={-1}
+            >
               {/* 内层滚动，外层裁剪圆角 */}
-              <div className='app-shell__scroll'>
+              <div className='app-scrollbar h-full overflow-y-auto overscroll-contain scroll-smooth motion-reduce:scroll-auto'>
                 <Routes>
                   <Route path={RouteName.WELCOME} element={<WelcomePage />} />
                   <Route path={RouteName.SHOWCASE} element={<ShowcasePage />} />

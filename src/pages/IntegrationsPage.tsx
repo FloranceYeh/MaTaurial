@@ -18,7 +18,6 @@ import {
 } from '@services/TauriAPI';
 import { useTauriApi } from '@services/useTauriApi';
 import { APP_DISPLAY_NAME } from '@utils/constants';
-import './IntegrationsPage.css';
 
 const CAPABILITIES: ReadonlyArray<{ icon: string; titleKey: MessageKey; textKey: MessageKey }> = [
   {
@@ -97,12 +96,12 @@ const IntegrationsPage = (): JSX.Element => {
   ];
 
   return (
-    <div className='page'>
-      <header className='integrations-header'>
+    <div className='mx-auto flex w-full max-w-[1040px] flex-col gap-8 px-4 pt-6 pb-12 min-[840px]:px-6 min-[840px]:pt-8 min-[840px]:pb-14 filled-surfaces'>
+      <header className='flex flex-col gap-3'>
         <M3eHeading variant='display' size='small' level={1}>
           {t('integrations.title')}
         </M3eHeading>
-        <p className='page__lead'>{t('integrations.lead')}</p>
+        <p className='m-0 max-w-[72ch] text-on-surface-variant'>{t('integrations.lead')}</p>
       </header>
 
       {desktop ? null : (
@@ -112,20 +111,22 @@ const IntegrationsPage = (): JSX.Element => {
         </M3eCallout>
       )}
 
-      <section className='page__section'>
+      <section className='flex flex-col gap-4'>
         <M3eHeading variant='headline' size='small' level={2}>
           {t('integrations.greet.title')}
         </M3eHeading>
-        <p className='hint'>{t('integrations.greet.hint')}</p>
+        <p className='m-0 text-[0.8125rem] text-on-surface-variant'>
+          {t('integrations.greet.hint')}
+        </p>
 
         <form
-          className='integrations-form'
+          className='flex flex-wrap items-center gap-4'
           onSubmit={(event): void => {
             event.preventDefault();
             void callGreet();
           }}
         >
-          <M3eFormField className='field-narrow' variant='outlined'>
+          <M3eFormField className='block [inline-size:min(100%,420px)]' variant='outlined'>
             <label slot='label' htmlFor='greet-name'>
               {t('integrations.greet.name')}
             </label>
@@ -138,7 +139,7 @@ const IntegrationsPage = (): JSX.Element => {
             <span slot='hint'>{t('integrations.greet.nameHint')}</span>
           </M3eFormField>
 
-          <div className='integrations-form__actions'>
+          <div className='flex flex-wrap items-center gap-2 pb-1 max-[421px]:w-full max-[421px]:[&_m3e-button]:flex-[1_1_100%]'>
             <M3eButton variant='filled' type='button' onClick={(): void => void callGreet()}>
               {t('integrations.greet.submit')}
             </M3eButton>
@@ -174,11 +175,13 @@ const IntegrationsPage = (): JSX.Element => {
         ) : null}
       </section>
 
-      <section className='page__section'>
+      <section className='flex flex-col gap-4'>
         <M3eHeading variant='headline' size='small' level={2}>
           {t('integrations.machine.title')}
         </M3eHeading>
-        <p className='hint'>{t('integrations.machine.hint')}</p>
+        <p className='m-0 text-[0.8125rem] text-on-surface-variant'>
+          {t('integrations.machine.hint')}
+        </p>
         {loading ? (
           <M3eLoadingIndicator
             variant='uncontained'
@@ -202,7 +205,7 @@ const IntegrationsPage = (): JSX.Element => {
         </M3eActionList>
       </section>
 
-      <section className='page__section'>
+      <section className='flex flex-col gap-4'>
         <M3eHeading variant='headline' size='small' level={2}>
           {t('integrations.capabilities.title')}
         </M3eHeading>

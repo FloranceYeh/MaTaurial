@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')) as {
@@ -14,7 +15,7 @@ const host = process.env.TAURI_DEV_HOST;
 const src = (path: string): string => fileURLToPath(new URL(`./src/${path}`, import.meta.url));
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
 
   define: {
     __APP_NAME__: JSON.stringify(pkg.name),
@@ -47,8 +48,8 @@ export default defineConfig({
     watch: { ignored: ['**/src-tauri/**'] },
   },
   build: {
-    // 按 WebView2 / WKWebView 基线编译。
-    target: 'chrome105',
+    // Tailwind CSS 4 的浏览器基线。
+    target: ['chrome111', 'safari16.4', 'firefox128'],
     sourcemap: !!process.env.TAURI_ENV_DEBUG,
   },
 });

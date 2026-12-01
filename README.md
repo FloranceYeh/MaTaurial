@@ -24,6 +24,7 @@ A template for apps built with React 19, Material 3 Expressive (M3E) Web Compone
 | ------------- | ------------------------------------------------------------------------------ |
 | View          | React 19 + TypeScript 6 (strict)                                               |
 | Design system | [M3E](https://matraic.github.io/m3e) Web Components, `@m3e/web` + `@m3e/react` |
+| Styles        | Tailwind CSS 4.3 + `@tailwindcss/vite`                                         |
 | Icons         | SVG icons from `@m3e/icons`, bundled at build time, offline                    |
 | Desktop shell | Tauri 2 (Rust + WebView2 / WKWebView)                                          |
 | Build         | Vite 8 + pnpm                                                                  |
@@ -58,11 +59,11 @@ src
 ├─ i18n                messages, language store, I18nProvider
 ├─ pages               welcome / components / bridge / about
 ├─ services            TauriAPI, useTauriApi, snackbar, icon registry
-├─ theme               ThemeProvider (m3e-theme boundary), layout helpers
+├─ theme               ThemeProvider (m3e-theme boundary)
 ├─ types               module declaration for `@m3e/icons`
 ├─ utils               routes, destinations, constants
 ├─ App.tsx             providers and HashRouter
-├─ global.css          reset, type, scrollbars
+├─ global.css          Tailwind theme, reset, scrollbars
 └─ main.tsx            entry
 src-tauri              commands, window, plugins, capabilities
 ```

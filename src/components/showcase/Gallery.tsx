@@ -6,7 +6,6 @@ import {
   matchesGalleryItem,
 } from '@components/showcase/galleryData';
 import { useI18n } from '@i18n/I18nProvider';
-import '@components/showcase/gallery.css';
 
 type GalleryProps = {
   /** 搜索关键词；为空时展示全部分类。 */
@@ -32,7 +31,7 @@ const Gallery = ({ query }: GalleryProps): JSX.Element => {
 
   return (
     <>
-      <section className='component-gallery' aria-label={t('showcase.galleryAria')}>
+      <section className='pt-0' aria-label={t('showcase.galleryAria')}>
         {GALLERY_CATEGORIES.map((category) => {
           const matchedCount = keyword
             ? category.items.filter((item) => matchesGalleryItem(item, keyword)).length
@@ -42,25 +41,34 @@ const Gallery = ({ query }: GalleryProps): JSX.Element => {
           return (
             <M3eExpansionPanel
               key={category.id}
-              className='gallery-category'
+              className='border-0 border-t border-solid border-outline-variant [--m3e-expansion-header-collapsed-height:max(64px,6rem_-_8px)] [--m3e-expansion-header-expanded-height:max(64px,6rem_-_8px)] [--m3e-expansion-panel-content-padding:0] last:border-b [&[hidden]]:hidden'
               hidden={matchedCount === 0}
               open={isOpen}
               onOpened={(): void => setCategoryOpen(category.id, true)}
               onClosed={(): void => setCategoryOpen(category.id, false)}
             >
-              <span slot='header' className='gallery-category-header'>
-                <span>{t(category.titleKey)}</span>
-                <span>{t(category.descriptionKey)}</span>
+              <span
+                slot='header'
+                className='flex min-w-0 select-none flex-col items-start gap-1 whitespace-normal'
+              >
+                <span className='min-w-0 text-[1.125rem] font-semibold leading-[1.2] [overflow-wrap:anywhere]'>
+                  {t(category.titleKey)}
+                </span>
+                <span className='text-[0.875rem] leading-[1.35] text-on-surface-variant max-[701px]:hidden'>
+                  {t(category.descriptionKey)}
+                </span>
               </span>
-              <div className='gallery-grid'>
+              <div className='@container grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4 pt-2 pb-6'>
                 {category.items.map((item) => (
                   <article
                     key={item.name}
-                    className={item.wide ? 'gallery-item gallery-item-wide' : 'gallery-item'}
+                    className={`flex min-w-0 flex-col rounded-3xl border border-solid border-outline-variant bg-surface-container-lowest [&[hidden]]:hidden ${item.wide ? '@min-[496px]:col-span-2' : ''}`}
                     hidden={keyword !== '' && !matchesGalleryItem(item, keyword)}
                   >
                     {item.content}
-                    <div className='gallery-label'>{item.name}</div>
+                    <div className='box-border flex min-h-[calc(2.8em+36px)] flex-none select-none items-center gap-3 px-5 py-[18px] text-[0.95rem] leading-[1.4] font-semibold text-on-surface [overflow-wrap:anywhere]'>
+                      {item.name}
+                    </div>
                   </article>
                 ))}
               </div>

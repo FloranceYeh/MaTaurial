@@ -9,7 +9,6 @@ import { M3eLinearProgressIndicator } from '@m3e/react/progress-indicator';
 import { useI18n } from '@i18n/I18nProvider';
 import { browserAppInfo, getAppInfo, isTauri, type AppInfo } from '@services/TauriAPI';
 import { useTauriApi } from '@services/useTauriApi';
-import './RuntimeCard.css';
 
 /**
  * 运行环境卡片，演示 useTauriApi 的加载、失败与刷新。
@@ -40,11 +39,11 @@ const RuntimeCard = (): JSX.Element => {
   ];
 
   return (
-    <div className='runtime-card'>
-      <div className='runtime-card__head'>
+    <div className='flex flex-col gap-4 rounded-3xl bg-surface-container-low p-5'>
+      <div className='flex items-start justify-between gap-4'>
         <div>
-          <p className='runtime-card__title'>{t('runtime.title')}</p>
-          <p className='runtime-card__hint muted'>{t('runtime.hint')}</p>
+          <p className='m-0 select-none text-[1rem] font-semibold'>{t('runtime.title')}</p>
+          <p className='m-0 mt-0.5 text-[0.8125rem] text-on-surface-variant'>{t('runtime.hint')}</p>
         </div>
         <M3eIconButton aria-label={t('runtime.refresh')} onClick={reload} disabled={loading}>
           <M3eIcon name='refresh' aria-hidden='true' />
@@ -82,7 +81,7 @@ const RuntimeCard = (): JSX.Element => {
         </>
       )}
 
-      <div className='runtime-card__actions'>
+      <div className='flex justify-end'>
         <M3eButton variant='text' type='button' onClick={reload} disabled={loading}>
           {t('runtime.reload')}
         </M3eButton>

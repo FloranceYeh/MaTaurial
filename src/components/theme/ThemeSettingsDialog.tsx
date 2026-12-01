@@ -9,7 +9,6 @@ import { M3eThemeIcon, type ColorScheme } from '@m3e/react/theme';
 import { useI18n } from '@i18n/I18nProvider';
 import type { MessageKey } from '@i18n';
 import { clampDensity, THEME_SEEDS, useAppTheme } from '@theme/ThemeProvider';
-import './ThemeSettingsDialog.css';
 
 const SCHEME_OPTIONS: ReadonlyArray<{ value: ColorScheme; labelKey: MessageKey }> = [
   { value: 'auto', labelKey: 'theme.scheme.auto' },
@@ -40,7 +39,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
 
   return (
     <M3eDialog
-      className='theme-settings-dialog'
+      className='[--m3e-dialog-max-height:min(760px,100%_-_48px)]'
       open={open}
       dismissible
       aria-hidden={open ? undefined : true}
@@ -51,10 +50,10 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
         {t('theme.title')}
       </M3eHeading>
 
-      <div className='theme-settings'>
-        <section className='theme-settings__group'>
+      <div className='app-scrollbar flex min-h-0 min-w-[min(380px,76vw)] flex-col gap-5 overflow-y-auto py-2 [&_m3e-slider]:w-full'>
+        <section className='flex flex-col gap-2'>
           <M3eHeading
-            className='theme-settings__label'
+            className='m-0 select-none text-[0.875rem] font-medium text-on-surface-variant'
             variant='label'
             size='medium'
             level={3}
@@ -63,7 +62,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
             {t('theme.scheme')}
           </M3eHeading>
           <M3eRadioGroup
-            className='theme-settings__options'
+            className='flex flex-wrap gap-x-6 gap-y-2'
             aria-labelledby='theme-scheme-label'
             onChange={(event): void =>
               updateSettings({
@@ -72,7 +71,10 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
             }
           >
             {SCHEME_OPTIONS.map((option) => (
-              <label key={option.value} className='theme-settings__option'>
+              <label
+                key={option.value}
+                className='inline-flex items-center gap-2.5 text-[0.875rem] text-on-surface'
+              >
                 <M3eRadio value={option.value} checked={settings.scheme === option.value} />
                 {t(option.labelKey)}
               </label>
@@ -80,9 +82,9 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
           </M3eRadioGroup>
         </section>
 
-        <section className='theme-settings__group'>
+        <section className='flex flex-col gap-2'>
           <M3eHeading
-            className='theme-settings__label'
+            className='m-0 select-none text-[0.875rem] font-medium text-on-surface-variant'
             variant='label'
             size='medium'
             level={3}
@@ -91,14 +93,17 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
             {t('theme.seed')}
           </M3eHeading>
           <M3eRadioGroup
-            className='theme-settings__seeds'
+            className='grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-x-4 gap-y-2'
             aria-labelledby='theme-seed-label'
             onChange={(event): void =>
               updateSettings({ color: (event.target as M3eRadioElement).value })
             }
           >
             {THEME_SEEDS.map((seed) => (
-              <label key={seed.color} className='theme-settings__seed'>
+              <label
+                key={seed.color}
+                className='inline-flex items-center gap-2.5 text-[0.875rem] text-on-surface'
+              >
                 <M3eRadio value={seed.color} checked={settings.color === seed.color} />
                 <M3eThemeIcon color={seed.color} scheme={settings.scheme} aria-hidden='true' />
                 {t(seed.labelKey)}
@@ -107,10 +112,10 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
           </M3eRadioGroup>
         </section>
 
-        <section className='theme-settings__group'>
-          <div className='theme-settings__value'>
+        <section className='flex flex-col gap-2'>
+          <div className='flex items-baseline justify-between gap-4 [&_span]:text-[0.8125rem]'>
             <M3eHeading
-              className='theme-settings__label'
+              className='m-0 select-none text-[0.875rem] font-medium text-on-surface-variant'
               variant='label'
               size='medium'
               level={3}
@@ -118,7 +123,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
             >
               {t('theme.density')}
             </M3eHeading>
-            <span className='muted'>{t(densityLabelKey)}</span>
+            <span className='text-on-surface-variant'>{t(densityLabelKey)}</span>
           </div>
           <M3eSlider
             aria-labelledby='theme-density-label'
@@ -139,10 +144,10 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
           </M3eSlider>
         </section>
 
-        <section className='theme-settings__group theme-settings__switch'>
+        <section className='flex flex-row items-center justify-between gap-4 [&_p]:m-0 [&_p]:mt-0.5 [&_p]:text-[0.8125rem]'>
           <div>
             <M3eHeading
-              className='theme-settings__label'
+              className='m-0 select-none text-[0.875rem] font-medium text-on-surface-variant'
               variant='label'
               size='medium'
               level={3}
@@ -150,7 +155,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
             >
               {t('theme.motion')}
             </M3eHeading>
-            <p className='muted'>{t('theme.motion.hint')}</p>
+            <p className='text-on-surface-variant'>{t('theme.motion.hint')}</p>
           </div>
           <M3eSwitch
             aria-labelledby='theme-motion-label'
@@ -164,7 +169,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
         </section>
       </div>
 
-      <div slot='actions' className='theme-settings__actions'>
+      <div slot='actions' className='flex justify-end gap-2'>
         <M3eButton variant='text' type='button' onClick={resetSettings}>
           {t('theme.reset')}
         </M3eButton>

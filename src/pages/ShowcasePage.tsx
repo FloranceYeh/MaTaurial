@@ -5,7 +5,6 @@ import { M3eSearchBar } from '@m3e/react/search';
 import Gallery from '@components/showcase/Gallery';
 import { countMatches, GALLERY_ITEM_COUNT } from '@components/showcase/galleryData';
 import { useI18n } from '@i18n/I18nProvider';
-import './ShowcasePage.css';
 
 /**
  * 组件展示页：标题、搜索与按类别折叠的示例。
@@ -23,16 +22,18 @@ const ShowcasePage = (): JSX.Element => {
     : t('showcase.total', { count: GALLERY_ITEM_COUNT });
 
   return (
-    <div className='page showcase-page'>
-      <header className='showcase-header'>
-        <p className='showcase-eyebrow'>{t('showcase.eyebrow')}</p>
+    <div className='mx-auto flex w-full max-w-[1040px] flex-col gap-8 px-4 pt-6 pb-12 min-[840px]:px-6 min-[840px]:pt-8 min-[840px]:pb-14'>
+      <header className='flex flex-col gap-3'>
+        <p className='m-0 select-none text-[0.75rem] font-bold tracking-[0.12em] text-primary'>
+          {t('showcase.eyebrow')}
+        </p>
         <M3eHeading variant='display' size='small' level={1}>
           {t('showcase.title')}
         </M3eHeading>
-        <p className='page__lead'>{t('showcase.lead')}</p>
+        <p className='m-0 max-w-[72ch] text-on-surface-variant'>{t('showcase.lead')}</p>
       </header>
 
-      <div className='gallery-search'>
+      <div className='mt-2 mb-6 max-w-[480px] [&_m3e-search-bar]:block [&_m3e-search-bar]:w-full'>
         <M3eSearchBar clearable onClear={(): void => setQuery('')}>
           <M3eIcon slot='leading' name='search' aria-hidden='true' />
           <input
@@ -43,7 +44,11 @@ const ShowcasePage = (): JSX.Element => {
             onChange={(event): void => setQuery(event.target.value)}
           />
         </M3eSearchBar>
-        <p className='gallery-search-status' role='status' aria-live='polite'>
+        <p
+          className='m-0 mt-3 text-[0.875rem] leading-[1.5] text-on-surface-variant'
+          role='status'
+          aria-live='polite'
+        >
           {status}
         </p>
       </div>
