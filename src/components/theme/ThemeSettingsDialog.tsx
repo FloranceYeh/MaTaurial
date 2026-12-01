@@ -50,7 +50,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
         {t('theme.title')}
       </M3eHeading>
 
-      <div className='app-scrollbar flex min-h-0 min-w-[min(380px,76vw)] flex-col gap-5 overflow-y-auto py-2 [&_m3e-slider]:w-full'>
+      <div className='app-scrollbar flex min-h-0 w-95 min-w-0 max-w-full flex-col gap-5 overflow-y-auto py-2 [&_m3e-slider]:w-full'>
         <section className='flex flex-col gap-2'>
           <M3eHeading
             className='m-0 select-none text-[0.875rem] font-medium text-on-surface-variant'
