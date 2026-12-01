@@ -11,6 +11,7 @@ import { APP_DISPLAY_NAME } from '@utils/constants';
 const STACK: ReadonlyArray<{ icon: string; title: string; noteKey: MessageKey }> = [
   { icon: 'code', title: 'React 19', noteKey: 'about.stack.react' },
   { icon: 'palette', title: 'M3E 2.x', noteKey: 'about.stack.m3e' },
+  { icon: 'layers', title: 'Tailwind CSS 4.3', noteKey: 'about.stack.tailwind' },
   { icon: 'terminal', title: 'Tauri 2', noteKey: 'about.stack.tauri' },
   { icon: 'bolt', title: 'Vite 8', noteKey: 'about.stack.vite' },
   { icon: 'verified', title: 'TypeScript 6', noteKey: 'about.stack.typescript' },

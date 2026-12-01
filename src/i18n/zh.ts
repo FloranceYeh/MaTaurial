@@ -41,7 +41,8 @@ export const zh: Record<MessageKey, string> = {
   'theme.done': '完成',
 
   'home.eyebrow': 'Tauri 2 · Material 3 Expressive',
-  'home.lead': '一个 React + M3E + Tauri 的应用模板。主题、路由、导航和 Rust 命令都已接好。',
+  'home.lead':
+    '基于 React 和 Tauri 的应用模板，使用 Material 3 Expressive 组件和 Tailwind CSS 样式。主题、路由、导航和 Rust 命令都已接好。',
   'home.cta.showcase': '浏览组件',
   'home.cta.integrations': '试试 Rust 桥接',
   'home.pages.title': '页面',
@@ -111,10 +112,12 @@ export const zh: Record<MessageKey, string> = {
   'integrations.capability.permissions.text': '只授予用到的权限，加插件时再补。',
 
   'about.title': '关于 MaTaurial',
-  'about.lead': '一个小型应用模板：界面是 Material 3 Expressive，底层是 Rust。',
+  'about.lead':
+    '一个小型应用模板，采用 Material 3 Expressive 组件、Tailwind CSS 样式和 Rust 核心。',
   'about.stack.title': '技术栈',
   'about.stack.react': '函数组件、Hooks、StrictMode。',
   'about.stack.m3e': 'Web Components，配一层薄 React 绑定。',
+  'about.stack.tailwind': '通过工具类实现响应式布局并应用 Material 3 主题色。',
   'about.stack.tauri': 'Rust 核心、插件与按需授权。',
   'about.stack.vite': '开发服务器与生产构建。',
   'about.stack.typescript': '严格类型与路径别名。',

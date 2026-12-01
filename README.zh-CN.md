@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-用 React 19、Material 3 Expressive（M3E）Web Components 和 Tauri 2 搭应用模板。主题、路由、抽屉导航和两个 Rust 命令都已接好，界面全部由 M3E 组件构成。
+用 React 19、Material 3 Expressive（M3E）Web Components、Tailwind CSS 4.3 和 Tauri 2 搭应用模板。Tailwind CSS 用于布局和样式。主题、路由、抽屉导航和两个 Rust 命令都已接好。
 
 ## 界面预览
 

@@ -41,7 +41,7 @@ export const en = {
 
   'home.eyebrow': 'Tauri 2 · Material 3 Expressive',
   'home.lead':
-    'A template built with React, Material 3 Expressive and Tauri. Theme, routing, navigation and the Rust commands are already wired.',
+    'A React and Tauri app template with Material 3 Expressive components and Tailwind CSS styling. Theme, routing, navigation and the Rust commands are already wired.',
   'home.cta.showcase': 'Browse components',
   'home.cta.integrations': 'Try the Rust bridge',
   'home.pages.title': 'Pages',
@@ -115,10 +115,12 @@ export const en = {
     'Only the permissions in use are granted. Add more with each plugin.',
 
   'about.title': 'About MaTaurial',
-  'about.lead': 'A small template: Material 3 Expressive on the surface, Rust underneath.',
+  'about.lead':
+    'A small app template with a Material 3 Expressive interface, Tailwind CSS styling and a Rust core.',
   'about.stack.title': 'Stack',
   'about.stack.react': 'Function components, hooks, StrictMode.',
   'about.stack.m3e': 'Web Components with thin React bindings.',
+  'about.stack.tailwind': 'Utilities for responsive layouts and Material 3 theme colors.',
   'about.stack.tauri': 'Rust core, plugins, scoped permissions.',
   'about.stack.vite': 'Dev server and production builds.',
   'about.stack.typescript': 'Strict types and path aliases.',

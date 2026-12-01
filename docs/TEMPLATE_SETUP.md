@@ -1,6 +1,6 @@
 # Start a project from MaTaurial
 
-MaTaurial is a React 19 + TypeScript + Tauri 2 starter built around Material 3 Expressive (M3E). It includes a responsive app shell, theme and language preferences, an interactive M3E gallery, and small Rust IPC examples. Keep the gallery as a component reference or remove the showcase pages when building a focused product.
+MaTaurial is a React 19 + TypeScript + Tauri 2 starter with Material 3 Expressive (M3E) components and Tailwind CSS 4.3 for layout and styling. It includes a responsive app shell, theme and language preferences, an interactive M3E gallery, and small Rust IPC examples. Keep the gallery as a component reference or remove the showcase pages when building a focused product.
 
 ## Requirements
 

@@ -41,7 +41,7 @@ const Navigation = ({ drawerId, onNavigate }: NavigationProps): JSX.Element => {
       </M3eNavMenu>
 
       <p className='m-0 px-5 pt-2 text-[0.75rem] tracking-[0.02em] text-on-surface-variant'>
-        React · M3E · Tauri
+        React · M3E · Tailwind CSS · Tauri
       </p>
     </nav>
   );

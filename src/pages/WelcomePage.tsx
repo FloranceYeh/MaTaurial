@@ -74,6 +74,14 @@ const STACK_LINKS = [
     shape: '8-leaf-clover',
     logo: '/logos/m3e.png',
   },
+  {
+    key: 'tailwind',
+    shapeClassName: '[--m3e-shape-container-color:var(--md-sys-color-secondary-container)]',
+    name: 'Tailwind CSS',
+    href: 'https://tailwindcss.com/',
+    shape: 'flower',
+    logo: '/logos/tailwindcss.png',
+  },
 ] as const;
 
 /**
@@ -153,7 +161,7 @@ const WelcomePage = (): JSX.Element => {
           </M3eHeading>
         </div>
 
-        <div className='flex flex-wrap justify-around'>
+        <div className='grid grid-cols-2 place-items-center gap-y-2 sm:grid-cols-4'>
           {STACK_LINKS.map((link) => (
             <a
               key={link.key}

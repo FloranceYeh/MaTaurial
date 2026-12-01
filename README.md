@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-A template for apps built with React 19, Material 3 Expressive (M3E) Web Components and Tauri 2. Theme, routing, drawer navigation and two Rust commands are already wired; the UI is built from M3E components.
+A template for apps built with React 19, Material 3 Expressive (M3E) Web Components, Tailwind CSS 4.3 and Tauri 2. Tailwind CSS handles layout and styling. Theme, routing, drawer navigation and two Rust commands are already wired.
 
 ## Preview
 
