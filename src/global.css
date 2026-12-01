@@ -83,7 +83,7 @@
   }
 
   m3e-callout [slot='label'] {
-    @apply whitespace-normal [overflow-wrap:anywhere];
+    @apply whitespace-normal wrap-anywhere;
   }
 
   @media (prefers-reduced-motion: reduce) {

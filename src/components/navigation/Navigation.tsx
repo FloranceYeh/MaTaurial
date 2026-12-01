@@ -23,7 +23,7 @@ const Navigation = ({ drawerId, onNavigate }: NavigationProps): JSX.Element => {
     <nav
       slot='start'
       id={drawerId}
-      className='flex h-full w-[268px] select-none flex-col gap-2 [padding:12px_0_calc(16px+env(safe-area-inset-bottom,0px))]'
+      className='flex h-full w-67 select-none flex-col gap-2 p-[12px_0_calc(16px+env(safe-area-inset-bottom,0px))]'
       aria-label={t('nav.aria')}
     >
       <M3eNavMenu className='app-scrollbar min-h-0 flex-1 overflow-y-auto'>

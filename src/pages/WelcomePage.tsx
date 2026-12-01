@@ -93,7 +93,7 @@ const WelcomePage = (): JSX.Element => {
   };
 
   return (
-    <div className='mx-auto flex w-full max-w-[1040px] flex-col gap-8 px-4 pt-6 pb-12 min-[840px]:px-6 min-[840px]:pt-8 min-[840px]:pb-14 filled-surfaces'>
+    <div className='mx-auto flex w-full max-w-260 flex-col gap-8 px-4 pt-6 pb-12 min-[840px]:px-6 min-[840px]:pt-8 min-[840px]:pb-14 filled-surfaces'>
       <M3eCard className='p-1' variant='filled'>
         <div slot='header' className='flex w-full flex-col items-start gap-2 text-start'>
           <p className='m-0 select-none text-[0.75rem] font-medium tracking-[0.06em] text-primary uppercase'>
@@ -109,7 +109,7 @@ const WelcomePage = (): JSX.Element => {
             {t('home.lead')}
           </p>
           <M3eShape
-            className='flex-none -rotate-[8deg] text-on-primary [--m3e-shape-size:120px] [--m3e-shape-container-color:var(--md-sys-color-primary)] max-[720px]:hidden'
+            className='flex-none rotate-[-8deg] text-on-primary [--m3e-shape-size:120px] [--m3e-shape-container-color:var(--md-sys-color-primary)] max-[720px]:hidden'
             name='flower'
             aria-hidden='true'
           >
@@ -168,7 +168,7 @@ const WelcomePage = (): JSX.Element => {
               }}
             >
               <M3eShape
-                className={`[--m3e-shape-size:84px] transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:[transform:translateY(-3px)_rotate(-5deg)] group-focus-visible:[transform:translateY(-3px)_rotate(-5deg)] motion-reduce:group-hover:transform-none motion-reduce:group-focus-visible:transform-none ${link.shapeClassName}`}
+                className={`[--m3e-shape-size:84px] transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:transform-[translateY(-3px)_rotate(-5deg)] group-focus-visible:transform-[translateY(-3px)_rotate(-5deg)] motion-reduce:group-hover:transform-none motion-reduce:group-focus-visible:transform-none ${link.shapeClassName}`}
                 name={link.shape}
                 aria-hidden='true'
               >
@@ -211,7 +211,7 @@ const WelcomePage = (): JSX.Element => {
                   <p className='m-0 select-none text-[1rem] font-semibold text-on-surface'>
                     {t(entry.titleKey)}
                   </p>
-                  <p className='m-0 text-[0.8125rem] leading-[1.5] text-on-surface-variant'>
+                  <p className='m-0 text-[0.8125rem] leading-normal text-on-surface-variant'>
                     {t(entry.textKey)}
                   </p>
                 </div>

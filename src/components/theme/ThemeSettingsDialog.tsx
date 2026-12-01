@@ -39,7 +39,7 @@ const ThemeSettingsDialog = ({ open, onClose }: ThemeSettingsDialogProps): JSX.E
 
   return (
     <M3eDialog
-      className='[--m3e-dialog-max-height:min(760px,100%_-_48px)]'
+      className='[--m3e-dialog-max-height:min(760px,100%-48px)]'
       open={open}
       dismissible
       aria-hidden={open ? undefined : true}

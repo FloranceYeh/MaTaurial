@@ -5,6 +5,9 @@
     "source.fixAll": "explicit"
   },
   "files.eol": "\n",
+  "files.associations": {
+    "**/src/global.css": "tailwindcss"
+  },
   "prettier.requireConfig": true,
   "html.customData": ["./node_modules/@m3e/web/dist/html-custom-data.json"],
   "css.customData": ["./node_modules/@m3e/web/dist/css-custom-data.json"],

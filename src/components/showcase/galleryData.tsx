@@ -183,7 +183,7 @@ const ThemePreview = (): JSX.Element => {
   return (
     <M3eTheme color={settings.color} variant='tonal-spot'>
       <div
-        className='flex gap-2 [&_span]:h-[42px] [&_span]:w-[42px] [&_span]:rounded-2xl [&_span]:bg-primary [&_span:nth-child(2)]:bg-secondary [&_span:nth-child(3)]:bg-tertiary'
+        className='flex gap-2 [&_span]:h-10.5 [&_span]:w-10.5 [&_span]:rounded-2xl [&_span]:bg-primary [&_span:nth-child(2)]:bg-secondary [&_span:nth-child(3)]:bg-tertiary'
         aria-hidden='true'
       >
         <span />
@@ -208,7 +208,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Button',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eButton variant='filled'>Hello, M3E</M3eButton>
           </div>
         ),
@@ -216,7 +216,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Button Group',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5 flex-col'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5 flex-col'>
             <M3eButtonGroup>
               <M3eIconButton aria-label='Previous' variant='tonal'>
                 <M3eIcon name='arrow_back' />
@@ -245,7 +245,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'FAB',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eFab aria-label='Add'>
               <M3eIcon name='add' />
             </M3eFab>
@@ -255,7 +255,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'FAB Menu',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eFab aria-label='Create'>
               <M3eFabMenuTrigger htmlFor='gallery-fab-menu'>
                 <M3eIcon name='edit' />
@@ -277,7 +277,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Icon Button',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eIconButton aria-label='Favorite' variant='tonal' toggle>
               <M3eIcon name='favorite' />
               <M3eIcon slot='selected' name='favorite' filled />
@@ -288,7 +288,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Menu',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eButton variant='tonal'>
               <M3eMenuTrigger htmlFor='gallery-menu'>Open menu</M3eMenuTrigger>
             </M3eButton>
@@ -302,7 +302,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Split Button',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eSplitButton>
               <M3eButton slot='leading-button' variant='filled'>
                 Edit
@@ -322,7 +322,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Toolbar',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eToolbar variant='standard'>
               <M3eIconButton aria-label='Bold' toggle>
                 <M3eIcon name='format_bold' />
@@ -347,7 +347,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Autocomplete',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eFormField className='w-full min-w-0' variant='outlined'>
               <label slot='label' htmlFor='gallery-fruit'>
                 Fruit
@@ -365,7 +365,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Checkbox',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <label className='inline-flex select-none items-center gap-2'>
               <M3eCheckbox aria-label='Keep me updated' checked /> Keep me updated
             </label>
@@ -375,7 +375,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Chips',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eFilterChipSet aria-label='Interests'>
               <M3eFilterChip selected>Design</M3eFilterChip>
               <M3eFilterChip>Code</M3eFilterChip>
@@ -386,7 +386,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Date Input',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eFormField className='w-full min-w-0' variant='outlined'>
               <label slot='label' htmlFor='gallery-date'>
                 Date
@@ -399,7 +399,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Datepicker',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eFormField className='w-full min-w-0' variant='outlined'>
               <label slot='label' htmlFor='gallery-datepicker-input'>
                 Choose a date
@@ -421,7 +421,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Form Field',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eFormField className='w-full min-w-0' variant='outlined'>
               <label slot='label' htmlFor='gallery-name'>
                 Your name
@@ -434,7 +434,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Radio Group',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eRadioGroup className='flex gap-3' aria-label='Pick a view'>
               <label className='inline-flex select-none items-center gap-2'>
                 <M3eRadio value='list' aria-label='List' checked /> List
@@ -449,7 +449,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Search',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eSearchBar className='w-full min-w-0' clearable>
               <M3eIcon name='search' slot='leading' />
               <input slot='input' aria-label='Search' placeholder='Search...' />
@@ -460,7 +460,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Segmented Button',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center-safe gap-3 rounded-t-[23px] bg-surface-container-low p-5 overflow-x-auto [&>*]:flex-none'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center-safe gap-3 rounded-t-[23px] bg-surface-container-low p-5 overflow-x-auto *:flex-none'>
             <M3eSegmentedButton aria-label='View'>
               <M3eButtonSegment checked>Day</M3eButtonSegment>
               <M3eButtonSegment>Week</M3eButtonSegment>
@@ -472,7 +472,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Select',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eFormField className='w-full min-w-0' variant='outlined'>
               <label slot='label' htmlFor='gallery-select'>
                 Favorite fruit
@@ -489,7 +489,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Slider',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eSlider className='w-full min-w-0'>
               <M3eSliderThumb value={40} aria-label='Volume' />
             </M3eSlider>
@@ -499,7 +499,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Switch',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <label className='inline-flex select-none items-center gap-2'>
               <M3eSwitch aria-label='Notifications' checked /> Notifications
             </label>
@@ -509,7 +509,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Textarea Autosize',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eFormField className='w-full min-w-0' variant='outlined'>
               <label slot='label' htmlFor='gallery-textarea'>
                 Notes
@@ -523,7 +523,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Timepicker',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eFormField className='w-full min-w-0' variant='outlined'>
               <label slot='label' htmlFor='gallery-time'>
                 Choose a time
@@ -548,7 +548,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'App Bar',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eAppBar className='w-full min-w-0'>
               <M3eIconButton slot='leading' aria-label='Menu'>
                 <M3eIcon name='menu' />
@@ -561,7 +561,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Breadcrumb',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center-safe gap-3 rounded-t-[23px] bg-surface-container-low p-5 overflow-x-auto [&>*]:flex-none'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center-safe gap-3 rounded-t-[23px] bg-surface-container-low p-5 overflow-x-auto *:flex-none'>
             <M3eBreadcrumb>
               <M3eBreadcrumbItem>Home</M3eBreadcrumbItem>
               <M3eBreadcrumbItem>Projects</M3eBreadcrumbItem>
@@ -573,7 +573,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Nav Bar',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eNavBar className='w-full min-w-0' mode='compact'>
               <M3eNavItem selected>
                 <M3eIcon slot='icon' name='home' />
@@ -590,7 +590,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Nav Menu',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eNavMenu className='w-full min-w-0'>
               <M3eNavMenuItem selected>
                 <M3eIcon slot='icon' name='home' />
@@ -607,8 +607,8 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Nav Rail',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
-            <M3eNavRail className='h-[170px] [--m3e-nav-rail-top-space:0px]'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+            <M3eNavRail className='h-42.5 [--m3e-nav-rail-top-space:0px]'>
               <M3eNavItem selected>
                 <M3eIcon slot='icon' name='home' />
                 Home
@@ -625,12 +625,8 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
         name: 'Paginator',
         wide: true,
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center-safe gap-3 rounded-t-[23px] bg-surface-container-low p-5 overflow-x-auto [&>*]:flex-none'>
-            <M3ePaginator
-              className='w-full min-w-[440px]'
-              length={100}
-              aria-label='Example pages'
-            />
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center-safe gap-3 rounded-t-[23px] bg-surface-container-low p-5 overflow-x-auto *:flex-none'>
+            <M3ePaginator className='w-full min-w-110' length={100} aria-label='Example pages' />
           </div>
         ),
       },
@@ -638,7 +634,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
         name: 'Stepper',
         wide: true,
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eStepper className='w-full min-w-0'>
               <M3eStep htmlFor='gallery-step-one'>Choose</M3eStep>
               <M3eStep htmlFor='gallery-step-two'>Done</M3eStep>
@@ -665,7 +661,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Tabs',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eTabs className='w-full min-w-0' variant='primary'>
               <M3eTab selected htmlFor='gallery-tab-photos'>
                 <M3eIcon slot='icon' name='photo' />
@@ -684,13 +680,13 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Table of Contents',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-start justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5 [&_m3e-toc]:w-full [&_h4]:m-0 [&_h4]:mb-2 [&_h4]:text-[0.875rem]'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-start justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5 [&_m3e-toc]:w-full [&_h4]:m-0 [&_h4]:mb-2 [&_h4]:text-[0.875rem]'>
             <M3eToc htmlFor='gallery-toc-content'>
               <span slot='title'>On this page</span>
             </M3eToc>
             <div
               id='gallery-toc-content'
-              className='app-scrollbar box-border h-40 w-full overflow-y-auto rounded-xl bg-surface-container-lowest p-3 [&_section]:min-h-[136px] [&_p]:m-0 [&_p]:text-[0.875rem]'
+              className='app-scrollbar box-border h-40 w-full overflow-y-auto rounded-xl bg-surface-container-lowest p-3 [&_section]:min-h-34 [&_p]:m-0 [&_p]:text-[0.875rem]'
               role='region'
               aria-label='Example content'
               tabIndex={0}
@@ -714,7 +710,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Tree',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eTree className='w-full min-w-0'>
               <M3eTreeItem open>
                 <span slot='label'>Projects</span>
@@ -739,7 +735,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Avatar',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eAvatar>AB</M3eAvatar>
             <M3eAvatar>
               <M3eIcon name='person' />
@@ -751,7 +747,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
         name: 'Calendar',
         wide: true,
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center-safe gap-3 rounded-t-[23px] bg-surface-container-low p-5 overflow-x-auto [&_m3e-calendar]:flex-none'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center-safe gap-3 rounded-t-[23px] bg-surface-container-low p-5 overflow-x-auto [&_m3e-calendar]:flex-none'>
             <M3eCalendar aria-label='Example calendar' />
           </div>
         ),
@@ -759,7 +755,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Card',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eCard variant='filled'>
               <M3eHeading slot='header' variant='title' size='medium'>
                 A little note
@@ -773,7 +769,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
         name: 'Carousel',
         wide: true,
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eCarousel
               className='[--m3e-carousel-height:12rem] [--m3e-carousel-min-height:12rem] [--m3e-carousel-item-width:186px] [--m3e-carousel-item-title-font-size:1rem] [--m3e-carousel-item-subtitle-font-size:0.875rem] [--m3e-carousel-item-scrim-opacity:0.65] w-full min-w-0'
               variant='multi-browse'
@@ -793,8 +789,8 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Content Pane',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
-            <M3eContentPane className='h-[130px] w-full'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+            <M3eContentPane className='h-32.5 w-full'>
               <M3eHeading variant='title' size='medium'>
                 A content pane
               </M3eHeading>
@@ -806,7 +802,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Divider',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eList className='w-full min-w-0'>
               <M3eListItem>First item</M3eListItem>
               <M3eDivider />
@@ -819,8 +815,8 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
         name: 'Drawer Container',
         wide: true,
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
-            <M3eDrawerContainer className='h-[130px] w-full [&>div]:box-border [&>div]:p-4' start>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+            <M3eDrawerContainer className='h-32.5 w-full [&>div]:box-border [&>div]:p-4' start>
               <div slot='start'>Drawer</div>
               <div>Content</div>
             </M3eDrawerContainer>
@@ -830,7 +826,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Expansion Panel',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eExpansionPanel className='w-full min-w-0 [--m3e-expansion-header-collapsed-height:initial] [--m3e-expansion-header-expanded-height:initial]'>
               <span slot='header'>More details</span>
               There is more to explore.
@@ -841,7 +837,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Heading',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eHeading variant='headline' size='small'>
               Make an impression.
             </M3eHeading>
@@ -851,7 +847,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Icon',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eIcon name='favorite' filled />
             <M3eIcon name='palette' />
             <M3eIcon name='star_shine' />
@@ -861,7 +857,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'List',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eList className='w-full min-w-0' variant='segmented'>
               <M3eListItem>
                 <M3eIcon slot='leading' name='folder' />
@@ -880,7 +876,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Shape',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eShape className='h-16 w-16' name='8-leaf-clover' />
             <M3eShape className='h-16 w-16' name='12-sided-cookie' />
           </div>
@@ -889,7 +885,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Slide Group',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eSlideGroup className='[&>div]:grid [&>div]:h-14 [&>div]:w-20 [&>div]:flex-none [&>div]:place-items-center [&>div]:rounded-2xl [&>div]:bg-secondary-container [&>div]:text-on-secondary-container w-full min-w-0'>
               <div>One</div>
               <div>Two</div>
@@ -903,8 +899,8 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Split Pane',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
-            <M3eSplitPane className='h-[130px] w-full [&>div]:box-border [&>div]:p-4' value={50}>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+            <M3eSplitPane className='h-32.5 w-full [&>div]:box-border [&>div]:p-4' value={50}>
               <div slot='start'>Start</div>
               <div slot='end'>End</div>
             </M3eSplitPane>
@@ -914,7 +910,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Theme',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <ThemePreview />
           </div>
         ),
@@ -929,7 +925,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Badge',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eBadge size='small'>3</M3eBadge>
             <M3eBadge size='large'>New</M3eBadge>
           </div>
@@ -938,7 +934,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Bottom Sheet',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eButton variant='tonal'>
               <M3eBottomSheetTrigger htmlFor='gallery-sheet'>Open sheet</M3eBottomSheetTrigger>
             </M3eButton>
@@ -948,7 +944,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Callout',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eCallout className='w-full min-w-0'>
               <M3eIcon slot='icon' name='info' />
               <span slot='label'>Good to know</span>A helpful message goes here.
@@ -959,7 +955,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Dialog',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eButton variant='tonal'>
               <M3eDialogTrigger htmlFor='gallery-dialog'>Open dialog</M3eDialogTrigger>
             </M3eButton>
@@ -978,7 +974,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Loading Indicator',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eLoadingIndicator aria-label='Loading' />
             <M3eLoadingIndicator variant='contained' aria-label='Loading' />
           </div>
@@ -987,7 +983,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Progress Indicator',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eCircularProgressIndicator variant='wavy' indeterminate aria-label='Loading' />
             <M3eLinearProgressIndicator
               className='w-full min-w-0'
@@ -1001,7 +997,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Skeleton',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eSkeleton className='w-full'>
               <M3eCard>
                 <div slot='content'>Loading content</div>
@@ -1013,7 +1009,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Snackbar',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eButton variant='tonal' onClick={showSnackbar}>
               Show message
             </M3eButton>
@@ -1023,7 +1019,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Tooltip',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <M3eIconButton
               id='gallery-tooltip-button'
               aria-label='Helpful information'
@@ -1056,7 +1052,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Gestures',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <GesturePreview />
           </div>
         ),
@@ -1064,7 +1060,7 @@ export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
       {
         name: 'Swipe Reveal',
         content: (
-          <div className='box-border flex min-h-[150px] min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
+          <div className='box-border flex min-h-37.5 min-w-0 flex-1 flex-wrap items-center justify-center gap-3 rounded-t-[23px] bg-surface-container-low p-5'>
             <SwipeRevealPreview />
           </div>
         ),

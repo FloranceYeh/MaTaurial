@@ -43,7 +43,7 @@ const AboutPage = (): JSX.Element => {
   const desktop = isTauri();
 
   return (
-    <div className='mx-auto flex w-full max-w-[1040px] flex-col gap-8 px-4 pt-6 pb-12 min-[840px]:px-6 min-[840px]:pt-8 min-[840px]:pb-14 filled-surfaces'>
+    <div className='mx-auto flex w-full max-w-260 flex-col gap-8 px-4 pt-6 pb-12 min-[840px]:px-6 min-[840px]:pt-8 min-[840px]:pb-14 filled-surfaces'>
       <header className='flex flex-col gap-3'>
         <M3eHeading variant='display' size='small' level={1}>
           {t('about.title')}

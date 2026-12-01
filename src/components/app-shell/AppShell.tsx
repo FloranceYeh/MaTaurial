@@ -46,7 +46,7 @@ const AppShell = (): JSX.Element => {
   return (
     <div className='grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] overflow-hidden overscroll-none bg-surface-container text-on-surface'>
       <a
-        className='absolute -top-16 start-4 z-10 select-none rounded-full bg-primary px-5 py-2.5 text-on-primary no-underline transition-[top] duration-150 ease-out focus-visible:top-3 focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-primary focus-visible:outline-offset-2'
+        className='absolute -top-16 inset-s-4 z-10 select-none rounded-full bg-primary px-5 py-2.5 text-on-primary no-underline transition-[top] duration-150 ease-out focus-visible:top-3 focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-primary focus-visible:outline-offset-2'
         href={`#${CONTENT_ID}`}
         onClick={(event): void => {
           event.preventDefault();
@@ -56,7 +56,7 @@ const AppShell = (): JSX.Element => {
         {t('app.skip')}
       </a>
 
-      <header className='min-w-0 select-none overflow-hidden [padding-block-start:env(safe-area-inset-top,0px)] [padding-inline:env(safe-area-inset-left,0px)_env(safe-area-inset-right,0px)]'>
+      <header className='min-w-0 select-none overflow-hidden pbs-[env(safe-area-inset-top,0px)] px-[env(safe-area-inset-left,0px)_env(safe-area-inset-right,0px)]'>
         <AppBar destination={destination} drawerOpen={drawerOpen} />
       </header>
 
@@ -70,7 +70,7 @@ const AppShell = (): JSX.Element => {
         >
           <Navigation drawerId={NAV_DRAWER_ID} onNavigate={closeDrawer} />
 
-          <main className='h-full min-h-0 min-w-0 overscroll-none [padding:0_calc(12px+env(safe-area-inset-right,0px))_calc(12px+env(safe-area-inset-bottom,0px))_calc(12px+env(safe-area-inset-left,0px))] max-[600px]:[padding:0_calc(8px+env(safe-area-inset-right,0px))_calc(8px+env(safe-area-inset-bottom,0px))_calc(8px+env(safe-area-inset-left,0px))]'>
+          <main className='h-full min-h-0 min-w-0 overscroll-none p-[0_calc(12px+env(safe-area-inset-right,0px))_calc(12px+env(safe-area-inset-bottom,0px))_calc(12px+env(safe-area-inset-left,0px))] max-[600px]:p-[0_calc(8px+env(safe-area-inset-right,0px))_calc(8px+env(safe-area-inset-bottom,0px))_calc(8px+env(safe-area-inset-left,0px))]'>
             <div
               id={CONTENT_ID}
               className='h-full overflow-hidden rounded-[28px] bg-surface outline-none max-[600px]:rounded-[20px]'

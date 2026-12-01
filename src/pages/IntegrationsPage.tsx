@@ -96,7 +96,7 @@ const IntegrationsPage = (): JSX.Element => {
   ];
 
   return (
-    <div className='mx-auto flex w-full max-w-[1040px] flex-col gap-8 px-4 pt-6 pb-12 min-[840px]:px-6 min-[840px]:pt-8 min-[840px]:pb-14 filled-surfaces'>
+    <div className='mx-auto flex w-full max-w-260 flex-col gap-8 px-4 pt-6 pb-12 min-[840px]:px-6 min-[840px]:pt-8 min-[840px]:pb-14 filled-surfaces'>
       <header className='flex flex-col gap-3'>
         <M3eHeading variant='display' size='small' level={1}>
           {t('integrations.title')}
@@ -126,7 +126,7 @@ const IntegrationsPage = (): JSX.Element => {
             void callGreet();
           }}
         >
-          <M3eFormField className='block [inline-size:min(100%,420px)]' variant='outlined'>
+          <M3eFormField className='block inline-[min(100%,420px)]' variant='outlined'>
             <label slot='label' htmlFor='greet-name'>
               {t('integrations.greet.name')}
             </label>
