@@ -10,6 +10,12 @@ export const en = {
   'appbar.menu.expand': 'Expand navigation',
   'appbar.language': 'Switch to Chinese',
   'appbar.settings': 'Appearance',
+  'appbar.window.controls': 'Window controls',
+  'appbar.window.minimize': 'Minimize window',
+  'appbar.window.maximize': 'Maximize window',
+  'appbar.window.restore': 'Restore window',
+  'appbar.window.close': 'Close window',
+  'appbar.window.error': 'Could not change the window state.',
 
   'nav.aria': 'Main navigation',
   'nav.home': 'Home',

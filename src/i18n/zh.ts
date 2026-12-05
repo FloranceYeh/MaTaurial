@@ -11,6 +11,12 @@ export const zh: Record<MessageKey, string> = {
   'appbar.menu.expand': '展开导航',
   'appbar.language': '切换到英文',
   'appbar.settings': '外观',
+  'appbar.window.controls': '窗口控制',
+  'appbar.window.minimize': '最小化窗口',
+  'appbar.window.maximize': '最大化窗口',
+  'appbar.window.restore': '还原窗口',
+  'appbar.window.close': '关闭窗口',
+  'appbar.window.error': '无法更改窗口状态。',
 
   'nav.aria': '主导航',
   'nav.home': '首页',

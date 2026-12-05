@@ -13,6 +13,10 @@ import '@m3e/icons/outlined/menu';
 import '@m3e/icons/outlined/menu_open';
 import '@m3e/icons/outlined/tune';
 import '@m3e/icons/outlined/translate';
+import '@m3e/icons/outlined/remove';
+import '@m3e/icons/outlined/crop_square';
+import '@m3e/icons/outlined/filter_none';
+import '@m3e/icons/outlined/close';
 
 // 欢迎页
 import '@m3e/icons/outlined/code';
